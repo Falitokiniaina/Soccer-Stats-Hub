@@ -55,7 +55,52 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root, .dark {
+/* ─── LIGHT THEME (default / pastel) ─── */
+:root, .light {
+  color-scheme: light;
+  --background: 210 20% 98%;
+  --foreground: 222 25% 14%;
+  --border: 220 15% 87%;
+  --input: 220 15% 90%;
+  --ring: 142 55% 35%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 25% 14%;
+  --card-border: 220 15% 87%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 25% 14%;
+  --popover-border: 220 15% 87%;
+
+  --primary: 142 55% 35%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: hsl(142 55% 30%);
+
+  --secondary: 0 65% 58%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: hsl(0 65% 50%);
+
+  --muted: 220 15% 94%;
+  --muted-foreground: 220 12% 46%;
+  --muted-border: hsl(220 12% 88%);
+
+  --accent: 35 80% 52%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: hsl(35 80% 45%);
+
+  --destructive: 0 70% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 70% 45%);
+
+  --sidebar: 220 20% 96%;
+  --sidebar-foreground: 222 25% 20%;
+  --sidebar-border: 220 15% 87%;
+
+  --radius: 0.5rem;
+}
+
+/* ─── DARK THEME ─── */
+.dark {
   color-scheme: dark;
   --background: 220 20% 4%;
   --foreground: 0 0% 95%;
@@ -73,18 +118,23 @@
 
   --primary: 113 100% 56%;
   --primary-foreground: 220 20% 4%;
-  
+  --primary-border: hsl(113 100% 40%);
+
   --secondary: 0 72% 56%;
   --secondary-foreground: 0 0% 95%;
-  
+  --secondary-border: hsl(0 72% 45%);
+
   --muted: 220 15% 15%;
   --muted-foreground: 220 10% 60%;
-  
+  --muted-border: hsl(220 10% 25%);
+
   --accent: 43 100% 50%;
   --accent-foreground: 220 20% 4%;
-  
+  --accent-border: hsl(43 100% 40%);
+
   --destructive: 0 72% 56%;
   --destructive-foreground: 0 0% 95%;
+  --destructive-border: hsl(0 72% 45%);
 
   --sidebar: 220 20% 6%;
   --sidebar-foreground: 0 0% 95%;
@@ -102,5 +152,21 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-wider;
+  }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* ─── Responsive utilities ─── */
+@layer utilities {
+  .container-responsive {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .page-padding {
+    @apply pt-20 pb-12 sm:pt-24;
   }
 }

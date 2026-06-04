@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useListMatches } from "@workspace/api-client-react";
 import { useState } from "react";
-import { Calendar as CalIcon, Download } from "lucide-react";
+import { Calendar as CalIcon, Download, MapPin, Clock } from "lucide-react";
+import { getFlagImageUrl } from "@/lib/countryFlags";
 
 const STAGE_ICAL_LABELS: Record<string, string> = {
   group: "Group Stage",
@@ -55,6 +56,43 @@ function generateIcal(matches: any[]): string {
   return lines.join("\r\n");
 }
 
+interface TeamBadgeProps {
+  name: string;
+  flag: string | null | undefined;
+}
+
+function TeamBadge({ name, flag }: TeamBadgeProps) {
+  const imgUrl = getFlagImageUrl(name, 80);
+  return (
+    <div className="flex flex-col items-center flex-1 gap-2 min-w-0">
+      <div className="relative w-14 h-10 sm:w-16 sm:h-11 flex items-center justify-center">
+        {imgUrl ? (
+          <img
+            src={imgUrl}
+            alt={`Drapeau ${name}`}
+            className="w-full h-full object-cover rounded-sm shadow-md border border-border"
+            loading="lazy"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).style.display = "none";
+              const next = e.currentTarget.nextElementSibling as HTMLElement | null;
+              if (next) next.style.display = "block";
+            }}
+          />
+        ) : null}
+        <span
+          className="text-3xl"
+          style={{ display: imgUrl ? "none" : "block" }}
+        >
+          {flag || "🏳️"}
+        </span>
+      </div>
+      <div className="font-semibold text-center text-xs sm:text-sm leading-tight px-1 w-full truncate">
+        {name}
+      </div>
+    </div>
+  );
+}
+
 export default function Calendar() {
   const { t } = useTranslation();
   const [filterGroup, setFilterGroup] = useState("");
@@ -77,18 +115,20 @@ export default function Calendar() {
     URL.revokeObjectURL(url);
   };
 
-  const stageLabel = (stage: string) => t(STAGE_I18N_KEYS[stage] ?? "calendar.stage_group", { defaultValue: stage });
+  const stageLabel = (stage: string) =>
+    t(STAGE_I18N_KEYS[stage] ?? "calendar.stage_group", { defaultValue: stage });
 
   return (
-    <div className="container mx-auto px-4 py-16 min-h-screen">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-        <h1 className="text-4xl font-display text-white flex items-center gap-3">
-          <CalIcon className="text-primary" />
+    <div className="container mx-auto px-4 sm:px-6 py-20 sm:py-24 min-h-screen">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+        <h1 className="text-3xl sm:text-4xl font-display text-foreground flex items-center gap-3">
+          <CalIcon className="text-primary shrink-0" />
           {t("nav.calendar")}
         </h1>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <select
-            className="bg-card border border-white/10 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-white"
+            className="flex-1 sm:flex-none bg-card border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-foreground min-w-[120px]"
             value={filterGroup}
             onChange={(e) => setFilterGroup(e.target.value)}
           >
@@ -98,7 +138,7 @@ export default function Calendar() {
             ))}
           </select>
           <select
-            className="bg-card border border-white/10 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-white"
+            className="flex-1 sm:flex-none bg-card border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-foreground min-w-[140px]"
             value={filterStage}
             onChange={(e) => setFilterStage(e.target.value)}
           >
@@ -110,7 +150,7 @@ export default function Calendar() {
           <button
             onClick={handleICalExport}
             disabled={!matches?.length}
-            className="flex items-center gap-2 px-4 py-2 bg-primary/20 hover:bg-primary/40 text-primary border border-primary/30 rounded-md text-sm transition-colors disabled:opacity-40"
+            className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 rounded-md text-sm transition-colors disabled:opacity-40 whitespace-nowrap"
           >
             <Download size={14} /> {t("calendar.export_ical")}
           </button>
@@ -118,52 +158,59 @@ export default function Calendar() {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>
+        <div className="text-center py-16 text-muted-foreground text-lg">{t("common.loading")}</div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {matches?.map(match => (
             <div
               key={match.id}
-              className="bg-card border border-white/5 rounded-xl p-6 hover:border-primary/50 transition-all flex flex-col relative group"
+              className="bg-card border border-border rounded-xl p-4 sm:p-5 hover:border-primary/50 transition-all flex flex-col relative group shadow-sm hover:shadow-md"
             >
-              <div className="text-xs text-muted-foreground mb-4 uppercase tracking-wider flex justify-between">
-                <span>
+              {/* Stage + Date */}
+              <div className="text-xs text-muted-foreground mb-3 flex justify-between items-center gap-2">
+                <span className="uppercase tracking-wide font-medium truncate">
                   {stageLabel(match.stage)}
                   {match.group ? ` — ${t("calendar.group")} ${match.group}` : ""}
                 </span>
-                <span className="text-primary">{new Date(match.kickoffUtc).toLocaleDateString()}</span>
+                <span className="text-primary font-semibold shrink-0">
+                  {new Date(match.kickoffUtc).toLocaleDateString()}
+                </span>
               </div>
 
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex flex-col items-center flex-1">
-                  <div className="text-4xl mb-2">{match.homeFlag || "🏳️"}</div>
-                  <div className="font-bold text-center text-sm">{match.homeTeam}</div>
-                </div>
+              {/* Teams */}
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <TeamBadge name={match.homeTeam} flag={match.homeFlag} />
 
-                <div className="px-4 text-center">
-                  <div className="text-xs text-muted-foreground mb-1">VS</div>
-                  <div className="font-display text-2xl text-white">
+                <div className="px-2 text-center shrink-0">
+                  <div className="text-xs text-muted-foreground mb-1 font-bold">VS</div>
+                  <div className="font-display text-xl sm:text-2xl text-foreground">
                     {match.status === "finished"
-                      ? `${match.homeScore} - ${match.awayScore}`
-                      : new Date(match.kickoffUtc).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                      ? `${match.homeScore} — ${match.awayScore}`
+                      : <span className="flex items-center gap-1 text-base"><Clock size={12} className="text-muted-foreground" />{new Date(match.kickoffUtc).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                    }
                   </div>
+                  {match.status === "finished" && (
+                    <div className="mt-1">
+                      <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold">Terminé</span>
+                    </div>
+                  )}
                 </div>
 
-                <div className="flex flex-col items-center flex-1">
-                  <div className="text-4xl mb-2">{match.awayFlag || "🏳️"}</div>
-                  <div className="font-bold text-center text-sm">{match.awayTeam}</div>
-                </div>
+                <TeamBadge name={match.awayTeam} flag={match.awayFlag} />
               </div>
 
-              <div className="mt-auto pt-4 border-t border-white/5 text-xs text-muted-foreground text-center">
-                {match.stadium}, {match.city}
+              {/* Venue */}
+              <div className="mt-auto pt-3 border-t border-border text-xs text-muted-foreground flex items-center justify-center gap-1">
+                <MapPin size={10} className="shrink-0" />
+                <span className="truncate">{match.stadium}, {match.city}</span>
               </div>
 
+              {/* Hover CTA */}
               {match.status === "scheduled" && (
-                <div className="absolute inset-0 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl">
+                <div className="absolute inset-0 bg-background/85 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl">
                   <a
                     href="/predictions"
-                    className="bg-primary text-primary-foreground font-bold px-6 py-2 rounded-full shadow-[0_0_15px_rgba(57,255,20,0.5)]"
+                    className="bg-primary text-primary-foreground font-bold px-6 py-2 rounded-full shadow-lg hover:opacity-90 transition-opacity"
                   >
                     {t("calendar.predict")}
                   </a>
@@ -172,7 +219,7 @@ export default function Calendar() {
             </div>
           ))}
           {!matches?.length && (
-            <div className="col-span-full text-center py-12 text-muted-foreground">
+            <div className="col-span-full text-center py-16 text-muted-foreground">
               {t("common.no_data")}
             </div>
           )}

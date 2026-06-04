@@ -17,7 +17,7 @@ export function LanguageSwitcher() {
   ];
 
   return (
-    <div className="flex items-center gap-1 bg-black/20 p-1 rounded-full border border-white/5 backdrop-blur-sm">
+    <div className="flex items-center gap-1 bg-black/20 p-1 rounded-full border border-border backdrop-blur-sm">
       {langs.map(({ code, flag }) => (
         <button
           key={code}

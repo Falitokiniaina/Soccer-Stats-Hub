@@ -40,7 +40,7 @@ export function FloatingShareBar() {
   };
 
   return (
-    <div className="fixed left-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-2 p-2 bg-card/80 backdrop-blur border-y border-r border-white/10 rounded-r-xl">
+    <div className="fixed left-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-2 p-2 bg-card/80 backdrop-blur border-y border-r border-border rounded-r-xl">
       <button
         onClick={shareWhatsApp}
         className="p-3 text-muted-foreground hover:text-[#25D366] hover:bg-white/5 rounded-md transition-colors"

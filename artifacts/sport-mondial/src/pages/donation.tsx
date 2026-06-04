@@ -67,9 +67,9 @@ export default function Donation() {
       <header className="pt-20 pb-16 text-center container mx-auto px-4">
         <div className="relative inline-block mb-6">
           <Heart className="w-16 h-16 text-secondary fill-secondary/20 mx-auto animate-pulse" />
-          <span className="absolute -top-1 -right-1 bg-secondary text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">!</span>
+          <span className="absolute -top-1 -right-1 bg-secondary text-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">!</span>
         </div>
-        <h1 className="text-4xl md:text-6xl font-display text-white mb-6 uppercase tracking-wide">
+        <h1 className="text-4xl md:text-6xl font-display text-foreground mb-6 uppercase tracking-wide">
           {config?.campaignTitle || t("donation.headline")}
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -81,7 +81,7 @@ export default function Donation() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
           {impactStats.map((s) => (
-            <div key={s.label} className="bg-card border border-white/10 rounded-xl p-5 text-center">
+            <div key={s.label} className="bg-card border border-border rounded-xl p-5 text-center">
               <div className="text-4xl mb-2">{s.emoji}</div>
               <div className="text-2xl font-display text-primary mb-1">{s.value}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</div>
@@ -99,20 +99,20 @@ export default function Donation() {
         </div>
 
         {/* Donation CTA */}
-        <div className="max-w-2xl mx-auto bg-card border border-white/10 rounded-3xl p-8 shadow-2xl">
+        <div className="max-w-2xl mx-auto bg-card border border-border rounded-3xl p-8 shadow-2xl">
           {/* Tab switcher */}
           <div className="flex gap-2 mb-8 bg-background/50 rounded-xl p-1">
             <button
               type="button"
               onClick={() => setActiveTab("wero")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold transition-colors ${activeTab === "wero" ? "bg-secondary text-white" : "text-muted-foreground hover:text-white"}`}
+              className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold transition-colors ${activeTab === "wero" ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               <QrCode size={16} /> {t("donation.tab_wero")}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("bank")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold transition-colors ${activeTab === "bank" ? "bg-primary text-background" : "text-muted-foreground hover:text-white"}`}
+              className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold transition-colors ${activeTab === "bank" ? "bg-primary text-background" : "text-muted-foreground hover:text-foreground"}`}
             >
               <Building2 size={16} /> {t("donation.bank_transfer")}
             </button>
@@ -133,7 +133,7 @@ export default function Donation() {
                       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     />
                   </div>
-                  <p className="text-sm text-white font-bold tracking-widest font-mono">{phoneDisplay}</p>
+                  <p className="text-sm text-foreground font-bold tracking-widest font-mono">{phoneDisplay}</p>
                 </div>
               )}
 
@@ -141,7 +141,7 @@ export default function Donation() {
                 <button
                   type="button"
                   onClick={handleMobileWero}
-                  className="w-full text-xl px-8 py-6 bg-secondary hover:bg-secondary/90 text-white rounded-full shadow-[0_0_30px_rgba(230,57,70,0.4)] hover:scale-105 transition-all flex items-center justify-center gap-3 font-bold"
+                  className="w-full text-xl px-8 py-6 bg-secondary hover:bg-secondary/90 text-foreground rounded-full shadow-[0_0_30px_rgba(230,57,70,0.4)] hover:scale-105 transition-all flex items-center justify-center gap-3 font-bold"
                 >
                   <Phone className="w-6 h-6" />
                   {t("donation.open_wero")} {phoneDisplay}
@@ -151,7 +151,7 @@ export default function Donation() {
               <button
                 type="button"
                 onClick={handleCopyPhone}
-                className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors text-sm"
+                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
               >
                 <Copy className="w-4 h-4" /> {t("donation.copy_number")} : {phoneDisplay}
               </button>
@@ -163,9 +163,9 @@ export default function Donation() {
               <p className="text-sm text-muted-foreground mb-4">{t("donation.bank_secure")}</p>
               <div className="space-y-3">
                 {bankRows.map((row) => (
-                  <div key={row.label} className="flex justify-between items-center bg-background/50 p-3 rounded-lg border border-white/5">
+                  <div key={row.label} className="flex justify-between items-center bg-background/50 p-3 rounded-lg border border-border">
                     <span className="text-xs text-muted-foreground uppercase tracking-wider">{row.label}</span>
-                    <span className="font-mono text-sm text-white">{row.value}</span>
+                    <span className="font-mono text-sm text-foreground">{row.value}</span>
                   </div>
                 ))}
               </div>
@@ -180,7 +180,7 @@ export default function Donation() {
             </div>
           )}
 
-          <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground bg-background/50 p-4 rounded-xl border border-white/5 mt-6">
+          <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground bg-background/50 p-4 rounded-xl border border-border mt-6">
             <ShieldCheck className="text-primary w-5 h-5 flex-shrink-0" />
             <span>{t("donation.disclaimer")}</span>
           </div>
@@ -188,16 +188,16 @@ export default function Donation() {
 
         {/* Testimonials */}
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-display text-center text-white mb-8">
+          <h2 className="text-3xl font-display text-center text-foreground mb-8">
             {t("donation.testimonials_title")}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {testimonials.map((item, i) => {
               const [quote, author] = item.split(" — ");
               return (
-                <div key={i} className="bg-card border border-white/10 rounded-xl p-6 relative">
+                <div key={i} className="bg-card border border-border rounded-xl p-6 relative">
                   <Quote className="w-8 h-8 text-primary/30 absolute top-4 right-4" />
-                  <p className="text-white/80 mb-4 leading-relaxed italic">{quote}</p>
+                  <p className="text-foreground/80 mb-4 leading-relaxed italic">{quote}</p>
                   {author && <p className="text-sm text-primary font-semibold">— {author}</p>}
                 </div>
               );
@@ -207,10 +207,10 @@ export default function Donation() {
 
         {/* Impact gallery */}
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-display text-center text-white mb-8">{t("donation.impact_gallery")}</h2>
+          <h2 className="text-2xl font-display text-center text-foreground mb-8">{t("donation.impact_gallery")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="aspect-square bg-card rounded-xl border border-white/10 overflow-hidden flex items-center justify-center">
+              <div key={n} className="aspect-square bg-card rounded-xl border border-border overflow-hidden flex items-center justify-center">
                 <img
                   src={`/images/donation-${n}.png`}
                   alt={`Impact ${n}`}
@@ -218,7 +218,7 @@ export default function Donation() {
                   onError={(e) => {
                     const el = e.target as HTMLImageElement;
                     el.style.display = "none";
-                    el.parentElement!.innerHTML = `<div class="flex flex-col items-center gap-2 text-white/20"><span class="text-5xl">${["❤️", "🏥", "🌍"][n - 1]}</span><span class="text-xs uppercase tracking-wider">${t("donation.photo_coming")}</span></div>`;
+                    el.parentElement!.innerHTML = `<div class="flex flex-col items-center gap-2 text-foreground/20"><span class="text-5xl">${["❤️", "🏥", "🌍"][n - 1]}</span><span class="text-xs uppercase tracking-wider">${t("donation.photo_coming")}</span></div>`;
                   }}
                 />
               </div>
@@ -230,7 +230,7 @@ export default function Donation() {
         <div className="max-w-2xl mx-auto">
           <div className="grid grid-cols-3 gap-4">
             {trustSignals.map((s) => (
-              <div key={s.label} className="flex flex-col items-center gap-2 p-4 rounded-xl bg-card border border-white/5 text-center">
+              <div key={s.label} className="flex flex-col items-center gap-2 p-4 rounded-xl bg-card border border-border text-center">
                 <span className="text-3xl">{s.icon}</span>
                 <span className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</span>
               </div>

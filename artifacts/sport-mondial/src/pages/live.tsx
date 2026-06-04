@@ -113,36 +113,36 @@ export default function Live() {
     <div className="container mx-auto px-4 py-8 min-h-[calc(100vh-4rem)] flex flex-col">
       <div className="flex items-center gap-3 mb-6">
         <div className="w-3 h-3 rounded-full bg-secondary animate-pulse" />
-        <h1 className="text-4xl font-display text-white">{t("nav.live")}</h1>
+        <h1 className="text-4xl font-display text-foreground">{t("nav.live")}</h1>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6 flex-1">
         <div className="lg:col-span-2 flex flex-col gap-6">
-          <div className="aspect-video bg-black rounded-xl border border-white/10 flex items-center justify-center flex-col shadow-2xl relative overflow-hidden group">
-            <Tv className="w-16 h-16 text-white/20 mb-4 group-hover:scale-110 transition-transform" />
+          <div className="aspect-video bg-black rounded-xl border border-border flex items-center justify-center flex-col shadow-2xl relative overflow-hidden group">
+            <Tv className="w-16 h-16 text-foreground/20 mb-4 group-hover:scale-110 transition-transform" />
             <p className="text-muted-foreground font-medium z-10 text-center px-8">
               {t("live.stream_placeholder")}
             </p>
             <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
 
-          <div className="bg-card border border-white/10 rounded-xl p-6">
-            <h3 className="text-xl font-display text-white mb-4 flex items-center gap-2">
+          <div className="bg-card border border-border rounded-xl p-6">
+            <h3 className="text-xl font-display text-foreground mb-4 flex items-center gap-2">
               <Globe className="text-primary" /> {t("live.where_to_watch")}
             </h3>
             <div className="grid sm:grid-cols-2 gap-4">
               {broadcasters.map((b) => (
                 <div key={b.country} className="flex justify-between items-center p-3 rounded-lg bg-white/5">
                   <span className="text-muted-foreground">{b.country}</span>
-                  <span className="font-bold text-white">{b.channel}</span>
+                  <span className="font-bold text-foreground">{b.channel}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="bg-card border border-white/10 rounded-xl flex flex-col h-[600px] lg:h-auto">
-          <div className="p-4 border-b border-white/10 bg-sidebar rounded-t-xl font-display text-lg flex justify-between items-center">
+        <div className="bg-card border border-border rounded-xl flex flex-col h-[600px] lg:h-auto">
+          <div className="p-4 border-b border-border bg-sidebar rounded-t-xl font-display text-lg flex justify-between items-center">
             <span>{t("live.chat_title")}</span>
             {onlineCount > 0 && (
               <div className="text-xs text-primary bg-primary/10 px-2 py-1 rounded">
@@ -160,14 +160,14 @@ export default function Live() {
                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </span>
                 </div>
-                <div className="text-sm bg-white/5 p-2 rounded-lg rounded-tl-none w-fit max-w-[85%] text-white/90">
+                <div className="text-sm bg-white/5 p-2 rounded-lg rounded-tl-none w-fit max-w-[85%] text-foreground/90">
                   {msg.content}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="p-3 border-t border-white/10 bg-sidebar/50 rounded-b-xl">
+          <div className="p-3 border-t border-border bg-sidebar/50 rounded-b-xl">
             <div className="flex gap-2 mb-2">
               {["🔥", "🏆", "⚽", "❤️"].map((emoji) => (
                 <button
@@ -188,7 +188,7 @@ export default function Live() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t("live.message_placeholder")}
                   maxLength={500}
-                  className="flex-1 bg-background border border-white/10 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-white"
+                  className="flex-1 bg-background border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-foreground"
                 />
                 <button
                   type="submit"

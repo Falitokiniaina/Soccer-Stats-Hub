@@ -79,17 +79,17 @@ export default function Admin() {
         <>
           {/* KPI stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            <div className="bg-card border border-white/10 rounded-xl p-6">
+            <div className="bg-card border border-border rounded-xl p-6">
               <Users className="w-6 h-6 text-primary mb-3" />
               <div className="text-3xl font-display text-white mb-1">{stats?.totalUsers ?? 0}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("admin.users")}</div>
             </div>
-            <div className="bg-card border border-white/10 rounded-xl p-6">
+            <div className="bg-card border border-border rounded-xl p-6">
               <TrendingUp className="w-6 h-6 text-accent mb-3" />
               <div className="text-3xl font-display text-white mb-1">{stats?.totalPredictions ?? 0}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("admin.predictions_count")}</div>
             </div>
-            <div className="bg-card border border-white/10 rounded-xl p-6">
+            <div className="bg-card border border-border rounded-xl p-6">
               <MousePointerClick className="w-6 h-6 text-[#00e676] mb-3" />
               <div className="text-3xl font-display text-white mb-1">{stats?.totalAffiliateClicks ?? 0}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("admin.affiliate_clicks")}</div>
@@ -102,7 +102,7 @@ export default function Admin() {
           </div>
 
           {/* Donation Config Editor */}
-          <div className="bg-card border border-white/10 rounded-xl p-6 mb-8">
+          <div className="bg-card border border-border rounded-xl p-6 mb-8">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-display text-xl text-white">{t("admin.donation_config")}</h2>
               <button
@@ -140,7 +140,7 @@ export default function Admin() {
                     step="0.01"
                     value={donationForm.totalCollectedEuros}
                     onChange={(e) => setDonationForm((p) => ({ ...p, totalCollectedEuros: e.target.value }))}
-                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
 
@@ -151,7 +151,7 @@ export default function Admin() {
                     type="text"
                     value={donationForm.campaignTitle}
                     onChange={(e) => setDonationForm((p) => ({ ...p, campaignTitle: e.target.value }))}
-                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
 
@@ -162,7 +162,7 @@ export default function Admin() {
                     value={donationForm.campaignDescription}
                     onChange={(e) => setDonationForm((p) => ({ ...p, campaignDescription: e.target.value }))}
                     rows={3}
-                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-none"
                   />
                 </div>
 
@@ -174,7 +174,7 @@ export default function Admin() {
                     value={donationForm.weroPhone}
                     onChange={(e) => setDonationForm((p) => ({ ...p, weroPhone: e.target.value }))}
                     placeholder="+33753334545"
-                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
 
@@ -186,7 +186,7 @@ export default function Admin() {
                     value={donationForm.featuredPhotoUrl}
                     onChange={(e) => setDonationForm((p) => ({ ...p, featuredPhotoUrl: e.target.value }))}
                     placeholder="https://..."
-                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t("admin.featured_photo_hint")}</p>
                 </div>
@@ -201,7 +201,7 @@ export default function Admin() {
                     onChange={(e) => setDonationForm((p) => ({ ...p, testimonialsRaw: e.target.value }))}
                     rows={6}
                     placeholder={`${t("donation.testimonial_1")}\n${t("donation.testimonial_2")}`}
-                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-y font-mono"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-y font-mono"
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t("admin.testimonials_format")}</p>
                 </div>
@@ -219,8 +219,8 @@ export default function Admin() {
           </div>
 
           {/* Users Table */}
-          <div className="bg-card border border-white/10 rounded-xl overflow-hidden">
-            <div className="p-4 border-b border-white/5 bg-sidebar font-display text-lg">
+          <div className="bg-card border border-border rounded-xl overflow-hidden">
+            <div className="p-4 border-b border-border bg-sidebar font-display text-lg">
               {t("admin.recent_users")}
             </div>
             <div className="overflow-x-auto">
@@ -236,7 +236,7 @@ export default function Admin() {
                 </thead>
                 <tbody>
                   {usersData?.users?.map((u) => (
-                    <tr key={u.id} className="border-b border-white/5 last:border-0">
+                    <tr key={u.id} className="border-b border-border last:border-0">
                       <td className="px-4 py-3 font-medium text-white">{u.displayName}</td>
                       <td className="px-4 py-3 text-muted-foreground">{u.email || "-"}</td>
                       <td className="px-4 py-3">

@@ -17,7 +17,7 @@ export default function Associations() {
     <div className="container mx-auto px-4 py-16 min-h-screen">
       <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
         <div>
-          <h1 className="text-4xl font-display text-white mb-2">{t("nav.associations")}</h1>
+          <h1 className="text-4xl font-display text-foreground mb-2">{t("nav.associations")}</h1>
           <p className="text-muted-foreground">Découvrez et rejoignez les clubs et associations sportives mondiales.</p>
         </div>
         <button className="bg-accent text-accent-foreground font-bold px-6 py-2 rounded-md shadow-[0_0_10px_rgba(255,215,0,0.3)] hover:scale-105 transition-transform">
@@ -29,12 +29,12 @@ export default function Associations() {
         <input 
           type="text"
           placeholder="Rechercher une association..."
-          className="flex-1 bg-card border border-white/10 rounded-md px-4 py-2 focus:outline-none focus:border-primary text-white"
+          className="flex-1 bg-card border border-border rounded-md px-4 py-2 focus:outline-none focus:border-primary text-foreground"
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
         <select
-          className="bg-card border border-white/10 rounded-md px-4 py-2 focus:outline-none focus:border-primary text-white"
+          className="bg-card border border-border rounded-md px-4 py-2 focus:outline-none focus:border-primary text-foreground"
           value={region}
           onChange={e => setRegion(e.target.value)}
         >
@@ -52,9 +52,9 @@ export default function Associations() {
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {associations?.map(assoc => (
-            <div key={assoc.id} className="bg-card border border-white/10 rounded-xl p-6 hover:border-accent/50 transition-colors flex flex-col">
+            <div key={assoc.id} className="bg-card border border-border rounded-xl p-6 hover:border-accent/50 transition-colors flex flex-col">
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-16 h-16 rounded-full bg-background border border-white/5 flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="w-16 h-16 rounded-full bg-background border border-border flex items-center justify-center shrink-0 overflow-hidden">
                   {assoc.logoUrl ? (
                     <img src={assoc.logoUrl} alt={assoc.name} className="w-full h-full object-cover" />
                   ) : (
@@ -62,7 +62,7 @@ export default function Associations() {
                   )}
                 </div>
                 <div>
-                  <h3 className="font-display text-xl text-white leading-tight mb-1">{assoc.name}</h3>
+                  <h3 className="font-display text-xl text-foreground leading-tight mb-1">{assoc.name}</h3>
                   <div className="text-xs text-primary font-bold uppercase tracking-wider">{assoc.sport}</div>
                 </div>
               </div>
@@ -71,7 +71,7 @@ export default function Associations() {
                 {assoc.description}
               </p>
 
-              <div className="space-y-2 text-sm text-white/70 pt-4 border-t border-white/5">
+              <div className="space-y-2 text-sm text-foreground/70 pt-4 border-t border-border">
                 <div className="flex items-center gap-2">
                   <Globe className="w-4 h-4 text-accent" /> {assoc.region}, {assoc.country}
                 </div>
@@ -84,12 +84,12 @@ export default function Associations() {
 
               <div className="flex gap-2 mt-6">
                 {assoc.website && (
-                  <a href={assoc.website} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 text-white rounded-md transition-colors text-sm">
+                  <a href={assoc.website} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 text-foreground rounded-md transition-colors text-sm">
                     <ExternalLink size={16} /> Site Web
                   </a>
                 )}
                 {assoc.contactEmail && (
-                  <a href={`mailto:${assoc.contactEmail}`} className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 text-white rounded-md transition-colors text-sm">
+                  <a href={`mailto:${assoc.contactEmail}`} className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 text-foreground rounded-md transition-colors text-sm">
                     <Mail size={16} /> Contact
                   </a>
                 )}

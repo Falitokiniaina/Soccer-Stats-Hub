@@ -1,24 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Sport Pour Tous — FIFA 2026</title>
-    <meta name="description" content="Sport Pour Tous — FIFA 2026 — built on Replit. Update this description to reflect the app." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+    <!-- Primary Meta -->
+    <title>Sport Pour Tous — FIFA World Cup 2026 | Foot, Pronostics &amp; Solidarité</title>
+    <meta name="description" content="Sport pour tous, le sport unit les communautés, inspire les jeunes et donne de l'espoir. Hub FIFA 2026 : calendriers, pronostics, résultats en direct, solidarité pour enfants malades à Madagascar." />
+    <meta name="keywords" content="FIFA 2026, Coupe du Monde 2026, World Cup 2026, sport pour tous, football 2026, pronostics foot, résultats foot, calendrier FIFA 2026, groupes FIFA 2026, matchs FIFA 2026, sport solidarité, don Madagascar, enfants malades Madagascar, sport unite communautés, sport inspire jeunes, sport espoir, foot USA Canada Mexique, football communauté, scores en direct, live scores foot, actu football, news foot, paris sportifs, pronostics coupe du monde, équipes 2026, phase de groupes 2026, quart de finale 2026, demi finale 2026, finale 2026" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Sport Pour Tous — FIFA 2026" />
-    <meta property="og:description" content="Sport Pour Tous — FIFA 2026 — built on Replit. Update this description to reflect the app." />
+    <meta name="author" content="Sport Pour Tous" />
+    <meta name="language" content="fr" />
+
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sport Pour Tous — FIFA World Cup 2026" />
+    <meta property="og:description" content="Sport pour tous, le sport unit les communautés, inspire les jeunes et donne de l'espoir. Pronostics, résultats en direct et solidarité pour la Coupe du Monde FIFA 2026." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518605368461-1e12d536ed77?auto=format&fit=crop&q=80&w=1200&h=630" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FIFA World Cup 2026 — Sport Pour Tous" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Sport Pour Tous" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sport Pour Tous — FIFA 2026" />
-    <meta name="twitter:description" content="Sport Pour Tous — FIFA 2026 — built on Replit. Update this description to reflect the app." />
+    <meta name="twitter:title" content="Sport Pour Tous — FIFA World Cup 2026" />
+    <meta name="twitter:description" content="Sport pour tous, le sport unit les communautés, inspire les jeunes et donne de l'espoir. FIFA 2026 : pronostics, résultats en direct, solidarité Madagascar." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1518605368461-1e12d536ed77?auto=format&fit=crop&q=80&w=1200&h=630" />
+
+    <!-- PWA / Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#39ff14" />
+    <meta name="theme-color" content="#3d9970" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#39ff14" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/logo.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD: WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Sport Pour Tous",
+      "description": "Sport pour tous, le sport unit les communautés, inspire les jeunes et donne de l'espoir.",
+      "inLanguage": ["fr", "en", "mg"]
+    }
+    </script>
+
+    <!-- JSON-LD: SportsEvent -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsEvent",
+      "name": "FIFA World Cup 2026",
+      "startDate": "2026-06-11",
+      "endDate": "2026-07-19",
+      "location": {
+        "@type": "Place",
+        "name": "USA, Canada, Mexique — Amérique du Nord"
+      },
+      "organizer": {
+        "@type": "SportsOrganization",
+        "name": "FIFA"
+      },
+      "description": "La Coupe du Monde de Football FIFA 2026 avec 48 équipes — USA, Canada, Mexique."
+    }
+    </script>
+
+    <!-- Preload theme: apply class before render to avoid flash -->
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('sport-pour-tous-theme');
+          document.documentElement.classList.add((t === 'dark' || t === 'light') ? t : 'light');
+        } catch(e) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

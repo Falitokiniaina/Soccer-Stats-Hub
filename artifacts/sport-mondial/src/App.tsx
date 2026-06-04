@@ -10,6 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { FloatingDonateButton } from "@/components/FloatingDonateButton";
 import { FloatingShareBar } from "@/components/FloatingShareBar";
 import { FooterNewsletter } from "@/components/FooterNewsletter";
+import { useTheme } from "@/hooks/useTheme";
 
 // Pages
 import Home from "./pages/home";
@@ -261,9 +262,15 @@ function ClerkProviderWithRoutes() {
   );
 }
 
+function ThemeInitializer() {
+  useTheme();
+  return null;
+}
+
 function App() {
   return (
     <TooltipProvider>
+      <ThemeInitializer />
       <WouterRouter base={basePath}>
         <ClerkProviderWithRoutes />
       </WouterRouter>

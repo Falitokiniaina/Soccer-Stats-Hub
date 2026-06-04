@@ -71,7 +71,7 @@ export default function News() {
         <button
           onClick={handleRefresh}
           disabled={isRefreshing}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-white/10 hover:border-primary/50 text-sm font-medium text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border hover:border-primary/50 text-sm font-medium text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
         >
           <FaSync size={12} className={isRefreshing ? "animate-spin" : ""} />
           {t("news.refresh")}
@@ -86,7 +86,7 @@ export default function News() {
             className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
               (sport === cat) || (!sport && cat === "Tout")
                 ? "bg-primary text-primary-foreground shadow-[0_0_10px_rgba(57,255,20,0.4)]"
-                : "bg-card border border-white/10 hover:border-primary/50 text-muted-foreground"
+                : "bg-card border border-border hover:border-primary/50 text-muted-foreground"
             }`}
           >
             {cat === "Tout" ? t("news.filter_all") : cat}
@@ -99,7 +99,7 @@ export default function News() {
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {news?.map((article, idx) => (
-            <div key={article.id} className="bg-card border border-white/10 rounded-xl overflow-hidden group flex flex-col">
+            <div key={article.id} className="bg-card border border-border rounded-xl overflow-hidden group flex flex-col">
               {article.imageUrl && (
                 <div className="relative aspect-video overflow-hidden">
                   {idx === 0 && !sport && (
@@ -125,7 +125,7 @@ export default function News() {
                 <p className="text-sm text-muted-foreground line-clamp-3 mb-4 flex-1">
                   {article.summary}
                 </p>
-                <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                <div className="flex items-center justify-between pt-4 border-t border-border">
                   <div className="flex items-center gap-2">
                     {article.sourceLogoUrl && (
                       <img src={article.sourceLogoUrl} alt={article.sourceName} className="w-5 h-5 object-contain" />

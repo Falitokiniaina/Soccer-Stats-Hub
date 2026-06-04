@@ -46,7 +46,7 @@ export default function Predictions() {
   return (
     <div className="container mx-auto px-4 py-16 min-h-screen">
       <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
-        <h1 className="text-4xl font-display text-white">{t("nav.predictions")}</h1>
+        <h1 className="text-4xl font-display text-foreground">{t("nav.predictions")}</h1>
         <button
           type="button"
           onClick={handleShare}
@@ -58,13 +58,13 @@ export default function Predictions() {
 
       <div className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <h2 className="text-2xl font-display text-white mb-4">{t("predictions.upcoming_matches")}</h2>
+          <h2 className="text-2xl font-display text-foreground mb-4">{t("predictions.upcoming_matches")}</h2>
 
           {isLoading ? (
             <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>
           ) : (
             upcomingMatches?.map((match) => (
-              <div key={match.id} className="bg-card border border-white/10 rounded-xl p-6">
+              <div key={match.id} className="bg-card border border-border rounded-xl p-6">
                 <div className="flex justify-between items-center mb-6">
                   <div className="text-sm text-muted-foreground">
                     {new Date(match.kickoffUtc).toLocaleString()}
@@ -114,7 +114,7 @@ export default function Predictions() {
                     </button>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground border border-white/5 rounded-lg bg-white/5">
+                  <div className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground border border-border rounded-lg bg-white/5">
                     <Lock size={14} />
                     <a href="/sign-in" className="text-primary hover:underline">{t("predictions.login_to_predict")}</a>
                   </div>
@@ -134,7 +134,7 @@ export default function Predictions() {
               {leaders?.map((l, i) => (
                 <div
                   key={l.userId}
-                  className="flex items-center gap-4 bg-background/50 p-3 rounded-lg border border-white/5"
+                  className="flex items-center gap-4 bg-background/50 p-3 rounded-lg border border-border"
                 >
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center font-display text-xl ${
@@ -143,7 +143,7 @@ export default function Predictions() {
                         : i === 1
                         ? "bg-gray-300 text-background"
                         : i === 2
-                        ? "bg-amber-700 text-white"
+                        ? "bg-amber-700 text-foreground"
                         : "bg-muted text-muted-foreground"
                     }`}
                   >

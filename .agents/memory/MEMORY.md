@@ -1,1 +1,3 @@
 - [Sport Pour Tous FIFA 2026 Architecture](sport-mondial-architecture.md) — full-stack multilingual sports platform key decisions and tech stack
+- [Theme system](theme-system.md) — light (pastel) = default; .dark class on documentElement; stored in localStorage key sport-pour-tous-theme; inline script in index.html prevents FOUC
+- [Flag images](flag-images.md) — flagcdn.com/w{size}/{iso2}.png used for team flags; mapping in src/lib/countryFlags.ts; emoji fallback on img error
