@@ -1,25 +1,24 @@
 ---
 name: Sport Pour Tous FIFA 2026 Architecture
-description: Key architecture decisions, tech stack, and conventions for the multilingual sports platform
+description: Durable architectural decisions and non-obvious conventions for the multilingual sports platform
 ---
 
-# Sport Pour Tous — FIFA 2026
+# Sport Pour Tous — FIFA 2026: Durable Decisions
 
-## Tech Stack
-- Frontend: React + Vite at `/` (artifact: `artifacts/sport-mondial`, port 23630)
-- Backend: Express + Socket.io at port 8080 (artifact: `artifacts/api-server`)
-- DB: PostgreSQL via Drizzle ORM (`@workspace/db`)
-- Auth: Replit-managed Clerk (`@clerk/react` frontend, `@clerk/express` backend)
-- i18n: i18next + react-i18next (fr default, en, mg)
-- API client: Orval-generated hooks from `@workspace/api-client-react`
+## Non-obvious framework choices
+- Router: `wouter` (NOT react-router-dom). All `<Link>` and `useLocation` come from `wouter`.
+- Clerk package on frontend: `@clerk/react` (NOT `@clerk/clerk-react`). Available hooks: `useUser`, `useClerk`, `useAuth`, `Show`.
+- API client hooks: Orval-generated from `@workspace/api-client-react`; leaderboard entry shape has `totalPredictions`, `correctPredictions`, `totalPoints`, `accuracy` (0–1 float), `rank`, `displayName`.
 
-## Key Decisions
-- **Wero payment**: phone +33753334545 stored as WERO_PHONE env var; mobile opens `wero://pay?phone=+33753334545` deep link
-- **Socket.io path**: `/ws/socket.io` (WS at `/ws` prefix)
-- **Seed script**: `artifacts/sport-mondial/node_modules/.bin/tsx lib/db/src/seed.ts` (tsx from sport-mondial's node_modules)
-- **Rate limiter**: `app.set("trust proxy", 1)` required before express-rate-limit (Replit proxy sets X-Forwarded-For)
-- **Clerk proxy**: clerkProxyMiddleware MUST be mounted before body parsers in app.ts
-- **DB tables**: matches, predictions, sport_events, associations, sponsorships, blog_articles, donation_config, affiliate_clicks, users, news_sources, chat_messages
+## Middleware ordering (critical, breaks silently if wrong)
+- Clerk proxy middleware MUST be mounted before body parsers (`json`, `urlencoded`) in api-server — it streams raw bytes.
+- `app.set("trust proxy", 1)` MUST precede express-rate-limit — Replit proxy injects X-Forwarded-For.
 
-**Why:** Replit proxy sends X-Forwarded-For so trust proxy setting needed; Clerk proxy streams raw bytes so must precede json/urlencoded parsers.
-**How to apply:** Always check these settings when adding new middleware to api-server/src/app.ts.
+**Why:** Replit runs behind a reverse proxy; Clerk proxy needs raw byte access before body is consumed.
+**How to apply:** When adding new middleware to api-server/src/app.ts, always check insertion order relative to clerkProxy and body parsers.
+
+## Security invariant
+- `requireAdmin` is strict in ALL environments. `ALLOW_ALL_ADMINS_IN_DEV=true` must be set explicitly to bypass. Without `ADMIN_CLERK_USER_IDS`, all requests return 403.
+
+## Socket.io path
+- `/ws/socket.io` — both server and client must use this path prefix consistently.

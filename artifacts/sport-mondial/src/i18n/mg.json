@@ -59,7 +59,25 @@
     "trust_secure": "100% Azo antoka",
     "trust_receipt": "Fiangonana hetra",
     "trust_no_fees": "0% sarany",
-    "total_label": "Fitambarany azo"
+    "total_label": "Fitambarany azo",
+    "each_euro": "Ny euro tsirairay dia manan-danja. Misaotra.",
+    "tab_wero": "Wero / Lydia",
+    "open_wero": "Sokafy Wero —",
+    "copy_number": "Adikao ny laharana",
+    "iban_copied": "Voadika ny IBAN!",
+    "photo_coming": "Sary ho avy",
+    "impact_children": "ankizy nosahanan'ny",
+    "impact_children_count": "247",
+    "impact_treatments": "fitsaboana nentana",
+    "impact_treatments_count": "1 200+",
+    "impact_hospitals": "hopitaly mpiara-miombon'antoka",
+    "impact_hospitals_count": "14",
+    "impact_countries": "firenena mpanome",
+    "impact_countries_count": "12",
+    "testimonial_1": "Noho ny fanomezana azo, afaka nandoa ny fanafody ho an'ny ankizy 23 izahay tamin'ity volana ity. — Sœur Marie, CHU Antananarivo",
+    "testimonial_2": "Ny zanako lahy dia tao amin'ny hopitaly nandritra ny herinandro 3. Raha tsy ny fanampianareo, tsy ho afaka nandoa ny fitsaboana aho. Misaotra avy amin'ny fony. — Neny Volana",
+    "testimonial_3": "Ny fikambana dia nandoa fandidiana maika roa noho ny fandraisana anjaran'ny diaspora. — Dr Rakoto, dokotera ankizy",
+    "testimonial_4": "Ny ankizy ireo dia nahita ny hatsemboany indray. Ny fanatanjahantena sy ny firaisankina dia afaka manova ny fiainana marina. — Ekipa mpanolo-tsaina Sport Pour Tous"
   },
   "news": {
     "categories": "Sokajy",
@@ -162,7 +180,13 @@
     "donation_config": "Fitoeram-bola Fanomezana",
     "total_collected": "Fitambarany azo (€)",
     "campaign_title": "Lohateny fampielezan-kevitra",
+    "campaign_description": "Famaritana ny fampielezan-kevitra",
     "wero_phone": "Laharana Wero",
+    "testimonials": "Vavolombelona",
+    "testimonials_count": "vavolombelona",
+    "testimonials_hint": "iray isaky ny andalana",
+    "testimonials_format": "Format: lahatsoratra — Mpanoratra, Andraikitra",
+    "edit": "Hanova",
     "save": "Voatahiry"
   }
 }

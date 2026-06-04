@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useGetAdminStats, useListAdminUsers, useUpdateDonationConfig, useGetDonationConfig } from "@workspace/api-client-react";
 import { useState } from "react";
-import { Users, TrendingUp, Heart, MousePointerClick, ShieldAlert, Save } from "lucide-react";
+import { Users, TrendingUp, Heart, MousePointerClick, ShieldAlert, Save, ChevronDown, ChevronUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Admin() {
@@ -12,24 +12,48 @@ export default function Admin() {
   const { data: donationConfig, refetch: refetchDonation } = useGetDonationConfig();
   const updateDonationConfig = useUpdateDonationConfig();
 
+  const [editingDonation, setEditingDonation] = useState(false);
   const [donationForm, setDonationForm] = useState({
     totalCollectedEuros: "",
     campaignTitle: "",
+    campaignDescription: "",
     weroPhone: "",
+    testimonialsRaw: "",
   });
-  const [editingDonation, setEditingDonation] = useState(false);
+
+  const handleDonationEdit = () => {
+    if (!editingDonation) {
+      setDonationForm({
+        totalCollectedEuros: String(donationConfig?.totalCollectedEuros ?? ""),
+        campaignTitle: donationConfig?.campaignTitle ?? "",
+        campaignDescription: (donationConfig?.campaignDescription as string) ?? "",
+        weroPhone: donationConfig?.weroPhone ?? "",
+        testimonialsRaw: Array.isArray(donationConfig?.testimonials)
+          ? (donationConfig.testimonials as string[]).join("\n")
+          : "",
+      });
+    }
+    setEditingDonation((v) => !v);
+  };
 
   const handleDonationSave = () => {
     const updates: Record<string, unknown> = {};
-    if (donationForm.totalCollectedEuros) updates.totalCollectedEuros = parseFloat(donationForm.totalCollectedEuros);
-    if (donationForm.campaignTitle) updates.campaignTitle = donationForm.campaignTitle;
-    if (donationForm.weroPhone) updates.weroPhone = donationForm.weroPhone;
+    const amount = parseFloat(donationForm.totalCollectedEuros);
+    if (!isNaN(amount)) updates.totalCollectedEuros = amount;
+    if (donationForm.campaignTitle.trim()) updates.campaignTitle = donationForm.campaignTitle.trim();
+    if (donationForm.campaignDescription.trim()) updates.campaignDescription = donationForm.campaignDescription.trim();
+    if (donationForm.weroPhone.trim()) updates.weroPhone = donationForm.weroPhone.trim();
+    if (donationForm.testimonialsRaw.trim()) {
+      updates.testimonials = donationForm.testimonialsRaw
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+    }
 
     updateDonationConfig.mutate({ data: updates as any }, {
       onSuccess: () => {
         toast({ title: t("admin.save"), description: "✓" });
         setEditingDonation(false);
-        setDonationForm({ totalCollectedEuros: "", campaignTitle: "", weroPhone: "" });
         refetchDonation();
       },
       onError: () => {
@@ -49,6 +73,7 @@ export default function Admin() {
         <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>
       ) : (
         <>
+          {/* KPI stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
             <div className="bg-card border border-white/10 rounded-xl p-6">
               <Users className="w-6 h-6 text-primary mb-3" />
@@ -78,51 +103,92 @@ export default function Admin() {
               <h2 className="font-display text-xl text-white">{t("admin.donation_config")}</h2>
               <button
                 type="button"
-                onClick={() => setEditingDonation(!editingDonation)}
-                className="text-xs text-primary hover:underline"
+                onClick={handleDonationEdit}
+                className="flex items-center gap-1 text-xs text-primary hover:underline"
               >
-                {editingDonation ? t("common.no_data") : "Modifier"}
+                {editingDonation ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {editingDonation ? t("common.no_data") : t("admin.edit")}
               </button>
             </div>
-            {donationConfig && (
-              <div className="text-sm text-muted-foreground mb-4">
-                {t("admin.total_collected")}: <span className="text-primary font-bold">{donationConfig.totalCollectedEuros} €</span>
-                {" | "}Wero: <span className="text-white">{donationConfig.weroPhone}</span>
+
+            {/* Current values summary */}
+            {donationConfig && !editingDonation && (
+              <div className="text-sm text-muted-foreground space-y-1">
+                <div>{t("admin.total_collected")}: <span className="text-primary font-bold">{donationConfig.totalCollectedEuros} €</span></div>
+                <div>{t("admin.wero_phone")}: <span className="text-white">{donationConfig.weroPhone}</span></div>
+                <div>{t("admin.campaign_title")}: <span className="text-white">{(donationConfig as any).campaignTitle || "—"}</span></div>
+                {(donationConfig as any).campaignDescription && (
+                  <div>{t("admin.campaign_description")}: <span className="text-white/70 text-xs">{(donationConfig as any).campaignDescription}</span></div>
+                )}
+                {Array.isArray(donationConfig.testimonials) && donationConfig.testimonials.length > 0 && (
+                  <div>{t("admin.testimonials")}: <span className="text-white">{(donationConfig.testimonials as string[]).length} {t("admin.testimonials_count")}</span></div>
+                )}
               </div>
             )}
+
             {editingDonation && (
               <div className="grid gap-4">
+                {/* Total collected */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.total_collected")}</label>
                   <input
                     type="number"
                     step="0.01"
-                    placeholder={String(donationConfig?.totalCollectedEuros ?? "")}
                     value={donationForm.totalCollectedEuros}
                     onChange={(e) => setDonationForm((p) => ({ ...p, totalCollectedEuros: e.target.value }))}
                     className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
+
+                {/* Campaign title */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.campaign_title")}</label>
                   <input
                     type="text"
-                    placeholder={donationConfig?.campaignTitle ?? ""}
                     value={donationForm.campaignTitle}
                     onChange={(e) => setDonationForm((p) => ({ ...p, campaignTitle: e.target.value }))}
                     className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
+
+                {/* Campaign description */}
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t("admin.campaign_description")}</label>
+                  <textarea
+                    value={donationForm.campaignDescription}
+                    onChange={(e) => setDonationForm((p) => ({ ...p, campaignDescription: e.target.value }))}
+                    rows={3}
+                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-none"
+                  />
+                </div>
+
+                {/* Wero phone */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.wero_phone")}</label>
                   <input
                     type="text"
-                    placeholder={donationConfig?.weroPhone ?? "+33753334545"}
                     value={donationForm.weroPhone}
                     onChange={(e) => setDonationForm((p) => ({ ...p, weroPhone: e.target.value }))}
+                    placeholder="+33753334545"
                     className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
+
+                {/* Testimonials (one per line) */}
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">
+                    {t("admin.testimonials")} <span className="text-white/30">({t("admin.testimonials_hint")})</span>
+                  </label>
+                  <textarea
+                    value={donationForm.testimonialsRaw}
+                    onChange={(e) => setDonationForm((p) => ({ ...p, testimonialsRaw: e.target.value }))}
+                    rows={6}
+                    placeholder={`${t("donation.testimonial_1")}\n${t("donation.testimonial_2")}`}
+                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-y font-mono"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">{t("admin.testimonials_format")}</p>
+                </div>
+
                 <button
                   type="button"
                   onClick={handleDonationSave}

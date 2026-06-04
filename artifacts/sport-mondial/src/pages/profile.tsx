@@ -42,16 +42,17 @@ export default function Profile() {
   const avatarUrl = user.imageUrl;
   const memberSince = new Date(user.createdAt ?? Date.now()).toLocaleDateString("fr-FR", { year: "numeric", month: "long" });
 
-  const myLeaderboardEntry = leaderboard?.find((e: any) => e.userId === user.id);
-  const rank = myLeaderboardEntry ? leaderboard!.indexOf(myLeaderboardEntry) + 1 : null;
+  const myEntry = leaderboard?.find((e: any) => e.userId === user.id);
+  const rank = myEntry ? (leaderboard!.indexOf(myEntry) + 1) : null;
+  const accuracyPct = myEntry ? Math.round(Number(myEntry.accuracy) * 100) : null;
 
   const BADGES = [
-    { emoji: "🏆", label: t("profile.badge_prophet"), earned: !!myLeaderboardEntry },
+    { emoji: "🏆", label: t("profile.badge_prophet"), earned: !!myEntry },
     { emoji: "🌍", label: t("profile.badge_worldcup"), earned: true },
     { emoji: "❤️", label: t("profile.badge_donor"), earned: false },
     { emoji: "💬", label: t("profile.badge_chatter"), earned: true },
     { emoji: "⚡", label: t("profile.badge_fast"), earned: false },
-    { emoji: "🎯", label: t("profile.badge_accurate"), earned: !!(myLeaderboardEntry?.accuracy && Number(myLeaderboardEntry.accuracy) >= 50) },
+    { emoji: "🎯", label: t("profile.badge_accurate"), earned: !!(myEntry && Number(myEntry.accuracy) >= 0.5) },
   ];
 
   return (
@@ -89,13 +90,13 @@ export default function Profile() {
         <div className="grid grid-cols-3 gap-4">
           <div className="bg-card border border-white/5 rounded-xl p-5 text-center">
             <div className="text-3xl font-display text-primary mb-1">
-              {myLeaderboardEntry?.predictions ?? "—"}
+              {myEntry?.totalPredictions ?? "—"}
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("profile.predictions")}</div>
           </div>
           <div className="bg-card border border-white/5 rounded-xl p-5 text-center">
             <div className="text-3xl font-display text-accent mb-1">
-              {myLeaderboardEntry?.accuracy != null ? `${myLeaderboardEntry.accuracy}%` : "—"}
+              {accuracyPct != null ? `${accuracyPct}%` : "—"}
             </div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("predictions.accuracy")}</div>
           </div>
@@ -126,7 +127,7 @@ export default function Profile() {
         </div>
 
         {/* Leaderboard position */}
-        {myLeaderboardEntry && (
+        {myEntry && (
           <div className="bg-card border border-white/5 rounded-xl p-6">
             <h3 className="text-xl font-display text-white mb-4">{t("profile.my_ranking")}</h3>
             <div className="flex items-center gap-6 bg-background/50 rounded-xl p-4 border border-primary/20">
@@ -134,7 +135,7 @@ export default function Profile() {
               <div>
                 <div className="font-bold text-white">{displayName}</div>
                 <div className="text-sm text-muted-foreground">
-                  {myLeaderboardEntry.predictions} {t("profile.predictions").toLowerCase()} · {myLeaderboardEntry.accuracy}% {t("predictions.accuracy").toLowerCase()}
+                  {myEntry.totalPredictions} {t("profile.predictions").toLowerCase()} · {accuracyPct}% {t("predictions.accuracy").toLowerCase()}
                 </div>
               </div>
             </div>

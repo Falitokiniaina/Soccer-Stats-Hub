@@ -59,7 +59,25 @@
     "trust_secure": "100% Secure",
     "trust_receipt": "Tax receipt",
     "trust_no_fees": "0% fees",
-    "total_label": "Total collected"
+    "total_label": "Total collected",
+    "each_euro": "Every euro counts. Thank you.",
+    "tab_wero": "Wero / Lydia",
+    "open_wero": "Open Wero —",
+    "copy_number": "Copy number",
+    "iban_copied": "IBAN copied!",
+    "photo_coming": "Photo coming soon",
+    "impact_children": "children helped",
+    "impact_children_count": "247",
+    "impact_treatments": "treatments funded",
+    "impact_treatments_count": "1,200+",
+    "impact_hospitals": "partner hospitals",
+    "impact_hospitals_count": "14",
+    "impact_countries": "donor countries",
+    "impact_countries_count": "12",
+    "testimonial_1": "Thanks to the donations received, we were able to pay for medication for 23 children this month. — Sister Marie, CHU Antananarivo",
+    "testimonial_2": "My son had been hospitalized for 3 weeks. Without your help, I couldn't have paid for his care. Thank you from the bottom of my heart. — Mother Volana",
+    "testimonial_3": "The association funded two urgent surgeries thanks to contributions from the diaspora. — Dr Rakoto, pediatric surgeon",
+    "testimonial_4": "These children have found their smile again. Sports and solidarity can truly change lives. — Sport Pour Tous volunteer team"
   },
   "news": {
     "categories": "Categories",
@@ -162,7 +180,13 @@
     "donation_config": "Donation Configuration",
     "total_collected": "Total Collected (€)",
     "campaign_title": "Campaign Title",
+    "campaign_description": "Campaign Description",
     "wero_phone": "Wero Phone",
+    "testimonials": "Testimonials",
+    "testimonials_count": "testimonials",
+    "testimonials_hint": "one per line",
+    "testimonials_format": "Format: testimonial text — Author, Role",
+    "edit": "Edit",
     "save": "Save"
   }
 }

@@ -59,7 +59,25 @@
     "trust_secure": "100% Sécurisé",
     "trust_receipt": "Reçu fiscal",
     "trust_no_fees": "0% de frais",
-    "total_label": "Total collecté"
+    "total_label": "Total collecté",
+    "each_euro": "Chaque euro compte. Merci.",
+    "tab_wero": "Wero / Lydia",
+    "open_wero": "Ouvrir Wero —",
+    "copy_number": "Copier le numéro",
+    "iban_copied": "IBAN copié !",
+    "photo_coming": "Photo à venir",
+    "impact_children": "enfants aidés",
+    "impact_children_count": "247",
+    "impact_treatments": "traitements financés",
+    "impact_treatments_count": "1 200+",
+    "impact_hospitals": "établissements partenaires",
+    "impact_hospitals_count": "14",
+    "impact_countries": "pays donateurs",
+    "impact_countries_count": "12",
+    "testimonial_1": "Grâce aux dons reçus, nous avons pu payer les médicaments de 23 enfants ce mois-ci. — Sœur Marie, CHU Antananarivo",
+    "testimonial_2": "Mon fils était hospitalisé depuis 3 semaines. Sans votre aide, je n'aurais pas pu payer les soins. Merci du fond du cœur. — Maman Volana",
+    "testimonial_3": "L'association a financé deux opérations chirurgicales urgentes grâce aux contributions de la diaspora. — Dr Rakoto, chirurgien pédiatrique",
+    "testimonial_4": "Ces enfants ont retrouvé le sourire. Le sport et la solidarité peuvent vraiment changer des vies. — Équipe bénévole Sport Pour Tous"
   },
   "news": {
     "categories": "Catégories",
@@ -162,7 +180,13 @@
     "donation_config": "Configuration des Dons",
     "total_collected": "Total collecté (€)",
     "campaign_title": "Titre de la campagne",
+    "campaign_description": "Description de la campagne",
     "wero_phone": "Numéro Wero",
+    "testimonials": "Témoignages",
+    "testimonials_count": "témoignages",
+    "testimonials_hint": "un par ligne",
+    "testimonials_format": "Format : texte du témoignage — Auteur, Rôle",
+    "edit": "Modifier",
     "save": "Enregistrer"
   }
 }
