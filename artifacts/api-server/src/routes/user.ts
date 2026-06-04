@@ -18,7 +18,7 @@ const PatchProfileSchema = z.object({
 router.get("/user/profile", requireAuth, async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = getClerkUserId(req)!;
-    const [user] = await db.select().from(usersTable).where(eq(usersTable.clerkId, userId));
+    const [user] = await db.select().from(usersTable).where(eq(usersTable.id, userId));
     if (!user) {
       res.status(404).json({ error: "User profile not found" });
       return;
@@ -40,12 +40,9 @@ router.get("/user/profile", requireAuth, async (req: Request, res: Response): Pr
     const badge = computeBadge(accuracy, totalPredictions);
 
     res.json({
-      userId: user.clerkId,
+      userId: user.id,
       displayName: user.displayName,
       avatarUrl: user.avatarUrl ?? null,
-      bio: (user as any).bio ?? null,
-      favoriteSport: (user as any).favoriteSport ?? null,
-      nationality: (user as any).nationality ?? null,
       createdAt: user.createdAt.toISOString(),
       stats: {
         totalPredictions,
@@ -78,14 +75,14 @@ router.patch("/user/profile", requireAuth, async (req: Request, res: Response): 
 
     const [user] = await db.update(usersTable)
       .set(updates as any)
-      .where(eq(usersTable.clerkId, userId))
+      .where(eq(usersTable.id, userId))
       .returning();
 
     if (!user) {
       res.status(404).json({ error: "User profile not found" });
       return;
     }
-    res.json({ userId: user.clerkId, displayName: user.displayName, avatarUrl: user.avatarUrl ?? null });
+    res.json({ userId: user.id, displayName: user.displayName, avatarUrl: user.avatarUrl ?? null });
   } catch {
     res.status(500).json({ error: "Failed to update user profile" });
   }
