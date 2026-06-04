@@ -55,8 +55,8 @@ router.get("/matches/groups", async (_req: Request, res: Response): Promise<void
     const standings = Object.entries(groups).map(([group, gMatches]) => {
       const teams: Record<string, any> = {};
       for (const m of gMatches) {
-        if (!teams[m.homeTeam]) teams[m.homeTeam] = { team: m.homeTeam, flag: m.homeFlag, played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 };
-        if (!teams[m.awayTeam]) teams[m.awayTeam] = { team: m.awayTeam, flag: m.awayFlag, played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 };
+        if (!teams[m.homeTeam]) teams[m.homeTeam] = { team: m.homeTeam, flag: m.homeFlag, played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0, status: "active" };
+        if (!teams[m.awayTeam]) teams[m.awayTeam] = { team: m.awayTeam, flag: m.awayFlag, played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0, status: "active" };
         if (m.homeScore !== null && m.awayScore !== null) {
           teams[m.homeTeam].played++; teams[m.awayTeam].played++;
           teams[m.homeTeam].goalsFor += m.homeScore; teams[m.homeTeam].goalsAgainst += m.awayScore;

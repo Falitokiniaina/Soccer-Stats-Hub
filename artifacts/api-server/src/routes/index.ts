@@ -11,6 +11,7 @@ import donationsRouter from "./donations";
 import affiliateRouter from "./affiliate";
 import adminRouter from "./admin";
 import chatRouter from "./chat";
+import userRouter from "./user";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(donationsRouter);
 router.use(affiliateRouter);
 router.use(adminRouter);
 router.use(chatRouter);
+router.use(userRouter);
 
 export default router;

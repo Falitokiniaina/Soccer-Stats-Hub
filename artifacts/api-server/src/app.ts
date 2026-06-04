@@ -11,6 +11,7 @@ import {
   getClerkProxyHost,
 } from "./middlewares/clerkProxyMiddleware";
 import router from "./routes";
+import { csrfProtection } from "./middlewares/csrf";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
@@ -88,6 +89,9 @@ app.use(
     ),
   })),
 );
+
+// CSRF protection: validates Origin/Referer on mutating requests
+app.use("/api", csrfProtection(allowedOrigins));
 
 app.use("/api", router);
 
