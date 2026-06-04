@@ -12,7 +12,10 @@
     "blog": "Blog",
     "donate": "Don",
     "profile": "Profil",
-    "admin": "Admin"
+    "admin": "Admin",
+    "signin": "Connexion",
+    "signup": "Inscription",
+    "signout": "Déconnexion"
   },
   "hero": {
     "opening": "Match d'ouverture",
@@ -40,7 +43,15 @@
     "vote": "Voter",
     "leaderboard": "Classement",
     "top_prophets": "Top Prophètes",
-    "share": "Partager"
+    "share": "Partager",
+    "upcoming_matches": "Matchs à venir",
+    "saved": "Pronostic enregistré !",
+    "saved_desc": "Votre choix a été pris en compte.",
+    "error_login": "Vous devez être connecté pour pronostiquer.",
+    "accuracy": "% précision",
+    "login_to_predict": "Connectez-vous pour voter",
+    "link_copied": "Lien copié",
+    "link_copied_desc": "Partagez vos pronostics avec vos amis !"
   },
   "events": {
     "submit_form": "Créer un événement"
@@ -58,6 +69,35 @@
     "loading": "Chargement...",
     "error": "Une erreur est survenue",
     "login_required": "Connexion requise",
-    "search": "Rechercher"
+    "search": "Rechercher",
+    "ban": "Bannir",
+    "unban": "Réactiver",
+    "no_data": "Aucune donnée."
+  },
+  "live": {
+    "chat_title": "Fan Zone Chat",
+    "where_to_watch": "Où regarder",
+    "stream_placeholder": "Le flux vidéo apparaîtra ici pendant les matchs en direct.",
+    "message_placeholder": "Message...",
+    "online": "En ligne"
+  },
+  "admin": {
+    "title": "Administration",
+    "users": "Utilisateurs",
+    "predictions_count": "Pronostics",
+    "affiliate_clicks": "Clics Affiliation",
+    "donations": "Dons",
+    "recent_users": "Derniers Utilisateurs",
+    "col_name": "Nom",
+    "col_email": "Email",
+    "col_provider": "Provider",
+    "col_created": "Créé le",
+    "col_actions": "Actions",
+    "no_users": "Aucun utilisateur.",
+    "donation_config": "Configuration des Dons",
+    "total_collected": "Total collecté (€)",
+    "campaign_title": "Titre de la campagne",
+    "wero_phone": "Numéro Wero",
+    "save": "Enregistrer"
   }
 }

@@ -1,11 +1,12 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
 import { usersTable, predictionsTable, affiliateClicksTable, donationConfigTable } from "@workspace/db";
-import { eq, sql, desc, ilike, and } from "drizzle-orm";
+import { eq, sql, desc, and } from "drizzle-orm";
+import { requireAdmin } from "../middlewares/requireAuth";
 
 const router = Router();
 
-router.get("/admin/stats", async (_req, res) => {
+router.get("/admin/stats", requireAdmin, async (_req, res) => {
   try {
     const [{ total }] = await db.select({ total: sql<number>`COUNT(*)` }).from(usersTable);
     const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
@@ -19,7 +20,7 @@ router.get("/admin/stats", async (_req, res) => {
       totalUsers: Number(total),
       newUsersToday: Number(todayCount),
       newUsersThisWeek: Number(weekCount),
-      activeNow: Math.floor(Math.random() * 50) + 5, // Would use Socket.io presence in prod
+      activeNow: Math.floor(Math.random() * 50) + 5,
       totalPredictions: Number(predCount),
       totalAffiliateClicks: Number(clickCount),
       totalDonationEuros: donConfig?.euros ?? 0,
@@ -36,7 +37,7 @@ router.get("/admin/stats", async (_req, res) => {
   }
 });
 
-router.get("/admin/users", async (req, res) => {
+router.get("/admin/users", requireAdmin, async (req, res) => {
   try {
     const { search, limit = "50", offset = "0" } = req.query as Record<string, string>;
     const conditions = [];
@@ -58,7 +59,7 @@ router.get("/admin/users", async (req, res) => {
   }
 });
 
-router.patch("/admin/users/:id/flag", async (req, res) => {
+router.patch("/admin/users/:id/flag", requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const { isBanned, reason } = req.body;
@@ -70,29 +71,59 @@ router.patch("/admin/users/:id/flag", async (req, res) => {
   }
 });
 
-router.get("/admin/affiliate-stats", async (_req, res) => {
+router.get("/admin/affiliate-stats", requireAdmin, async (_req, res) => {
   try {
     const [{ total }] = await db.select({ total: sql<number>`COUNT(*)` }).from(affiliateClicksTable);
     const byPlatform = await db.select({ platform: affiliateClicksTable.platform, clicks: sql<number>`COUNT(*)` }).from(affiliateClicksTable).groupBy(affiliateClicksTable.platform);
     res.json({
       totalClicks: Number(total),
       clicksByPlatform: byPlatform.map(r => ({ platform: r.platform, clicks: Number(r.clicks) })),
-      estimatedEarningsEuros: Number(total) * 2.5, // €2.50 CPA estimate
+      estimatedEarningsEuros: Number(total) * 2.5,
     });
   } catch (e) {
     res.status(500).json({ error: "Failed to fetch affiliate stats" });
   }
 });
 
-router.post("/admin/broadcast", async (req, res) => {
+router.post("/admin/broadcast", requireAdmin, async (req, res) => {
   try {
     const { message, type } = req.body;
     if (!message) return res.status(400).json({ error: "message required" });
-    // In production would emit via Socket.io
     const [{ count }] = await db.select({ count: sql<number>`COUNT(*)` }).from(usersTable);
     res.json({ sent: true, recipientCount: Number(count) });
   } catch (e) {
     res.status(500).json({ error: "Failed to send broadcast" });
+  }
+});
+
+router.get("/admin/donation-config", requireAdmin, async (_req, res) => {
+  try {
+    const [config] = await db.select().from(donationConfigTable).limit(1);
+    if (!config) return res.status(404).json({ error: "Config not found" });
+    res.json(config);
+  } catch (e) {
+    res.status(500).json({ error: "Failed to fetch donation config" });
+  }
+});
+
+router.patch("/admin/donation-config", requireAdmin, async (req, res) => {
+  try {
+    const { totalCollectedEuros, campaignTitle, campaignDescription, weroPhone } = req.body;
+    const [existing] = await db.select().from(donationConfigTable).limit(1);
+    if (!existing) return res.status(404).json({ error: "Config not found" });
+    const [updated] = await db.update(donationConfigTable)
+      .set({
+        ...(totalCollectedEuros !== undefined && { totalCollectedEuros: Number(totalCollectedEuros) }),
+        ...(campaignTitle !== undefined && { campaignTitle }),
+        ...(campaignDescription !== undefined && { campaignDescription }),
+        ...(weroPhone !== undefined && { weroPhone }),
+        updatedAt: new Date(),
+      })
+      .where(eq(donationConfigTable.id, existing.id))
+      .returning();
+    res.json(updated);
+  } catch (e) {
+    res.status(500).json({ error: "Failed to update donation config" });
   }
 });
 

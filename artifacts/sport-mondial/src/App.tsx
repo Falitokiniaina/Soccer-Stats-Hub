@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
-import { ClerkProvider, SignIn, SignUp, Show, useClerk } from "@clerk/react";
+import { ClerkProvider, SignIn, SignUp, Show, useClerk, useAuth } from "@clerk/react";
 import { publishableKeyFromHost } from "@clerk/react/internal";
 import { shadcn } from "@clerk/themes";
 import { Toaster } from "@/components/ui/toaster";
@@ -102,6 +102,21 @@ const queryClient = new QueryClient({
   },
 });
 
+function ProtectedAdminRoute() {
+  const { isSignedIn, isLoaded } = useAuth();
+  if (!isLoaded) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground">
+        Chargement...
+      </div>
+    );
+  }
+  if (!isSignedIn) {
+    return <Redirect to={`${basePath}/sign-in`} />;
+  }
+  return <Admin />;
+}
+
 function SignInPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 pt-20">
@@ -169,7 +184,7 @@ function Router() {
         <Route path="/sponsorships" component={Sponsorships} />
         <Route path="/blog" component={Blog} />
         <Route path="/profile" component={Profile} />
-        <Route path="/admin" component={Admin} />
+        <Route path="/admin" component={ProtectedAdminRoute} />
         <Route path="/sign-in/*?" component={SignInPage} />
         <Route path="/sign-up/*?" component={SignUpPage} />
         <Route component={() => (

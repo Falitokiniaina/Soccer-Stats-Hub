@@ -12,7 +12,10 @@
     "blog": "Bolongana",
     "donate": "Fandraisana anjara",
     "profile": "Piraofila",
-    "admin": "Admin"
+    "admin": "Admin",
+    "signin": "Hiditra",
+    "signup": "Misoratra",
+    "signout": "Hivoaka"
   },
   "hero": {
     "opening": "Lalao voalohany",
@@ -40,7 +43,15 @@
     "vote": "Hifidy",
     "leaderboard": "Filaharana",
     "top_prophets": "Maminany tsara",
-    "share": "Hizara"
+    "share": "Hizara",
+    "upcoming_matches": "Lalao ho avy",
+    "saved": "Voatahiry ny faminaniana!",
+    "saved_desc": "Voarakitra ny fifidiananao.",
+    "error_login": "Mila miditra ianao mba haminany.",
+    "accuracy": "% marina",
+    "login_to_predict": "Hiditra mba hifidy",
+    "link_copied": "Voadika ny rohy",
+    "link_copied_desc": "Zarao ny faminanianao amin'ny namanao!"
   },
   "events": {
     "submit_form": "Mamorona hetsika"
@@ -58,6 +69,35 @@
     "loading": "Miandry...",
     "error": "Misy hadisoana",
     "login_required": "Mila fidirana",
-    "search": "Hikaroka"
+    "search": "Hikaroka",
+    "ban": "Voarara",
+    "unban": "Avela hiditra",
+    "no_data": "Tsy misy angona."
+  },
+  "live": {
+    "chat_title": "Fan Zone Chat",
+    "where_to_watch": "Aiza ny hijery",
+    "stream_placeholder": "Hiseho eto ny horonantsary mandritra ny lalao.",
+    "message_placeholder": "Hafatra...",
+    "online": "Ao an-tserasera"
+  },
+  "admin": {
+    "title": "Fitantanana",
+    "users": "Mpampiasa",
+    "predictions_count": "Faminaniana",
+    "affiliate_clicks": "Kilik'affiliation",
+    "donations": "Fanomezana",
+    "recent_users": "Mpampiasa farany",
+    "col_name": "Anarana",
+    "col_email": "Email",
+    "col_provider": "Fomba",
+    "col_created": "Noforonina",
+    "col_actions": "Hetsika",
+    "no_users": "Tsy misy mpampiasa.",
+    "donation_config": "Fitoeram-bola Fanomezana",
+    "total_collected": "Fitambarany azo (€)",
+    "campaign_title": "Lohateny fampielezan-kevitra",
+    "wero_phone": "Laharana Wero",
+    "save": "Voatahiry"
   }
 }

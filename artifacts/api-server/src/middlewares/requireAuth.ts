@@ -1,0 +1,59 @@
+import { type Request, type Response, type NextFunction } from "express";
+
+interface ClerkAuth {
+  userId: string | null;
+  sessionClaims?: Record<string, unknown>;
+}
+
+function getAuth(req: Request): ClerkAuth | null {
+  return (req as any).auth ?? null;
+}
+
+export function requireAuth(req: Request, res: Response, next: NextFunction): void {
+  const auth = getAuth(req);
+  if (!auth?.userId) {
+    res.status(401).json({ error: "Authentication required" });
+    return;
+  }
+  next();
+}
+
+export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
+  const auth = getAuth(req);
+  if (!auth?.userId) {
+    res.status(401).json({ error: "Authentication required" });
+    return;
+  }
+
+  const adminIds = (process.env.ADMIN_CLERK_USER_IDS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (process.env.NODE_ENV === "production") {
+    if (adminIds.length === 0 || !adminIds.includes(auth.userId)) {
+      res.status(403).json({ error: "Admin access required" });
+      return;
+    }
+  } else {
+    if (adminIds.length > 0 && !adminIds.includes(auth.userId)) {
+      res.status(403).json({ error: "Admin access required" });
+      return;
+    }
+  }
+
+  next();
+}
+
+export function getClerkUserId(req: Request): string | null {
+  return getAuth(req)?.userId ?? null;
+}
+
+export function getClerkDisplayName(req: Request): string {
+  const claims = (getAuth(req)?.sessionClaims ?? {}) as Record<string, unknown>;
+  if (typeof claims["name"] === "string" && claims["name"]) return claims["name"];
+  if (typeof claims["email"] === "string" && claims["email"]) {
+    return (claims["email"] as string).split("@")[0];
+  }
+  return "Joueur";
+}

@@ -12,7 +12,10 @@
     "blog": "Blog",
     "donate": "Donate",
     "profile": "Profile",
-    "admin": "Admin"
+    "admin": "Admin",
+    "signin": "Sign In",
+    "signup": "Sign Up",
+    "signout": "Sign Out"
   },
   "hero": {
     "opening": "Opening Match",
@@ -40,7 +43,15 @@
     "vote": "Vote",
     "leaderboard": "Leaderboard",
     "top_prophets": "Top Prophets",
-    "share": "Share"
+    "share": "Share",
+    "upcoming_matches": "Upcoming Matches",
+    "saved": "Prediction saved!",
+    "saved_desc": "Your pick has been recorded.",
+    "error_login": "You must be logged in to predict.",
+    "accuracy": "% accuracy",
+    "login_to_predict": "Sign in to vote",
+    "link_copied": "Link copied",
+    "link_copied_desc": "Share your predictions with your friends!"
   },
   "events": {
     "submit_form": "Submit Event"
@@ -58,6 +69,35 @@
     "loading": "Loading...",
     "error": "An error occurred",
     "login_required": "Login required",
-    "search": "Search"
+    "search": "Search",
+    "ban": "Ban",
+    "unban": "Unban",
+    "no_data": "No data."
+  },
+  "live": {
+    "chat_title": "Fan Zone Chat",
+    "where_to_watch": "Where to Watch",
+    "stream_placeholder": "The video stream will appear here during live matches.",
+    "message_placeholder": "Message...",
+    "online": "Online"
+  },
+  "admin": {
+    "title": "Administration",
+    "users": "Users",
+    "predictions_count": "Predictions",
+    "affiliate_clicks": "Affiliate Clicks",
+    "donations": "Donations",
+    "recent_users": "Recent Users",
+    "col_name": "Name",
+    "col_email": "Email",
+    "col_provider": "Provider",
+    "col_created": "Created",
+    "col_actions": "Actions",
+    "no_users": "No users found.",
+    "donation_config": "Donation Configuration",
+    "total_collected": "Total Collected (€)",
+    "campaign_title": "Campaign Title",
+    "wero_phone": "Wero Phone",
+    "save": "Save"
   }
 }

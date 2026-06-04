@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "@workspace/db";
 import { predictionsTable } from "@workspace/db";
 import { eq, and, desc, sql } from "drizzle-orm";
+import { requireAuth, getClerkUserId, getClerkDisplayName } from "../middlewares/requireAuth";
 
 const router = Router();
 
@@ -20,18 +21,30 @@ router.get("/predictions", async (req, res) => {
   }
 });
 
-router.post("/predictions", async (req, res) => {
+router.post("/predictions", requireAuth, async (req, res) => {
   try {
-    const { matchId, userId, userDisplayName, pick, homeScore, awayScore } = req.body;
-    if (!matchId || !userId || !pick) return res.status(400).json({ error: "Missing required fields" });
+    const userId = getClerkUserId(req)!;
+    const displayName = getClerkDisplayName(req);
+    const { matchId, pick, homeScore, awayScore } = req.body;
+
+    if (!matchId || !pick) {
+      return res.status(400).json({ error: "matchId and pick are required" });
+    }
+
+    const normalizedPick = String(pick).toLowerCase();
+    if (!["home", "draw", "away"].includes(normalizedPick)) {
+      return res.status(400).json({ error: "pick must be one of: home, draw, away" });
+    }
+
     const [pred] = await db.insert(predictionsTable).values({
       matchId: parseInt(matchId),
       userId,
-      userDisplayName: userDisplayName || "Anonyme",
-      pick,
-      homeScore: homeScore ?? null,
-      awayScore: awayScore ?? null,
+      userDisplayName: displayName,
+      pick: normalizedPick,
+      homeScore: homeScore != null ? parseInt(homeScore) : null,
+      awayScore: awayScore != null ? parseInt(awayScore) : null,
     }).returning();
+
     res.status(201).json(formatPrediction(pred));
   } catch (e) {
     res.status(500).json({ error: "Failed to create prediction" });
