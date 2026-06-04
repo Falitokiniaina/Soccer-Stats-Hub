@@ -1,14 +1,17 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { chatMessagesTable } from "@workspace/db";
 import { eq, desc } from "drizzle-orm";
 
 const router = Router();
 
-router.get("/chat/messages", async (req, res) => {
+router.get("/chat/messages", async (req: Request, res: Response): Promise<void> => {
   try {
     const { room, limit = "50" } = req.query as Record<string, string>;
-    if (!room) return res.status(400).json({ error: "room required" });
+    if (!room) {
+      res.status(400).json({ error: "room required" });
+      return;
+    }
     const messages = await db.select().from(chatMessagesTable)
       .where(eq(chatMessagesTable.room, room))
       .orderBy(desc(chatMessagesTable.createdAt))

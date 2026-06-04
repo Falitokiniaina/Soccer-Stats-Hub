@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useState, useRef } from "react";
 import { useGetChatMessages } from "@workspace/api-client-react";
 import { Send, Tv, Globe } from "lucide-react";
-import { useUser } from "@clerk/react";
+import { useAuth, useUser } from "@clerk/react";
 import { io, type Socket } from "socket.io-client";
 
 interface ChatMessage {
@@ -17,19 +17,33 @@ interface ChatMessage {
 }
 
 let _socket: Socket | null = null;
-function getSocket(): Socket {
-  if (!_socket) {
-    _socket = io("/", { path: "/ws/socket.io", transports: ["websocket", "polling"] });
+let _socketToken: string | null = null;
+
+async function getOrCreateSocket(token: string | null): Promise<Socket> {
+  if (_socket && _socketToken === token && _socket.connected) return _socket;
+
+  if (_socket) {
+    _socket.disconnect();
+    _socket = null;
   }
+
+  _socketToken = token;
+  _socket = io("/", {
+    path: "/ws/socket.io",
+    transports: ["websocket", "polling"],
+    auth: { token: token ?? "" },
+  });
   return _socket;
 }
 
 export default function Live() {
   const { t } = useTranslation();
-  const { user, isSignedIn } = useUser();
+  const { user } = useUser();
+  const { isSignedIn, getToken } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [onlineCount, setOnlineCount] = useState(0);
   const [input, setInput] = useState("");
+  const [socket, setSocket] = useState<Socket | null>(null);
   const chatRef = useRef<HTMLDivElement>(null);
 
   const { data: initialMessages } = useGetChatMessages({ room: "live", limit: 50 });
@@ -47,34 +61,42 @@ export default function Live() {
   }, [messages]);
 
   useEffect(() => {
-    const socket = getSocket();
+    let cancelled = false;
 
-    socket.emit("join_room", "live");
+    (async () => {
+      const token = isSignedIn ? await getToken() : null;
+      if (cancelled) return;
 
-    socket.on("new_message", (msg: ChatMessage) => {
-      setMessages((prev) => [...prev, msg]);
-    });
+      const sock = await getOrCreateSocket(token);
+      if (cancelled) { sock.disconnect(); return; }
 
-    socket.on("presence_update", ({ count }: { count: number }) => {
-      setOnlineCount(count);
-    });
+      setSocket(sock);
+      sock.emit("join_room", "live");
+
+      sock.on("new_message", (msg: ChatMessage) => {
+        setMessages((prev) => [...prev, msg]);
+      });
+
+      sock.on("presence_update", ({ count }: { count: number }) => {
+        setOnlineCount(count);
+      });
+    })();
 
     return () => {
-      socket.off("new_message");
-      socket.off("presence_update");
+      cancelled = true;
+      if (_socket) {
+        _socket.off("new_message");
+        _socket.off("presence_update");
+      }
     };
-  }, []);
+  }, [isSignedIn, getToken]);
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || !socket) return;
 
-    const socket = getSocket();
     socket.emit("chat_message", {
       room: "live",
-      userId: user?.id ?? "anon",
-      displayName: user?.fullName ?? user?.firstName ?? "Fan",
-      avatarUrl: user?.imageUrl ?? null,
       content: input.trim(),
     });
     setInput("");
@@ -170,7 +192,7 @@ export default function Live() {
                 />
                 <button
                   type="submit"
-                  disabled={!input.trim()}
+                  disabled={!input.trim() || !socket}
                   className="bg-primary text-primary-foreground p-2 rounded-md hover:bg-primary/90 transition-colors disabled:opacity-50"
                 >
                   <Send size={18} />

@@ -1,5 +1,6 @@
 import { createServer } from "http";
 import { Server as SocketIOServer } from "socket.io";
+import { verifyToken } from "@clerk/express";
 import app from "./app";
 import { logger } from "./lib/logger";
 import { db } from "@workspace/db";
@@ -24,11 +25,43 @@ const io = new SocketIOServer(httpServer, {
   path: "/ws/socket.io",
 });
 
-// Track active connections per room
+interface SocketData {
+  userId: string | null;
+  displayName: string;
+}
+
+io.use(async (socket, next) => {
+  const token = socket.handshake.auth?.token as string | undefined;
+  const data = socket.data as SocketData;
+
+  if (!token) {
+    data.userId = null;
+    data.displayName = "Anonyme";
+    return next();
+  }
+
+  try {
+    const payload = await verifyToken(token, {
+      secretKey: process.env.CLERK_SECRET_KEY ?? "",
+    });
+    data.userId = payload.sub;
+    const claims = payload as unknown as Record<string, unknown>;
+    const name = typeof claims["name"] === "string" ? claims["name"] : null;
+    const email = typeof claims["email"] === "string" ? claims["email"] as string : null;
+    data.displayName = name || (email ? email.split("@")[0] : "Fan");
+    next();
+  } catch {
+    data.userId = null;
+    data.displayName = "Anonyme";
+    next();
+  }
+});
+
 const roomPresence: Record<string, Set<string>> = {};
 
 io.on("connection", (socket) => {
-  logger.info({ socketId: socket.id }, "Socket connected");
+  const data = socket.data as SocketData;
+  logger.info({ socketId: socket.id, userId: data.userId ?? "anon" }, "Socket connected");
   let currentRoom: string | null = null;
 
   socket.on("join_room", (room: string) => {
@@ -43,14 +76,20 @@ io.on("connection", (socket) => {
     io.to(room).emit("presence_update", { count: roomPresence[room].size });
   });
 
-  socket.on("chat_message", async (data: { room: string; userId: string; displayName: string; avatarUrl?: string; content: string; emoji?: string }) => {
+  socket.on("chat_message", async (data: { room: string; content: string; emoji?: string }) => {
+    const socketData = socket.data as SocketData;
+    if (!socketData.userId) {
+      socket.emit("error", { message: "Authentication required to send messages" });
+      return;
+    }
+
     try {
       const [msg] = await db.insert(chatMessagesTable).values({
         room: data.room,
-        userId: data.userId,
-        displayName: data.displayName,
-        avatarUrl: data.avatarUrl || null,
-        content: data.content.slice(0, 500),
+        userId: socketData.userId,
+        displayName: socketData.displayName,
+        avatarUrl: null,
+        content: String(data.content).slice(0, 500),
         emoji: data.emoji || null,
       }).returning();
       io.to(data.room).emit("new_message", {

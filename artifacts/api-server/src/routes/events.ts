@@ -1,14 +1,15 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { eventsTable } from "@workspace/db";
-import { eq, and, gte, desc } from "drizzle-orm";
+import { eq, and, gte } from "drizzle-orm";
+import { requireAuth } from "../middlewares/requireAuth";
 
 const router = Router();
 
-router.get("/events", async (req, res) => {
+router.get("/events", async (req: Request, res: Response): Promise<void> => {
   try {
     const { sport, upcoming } = req.query as Record<string, string>;
-    const conditions = [eq(eventsTable.status, "approved")];
+    const conditions: ReturnType<typeof eq>[] = [eq(eventsTable.status, "approved")];
     if (sport) conditions.push(eq(eventsTable.sport, sport));
     if (upcoming === "true") conditions.push(gte(eventsTable.startDate, new Date()));
     const events = await db.select().from(eventsTable)
@@ -20,11 +21,12 @@ router.get("/events", async (req, res) => {
   }
 });
 
-router.post("/events", async (req, res) => {
+router.post("/events", requireAuth, async (req: Request, res: Response): Promise<void> => {
   try {
     const { title, description, sport, surface, location, country, startDate, endDate, organizerName, contactEmail, website } = req.body;
     if (!title || !description || !sport || !surface || !location || !country || !startDate) {
-      return res.status(400).json({ error: "Missing required fields" });
+      res.status(400).json({ error: "Missing required fields" });
+      return;
     }
     const [event] = await db.insert(eventsTable).values({
       title, description, sport, surface, location, country,
@@ -41,11 +43,14 @@ router.post("/events", async (req, res) => {
   }
 });
 
-router.get("/events/:id", async (req, res) => {
+router.get("/events/:id", async (req: Request, res: Response): Promise<void> => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     const [event] = await db.select().from(eventsTable).where(eq(eventsTable.id, id));
-    if (!event) return res.status(404).json({ error: "Event not found" });
+    if (!event) {
+      res.status(404).json({ error: "Event not found" });
+      return;
+    }
     res.json(formatEvent(event));
   } catch (e) {
     res.status(500).json({ error: "Failed to fetch event" });

@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { predictionsTable } from "@workspace/db";
 import { eq, and, desc, sql } from "drizzle-orm";
@@ -6,10 +6,10 @@ import { requireAuth, getClerkUserId, getClerkDisplayName } from "../middlewares
 
 const router = Router();
 
-router.get("/predictions", async (req, res) => {
+router.get("/predictions", async (req: Request, res: Response): Promise<void> => {
   try {
     const { matchId, userId } = req.query as Record<string, string>;
-    const conditions = [];
+    const conditions: ReturnType<typeof eq>[] = [];
     if (matchId) conditions.push(eq(predictionsTable.matchId, parseInt(matchId)));
     if (userId) conditions.push(eq(predictionsTable.userId, userId));
     const predictions = conditions.length > 0
@@ -21,19 +21,21 @@ router.get("/predictions", async (req, res) => {
   }
 });
 
-router.post("/predictions", requireAuth, async (req, res) => {
+router.post("/predictions", requireAuth, async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = getClerkUserId(req)!;
     const displayName = getClerkDisplayName(req);
     const { matchId, pick, homeScore, awayScore } = req.body;
 
     if (!matchId || !pick) {
-      return res.status(400).json({ error: "matchId and pick are required" });
+      res.status(400).json({ error: "matchId and pick are required" });
+      return;
     }
 
     const normalizedPick = String(pick).toLowerCase();
     if (!["home", "draw", "away"].includes(normalizedPick)) {
-      return res.status(400).json({ error: "pick must be one of: home, draw, away" });
+      res.status(400).json({ error: "pick must be one of: home, draw, away" });
+      return;
     }
 
     const [pred] = await db.insert(predictionsTable).values({
@@ -51,7 +53,7 @@ router.post("/predictions", requireAuth, async (req, res) => {
   }
 });
 
-router.get("/predictions/leaderboard", async (req, res) => {
+router.get("/predictions/leaderboard", async (req: Request, res: Response): Promise<void> => {
   try {
     const limit = parseInt((req.query.limit as string) || "20");
     const rows = await db.select({
@@ -72,17 +74,20 @@ router.get("/predictions/leaderboard", async (req, res) => {
       totalPoints: Number(r.totalPoints),
       correctPredictions: Number(r.correctPredictions),
       totalPredictions: Number(r.totalPredictions),
-      accuracy: r.totalPredictions > 0 ? Number(r.correctPredictions) / Number(r.totalPredictions) : 0,
+      accuracy: Number(r.totalPredictions) > 0 ? Number(r.correctPredictions) / Number(r.totalPredictions) : 0,
     })));
   } catch (e) {
     res.status(500).json({ error: "Failed to fetch leaderboard" });
   }
 });
 
-router.get("/predictions/stats", async (req, res) => {
+router.get("/predictions/stats", async (req: Request, res: Response): Promise<void> => {
   try {
     const matchId = parseInt(req.query.matchId as string);
-    if (!matchId) return res.status(400).json({ error: "matchId required" });
+    if (!matchId) {
+      res.status(400).json({ error: "matchId required" });
+      return;
+    }
     const rows = await db.select({
       pick: predictionsTable.pick,
       count: sql<number>`COUNT(*)`,

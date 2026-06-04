@@ -1,14 +1,14 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { sponsorshipsTable } from "@workspace/db";
 import { eq, and } from "drizzle-orm";
 
 const router = Router();
 
-router.get("/sponsorships", async (req, res) => {
+router.get("/sponsorships", async (req: Request, res: Response): Promise<void> => {
   try {
     const { sport } = req.query as Record<string, string>;
-    const conditions = [eq(sponsorshipsTable.status, "open")];
+    const conditions: ReturnType<typeof eq>[] = [eq(sponsorshipsTable.status, "open")];
     if (sport) conditions.push(eq(sponsorshipsTable.sport, sport));
     const list = await db.select().from(sponsorshipsTable).where(and(...conditions));
     res.json(list.map(s => ({
@@ -22,11 +22,12 @@ router.get("/sponsorships", async (req, res) => {
   }
 });
 
-router.post("/sponsorships", async (req, res) => {
+router.post("/sponsorships", async (req: Request, res: Response): Promise<void> => {
   try {
-    const { eventOrAssociation, sport, audienceSize, packageDetails, contactEmail, website, sponsorName, sponsorEmail, message } = req.body;
+    const { eventOrAssociation, sport, audienceSize, packageDetails, contactEmail, website, sponsorName, sponsorEmail } = req.body;
     if (!eventOrAssociation || !sport || !packageDetails || !contactEmail || !sponsorName || !sponsorEmail) {
-      return res.status(400).json({ error: "Missing required fields" });
+      res.status(400).json({ error: "Missing required fields" });
+      return;
     }
     const [s] = await db.insert(sponsorshipsTable).values({
       eventOrAssociation, sport,

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { ClerkProvider, SignIn, SignUp, Show, useClerk, useAuth } from "@clerk/react";
@@ -103,16 +103,44 @@ const queryClient = new QueryClient({
 });
 
 function ProtectedAdminRoute() {
-  const { isSignedIn, isLoaded } = useAuth();
-  if (!isLoaded) {
+  const { isSignedIn, isLoaded, getToken } = useAuth();
+  const [adminStatus, setAdminStatus] = useState<"loading" | "ok" | "forbidden">("loading");
+
+  useEffect(() => {
+    if (!isLoaded || !isSignedIn) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const token = await getToken();
+        const r = await fetch("/api/admin/stats", {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+          credentials: "include",
+        });
+        if (!cancelled) setAdminStatus(r.ok ? "ok" : "forbidden");
+      } catch {
+        if (!cancelled) setAdminStatus("forbidden");
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [isLoaded, isSignedIn, getToken]);
+
+  if (!isLoaded || (isSignedIn && adminStatus === "loading")) {
     return (
       <div className="min-h-screen flex items-center justify-center text-muted-foreground">
-        Chargement...
+        Vérification des droits...
       </div>
     );
   }
   if (!isSignedIn) {
     return <Redirect to={`${basePath}/sign-in`} />;
+  }
+  if (adminStatus === "forbidden") {
+    return (
+      <div className="min-h-screen flex items-center justify-center flex-col gap-4">
+        <p className="text-destructive text-xl font-bold">Accès refusé</p>
+        <p className="text-muted-foreground text-sm">Vous n'avez pas les droits administrateur.</p>
+      </div>
+    );
   }
   return <Admin />;
 }

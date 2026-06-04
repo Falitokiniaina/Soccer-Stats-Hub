@@ -1,17 +1,18 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { donationConfigTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import { requireAdmin } from "../middlewares/requireAuth";
 
 const router = Router();
 
-router.get("/donations/config", async (_req, res) => {
+router.get("/donations/config", async (_req: Request, res: Response): Promise<void> => {
   try {
     const [config] = await db.select().from(donationConfigTable).limit(1);
     if (!config) {
-      // Create default config if none exists
       const [newConfig] = await db.insert(donationConfigTable).values({}).returning();
-      return res.json(formatConfig(newConfig));
+      res.json(formatConfig(newConfig));
+      return;
     }
     res.json(formatConfig(config));
   } catch (e) {
@@ -19,20 +20,25 @@ router.get("/donations/config", async (_req, res) => {
   }
 });
 
-router.patch("/donations/config", async (req, res) => {
+router.patch("/donations/config", requireAdmin, async (req: Request, res: Response): Promise<void> => {
   try {
     const [existing] = await db.select().from(donationConfigTable).limit(1);
-    const updates: any = { updatedAt: new Date() };
+    const updates: Record<string, unknown> = { updatedAt: new Date() };
     const { totalCollectedEuros, campaignTitle, campaignDescription, testimonials } = req.body;
-    if (totalCollectedEuros !== undefined) updates.totalCollectedEuros = totalCollectedEuros;
+    if (totalCollectedEuros !== undefined) updates.totalCollectedEuros = Number(totalCollectedEuros);
     if (campaignTitle !== undefined) updates.campaignTitle = campaignTitle;
     if (campaignDescription !== undefined) updates.campaignDescription = campaignDescription;
     if (testimonials !== undefined) updates.testimonials = testimonials;
-    let config;
+    let config: typeof donationConfigTable.$inferSelect;
     if (existing) {
-      [config] = await db.update(donationConfigTable).set(updates).where(eq(donationConfigTable.id, existing.id)).returning();
+      const [updated] = await db.update(donationConfigTable)
+        .set(updates as any)
+        .where(eq(donationConfigTable.id, existing.id))
+        .returning();
+      config = updated;
     } else {
-      [config] = await db.insert(donationConfigTable).values({}).returning();
+      const [inserted] = await db.insert(donationConfigTable).values({}).returning();
+      config = inserted;
     }
     res.json(formatConfig(config));
   } catch (e) {

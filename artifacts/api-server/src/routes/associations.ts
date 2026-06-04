@@ -1,18 +1,19 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { associationsTable } from "@workspace/db";
-import { eq, and, ilike, sql } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
+import { requireAuth } from "../middlewares/requireAuth";
 
 const router = Router();
 
-router.get("/associations", async (req, res) => {
+router.get("/associations", async (req: Request, res: Response): Promise<void> => {
   try {
     const { sport, region, search } = req.query as Record<string, string>;
-    const conditions = [eq(associationsTable.status, "approved")];
+    const conditions: ReturnType<typeof eq>[] = [eq(associationsTable.status, "approved")];
     if (sport) conditions.push(eq(associationsTable.sport, sport));
     if (region) conditions.push(eq(associationsTable.region, region));
     if (search) {
-      conditions.push(sql`(${associationsTable.name} ILIKE ${`%${search}%`} OR ${associationsTable.description} ILIKE ${`%${search}%`})`);
+      conditions.push(sql`(${associationsTable.name} ILIKE ${`%${search}%`} OR ${associationsTable.description} ILIKE ${`%${search}%`})` as any);
     }
     const list = await db.select().from(associationsTable).where(and(...conditions));
     res.json(list.map(a => ({
@@ -26,11 +27,12 @@ router.get("/associations", async (req, res) => {
   }
 });
 
-router.post("/associations", async (req, res) => {
+router.post("/associations", requireAuth, async (req: Request, res: Response): Promise<void> => {
   try {
     const { name, sport, region, country, description, contactEmail, website, memberCount } = req.body;
     if (!name || !sport || !region || !country || !description) {
-      return res.status(400).json({ error: "Missing required fields" });
+      res.status(400).json({ error: "Missing required fields" });
+      return;
     }
     const [assoc] = await db.insert(associationsTable).values({
       name, sport, region, country, description,

@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
 import { usersTable, predictionsTable, affiliateClicksTable, donationConfigTable } from "@workspace/db";
 import { eq, sql, desc, and } from "drizzle-orm";
@@ -6,7 +6,7 @@ import { requireAdmin } from "../middlewares/requireAuth";
 
 const router = Router();
 
-router.get("/admin/stats", requireAdmin, async (_req, res) => {
+router.get("/admin/stats", requireAdmin, async (_req: Request, res: Response): Promise<void> => {
   try {
     const [{ total }] = await db.select({ total: sql<number>`COUNT(*)` }).from(usersTable);
     const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
@@ -37,7 +37,7 @@ router.get("/admin/stats", requireAdmin, async (_req, res) => {
   }
 });
 
-router.get("/admin/users", requireAdmin, async (req, res) => {
+router.get("/admin/users", requireAdmin, async (req: Request, res: Response): Promise<void> => {
   try {
     const { search, limit = "50", offset = "0" } = req.query as Record<string, string>;
     const conditions = [];
@@ -59,22 +59,35 @@ router.get("/admin/users", requireAdmin, async (req, res) => {
   }
 });
 
-router.patch("/admin/users/:id/flag", requireAdmin, async (req, res) => {
+router.patch("/admin/users/:id/flag", requireAdmin, async (req: Request, res: Response): Promise<void> => {
   try {
-    const { id } = req.params;
+    const userId = String(req.params.id);
     const { isBanned, reason } = req.body;
-    const [user] = await db.update(usersTable).set({ isBanned: !!isBanned, banReason: reason || null }).where(eq(usersTable.id, id)).returning();
-    if (!user) return res.status(404).json({ error: "User not found" });
-    res.json({ id: user.id, displayName: user.displayName, email: user.email, avatarUrl: user.avatarUrl, provider: user.provider, country: user.country, isBanned: user.isBanned, createdAt: user.createdAt.toISOString(), lastLoginAt: user.lastLoginAt?.toISOString() ?? null });
+    const [user] = await db.update(usersTable)
+      .set({ isBanned: !!isBanned, banReason: reason || null })
+      .where(eq(usersTable.id, userId))
+      .returning();
+    if (!user) {
+      res.status(404).json({ error: "User not found" });
+      return;
+    }
+    res.json({
+      id: user.id, displayName: user.displayName, email: user.email, avatarUrl: user.avatarUrl,
+      provider: user.provider, country: user.country, isBanned: user.isBanned,
+      createdAt: user.createdAt.toISOString(), lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
+    });
   } catch (e) {
     res.status(500).json({ error: "Failed to update user" });
   }
 });
 
-router.get("/admin/affiliate-stats", requireAdmin, async (_req, res) => {
+router.get("/admin/affiliate-stats", requireAdmin, async (_req: Request, res: Response): Promise<void> => {
   try {
     const [{ total }] = await db.select({ total: sql<number>`COUNT(*)` }).from(affiliateClicksTable);
-    const byPlatform = await db.select({ platform: affiliateClicksTable.platform, clicks: sql<number>`COUNT(*)` }).from(affiliateClicksTable).groupBy(affiliateClicksTable.platform);
+    const byPlatform = await db.select({
+      platform: affiliateClicksTable.platform,
+      clicks: sql<number>`COUNT(*)`,
+    }).from(affiliateClicksTable).groupBy(affiliateClicksTable.platform);
     res.json({
       totalClicks: Number(total),
       clicksByPlatform: byPlatform.map(r => ({ platform: r.platform, clicks: Number(r.clicks) })),
@@ -85,10 +98,13 @@ router.get("/admin/affiliate-stats", requireAdmin, async (_req, res) => {
   }
 });
 
-router.post("/admin/broadcast", requireAdmin, async (req, res) => {
+router.post("/admin/broadcast", requireAdmin, async (req: Request, res: Response): Promise<void> => {
   try {
-    const { message, type } = req.body;
-    if (!message) return res.status(400).json({ error: "message required" });
+    const { message } = req.body;
+    if (!message) {
+      res.status(400).json({ error: "message required" });
+      return;
+    }
     const [{ count }] = await db.select({ count: sql<number>`COUNT(*)` }).from(usersTable);
     res.json({ sent: true, recipientCount: Number(count) });
   } catch (e) {
@@ -96,21 +112,27 @@ router.post("/admin/broadcast", requireAdmin, async (req, res) => {
   }
 });
 
-router.get("/admin/donation-config", requireAdmin, async (_req, res) => {
+router.get("/admin/donation-config", requireAdmin, async (_req: Request, res: Response): Promise<void> => {
   try {
     const [config] = await db.select().from(donationConfigTable).limit(1);
-    if (!config) return res.status(404).json({ error: "Config not found" });
+    if (!config) {
+      res.status(404).json({ error: "Config not found" });
+      return;
+    }
     res.json(config);
   } catch (e) {
     res.status(500).json({ error: "Failed to fetch donation config" });
   }
 });
 
-router.patch("/admin/donation-config", requireAdmin, async (req, res) => {
+router.patch("/admin/donation-config", requireAdmin, async (req: Request, res: Response): Promise<void> => {
   try {
     const { totalCollectedEuros, campaignTitle, campaignDescription, weroPhone } = req.body;
     const [existing] = await db.select().from(donationConfigTable).limit(1);
-    if (!existing) return res.status(404).json({ error: "Config not found" });
+    if (!existing) {
+      res.status(404).json({ error: "Config not found" });
+      return;
+    }
     const [updated] = await db.update(donationConfigTable)
       .set({
         ...(totalCollectedEuros !== undefined && { totalCollectedEuros: Number(totalCollectedEuros) }),
