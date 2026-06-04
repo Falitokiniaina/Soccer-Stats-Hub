@@ -24,11 +24,12 @@ router.patch("/donations/config", requireAdmin, async (req: Request, res: Respon
   try {
     const [existing] = await db.select().from(donationConfigTable).limit(1);
     const updates: Record<string, unknown> = { updatedAt: new Date() };
-    const { totalCollectedEuros, campaignTitle, campaignDescription, testimonials } = req.body;
+    const { totalCollectedEuros, campaignTitle, campaignDescription, testimonials, weroPhone } = req.body;
     if (totalCollectedEuros !== undefined) updates.totalCollectedEuros = Number(totalCollectedEuros);
-    if (campaignTitle !== undefined) updates.campaignTitle = campaignTitle;
-    if (campaignDescription !== undefined) updates.campaignDescription = campaignDescription;
+    if (campaignTitle !== undefined) updates.campaignTitle = String(campaignTitle);
+    if (campaignDescription !== undefined) updates.campaignDescription = String(campaignDescription);
     if (testimonials !== undefined) updates.testimonials = testimonials;
+    if (weroPhone !== undefined) updates.weroPhone = String(weroPhone);
     let config: typeof donationConfigTable.$inferSelect;
     if (existing) {
       const [updated] = await db.update(donationConfigTable)

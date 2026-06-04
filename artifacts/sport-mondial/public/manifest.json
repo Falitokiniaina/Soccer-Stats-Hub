@@ -1,0 +1,48 @@
+{
+  "name": "Sport Pour Tous — FIFA 2026",
+  "short_name": "Sport Pour Tous",
+  "description": "Hub sportif multilingue FIFA World Cup 2026 — Solidarité Madagascar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#39ff14",
+  "orientation": "any",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendrier FIFA 2026",
+      "short_name": "Calendrier",
+      "description": "Voir tous les matchs",
+      "url": "/calendar",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Faire un don",
+      "short_name": "Donner",
+      "description": "Aider les enfants malades à Madagascar",
+      "url": "/don",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Pronostics",
+      "short_name": "Pronostics",
+      "description": "Faire des pronostics sur les matchs",
+      "url": "/predictions",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    }
+  ],
+  "categories": ["sports", "news", "entertainment"]
+}

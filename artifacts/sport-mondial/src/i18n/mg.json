@@ -26,13 +26,21 @@
     "seconds": "Segondra",
     "mission_statement": "Mampiray ny fiaraha-monina ny fanatanjahantena..."
   },
+  "calendar": {
+    "all_groups": "Vondrona rehetra",
+    "all_stages": "Dingana rehetra",
+    "group": "Vondrona",
+    "predict": "Faminaniana",
+    "export_ical": "Alefa iCal"
+  },
   "donation": {
     "headline": "Arongoa ny ankizy marary eny amin'ny hopitaly eto Madagasikara",
     "description": "Tongava mivantana amin'ny antony ny fanomezanao.",
     "cta_wero": "Manome Fanampiana",
     "cta_copy": "Adikao ny laharana",
     "counter_label": "Fitambarany azo",
-    "disclaimer": "Tsy misy komisiona alaina."
+    "disclaimer": "Tsy misy komisiona alaina.",
+    "testimonials_title": "Izay afahanao"
   },
   "news": {
     "categories": "Sokajy",

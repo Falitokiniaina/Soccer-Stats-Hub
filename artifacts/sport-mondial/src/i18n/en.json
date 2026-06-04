@@ -26,13 +26,21 @@
     "seconds": "Seconds",
     "mission_statement": "Sports unite communities, inspire youth, and give hope..."
   },
+  "calendar": {
+    "all_groups": "All groups",
+    "all_stages": "All stages",
+    "group": "Group",
+    "predict": "Predict",
+    "export_ical": "Export iCal"
+  },
   "donation": {
     "headline": "Help hospitalized children in Madagascar",
     "description": "Your donations go directly to the cause, no commission taken.",
     "cta_wero": "Donate via Wero",
-    "cta_copy": "Copy number",
+    "cta_copy": "Number copied!",
     "counter_label": "Total collected",
-    "disclaimer": "Donations go directly to the cause, no commission taken."
+    "disclaimer": "Donations go directly to the cause, no commission taken.",
+    "testimonials_title": "What you make possible"
   },
   "news": {
     "categories": "Categories",

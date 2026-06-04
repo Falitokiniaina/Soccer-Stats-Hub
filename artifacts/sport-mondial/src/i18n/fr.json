@@ -26,13 +26,21 @@
     "seconds": "Secondes",
     "mission_statement": "Le sport unit les communautés, inspire les jeunes et donne de l'espoir..."
   },
+  "calendar": {
+    "all_groups": "Tous les groupes",
+    "all_stages": "Toutes les phases",
+    "group": "Groupe",
+    "predict": "Pronostiquer",
+    "export_ical": "Exporter iCal"
+  },
   "donation": {
     "headline": "Aidez les enfants hospitalisés à Madagascar",
     "description": "Vos dons vont directement à la cause, aucune commission n'est prélevée.",
     "cta_wero": "Faire un don via Wero",
-    "cta_copy": "Copier le numéro",
+    "cta_copy": "Numéro copié !",
     "counter_label": "Total collecté",
-    "disclaimer": "Les dons vont directement à la cause, aucune commission n'est prise."
+    "disclaimer": "Les dons vont directement à la cause, aucune commission n'est prise.",
+    "testimonials_title": "Ce que vous permettez"
   },
   "news": {
     "categories": "Catégories",
