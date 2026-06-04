@@ -3,14 +3,24 @@ import { useListMatches } from "@workspace/api-client-react";
 import { useState } from "react";
 import { Calendar as CalIcon, Download } from "lucide-react";
 
-const STAGE_LABELS: Record<string, string> = {
-  group: "Phase de groupes",
-  round_of_32: "16èmes de finale",
-  round_of_16: "8èmes de finale",
-  quarter_final: "Quarts de finale",
-  semi_final: "Demi-finales",
-  third_place: "3ème place",
-  final: "Finale",
+const STAGE_ICAL_LABELS: Record<string, string> = {
+  group: "Group Stage",
+  round_of_32: "Round of 32",
+  round_of_16: "Round of 16",
+  quarter_final: "Quarter Final",
+  semi_final: "Semi Final",
+  third_place: "3rd Place",
+  final: "Final",
+};
+
+const STAGE_I18N_KEYS: Record<string, string> = {
+  group: "calendar.stage_group",
+  round_of_32: "calendar.stage_round_of_32",
+  round_of_16: "calendar.stage_round_of_16",
+  quarter_final: "calendar.stage_quarter_final",
+  semi_final: "calendar.stage_semi_final",
+  third_place: "calendar.stage_third_place",
+  final: "calendar.stage_final",
 };
 
 function generateIcal(matches: any[]): string {
@@ -28,12 +38,13 @@ function generateIcal(matches: any[]): string {
     const dt = new Date(m.kickoffUtc);
     const stamp = dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const end = new Date(dt.getTime() + 105 * 60 * 1000).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const stageLabel = STAGE_ICAL_LABELS[m.stage] ?? m.stage;
     lines.push(
       "BEGIN:VEVENT",
       `DTSTART:${stamp}`,
       `DTEND:${end}`,
       `SUMMARY:${m.homeTeam} vs ${m.awayTeam}`,
-      `DESCRIPTION:${STAGE_LABELS[m.stage] ?? m.stage}${m.group ? ` - Groupe ${m.group}` : ""}`,
+      `DESCRIPTION:${stageLabel}${m.group ? ` - Group ${m.group}` : ""}`,
       `LOCATION:${m.stadium ?? ""}, ${m.city ?? ""}`,
       `UID:fifa2026-${m.id}@sportpourtous`,
       "END:VEVENT",
@@ -66,6 +77,8 @@ export default function Calendar() {
     URL.revokeObjectURL(url);
   };
 
+  const stageLabel = (stage: string) => t(STAGE_I18N_KEYS[stage] ?? "calendar.stage_group", { defaultValue: stage });
+
   return (
     <div className="container mx-auto px-4 py-16 min-h-screen">
       <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
@@ -90,13 +103,9 @@ export default function Calendar() {
             onChange={(e) => setFilterStage(e.target.value)}
           >
             <option value="">{t("calendar.all_stages")}</option>
-            <option value="group">{STAGE_LABELS.group}</option>
-            <option value="round_of_32">{STAGE_LABELS.round_of_32}</option>
-            <option value="round_of_16">{STAGE_LABELS.round_of_16}</option>
-            <option value="quarter_final">{STAGE_LABELS.quarter_final}</option>
-            <option value="semi_final">{STAGE_LABELS.semi_final}</option>
-            <option value="third_place">{STAGE_LABELS.third_place}</option>
-            <option value="final">{STAGE_LABELS.final}</option>
+            {Object.keys(STAGE_I18N_KEYS).map(key => (
+              <option key={key} value={key}>{t(STAGE_I18N_KEYS[key])}</option>
+            ))}
           </select>
           <button
             onClick={handleICalExport}
@@ -119,8 +128,8 @@ export default function Calendar() {
             >
               <div className="text-xs text-muted-foreground mb-4 uppercase tracking-wider flex justify-between">
                 <span>
-                  {STAGE_LABELS[match.stage] ?? match.stage}
-                  {match.group ? ` — Grp. ${match.group}` : ""}
+                  {stageLabel(match.stage)}
+                  {match.group ? ` — ${t("calendar.group")} ${match.group}` : ""}
                 </span>
                 <span className="text-primary">{new Date(match.kickoffUtc).toLocaleDateString()}</span>
               </div>

@@ -30,13 +30,9 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction): v
     .map((s) => s.trim())
     .filter(Boolean);
 
-  if (process.env.NODE_ENV === "production") {
+  const devOverride = process.env.NODE_ENV !== "production" && process.env.ALLOW_ALL_ADMINS_IN_DEV === "true";
+  if (!devOverride) {
     if (adminIds.length === 0 || !adminIds.includes(auth.userId)) {
-      res.status(403).json({ error: "Admin access required" });
-      return;
-    }
-  } else {
-    if (adminIds.length > 0 && !adminIds.includes(auth.userId)) {
       res.status(403).json({ error: "Admin access required" });
       return;
     }
