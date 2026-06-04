@@ -6,9 +6,20 @@ export function FloatingDonateButton() {
   const { t } = useTranslation();
 
   return (
-    <Link href="/don">
-      <button className="fixed bottom-6 right-6 z-50 bg-primary text-primary-foreground p-4 rounded-full shadow-[0_0_20px_rgba(57,255,20,0.5)] hover:scale-110 transition-transform flex items-center justify-center group">
-        <Heart className="w-6 h-6 fill-secondary text-secondary group-hover:animate-pulse" />
+    <Link href="/don" aria-label={t("nav.donate", { defaultValue: "Faire un don" })}>
+      <button
+        type="button"
+        className={[
+          "fixed z-50 flex items-center justify-center",
+          "bg-secondary text-secondary-foreground rounded-full shadow-xl",
+          "hover:scale-110 transition-transform group",
+          // Desktop: bottom-right
+          "bottom-6 right-6 p-4",
+          // Mobile: bottom-right above share bar
+          "lg:bottom-6 bottom-20",
+        ].join(" ")}
+      >
+        <Heart className="w-6 h-6 fill-current text-white group-hover:animate-pulse" />
       </button>
     </Link>
   );

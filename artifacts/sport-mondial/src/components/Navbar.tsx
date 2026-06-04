@@ -26,10 +26,12 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/90 backdrop-blur-md shadow-sm">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-2">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-md shadow-sm">
+      <div className="container mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+
+        {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="font-display text-xl sm:text-2xl tracking-wider text-primary drop-shadow-[0_0_8px_rgba(57,255,20,0.3)]">
+          <span className="font-display text-lg sm:text-2xl tracking-wider text-primary">
             SPORT POUR TOUS
           </span>
         </Link>
@@ -54,16 +56,10 @@ export function Navbar() {
             <>
               <Show when="signed-out">
                 <div className="flex items-center gap-2 ml-1 shrink-0">
-                  <Link
-                    href="/sign-in"
-                    className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
-                  >
+                  <Link href="/sign-in" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap">
                     {t("nav.signin", { defaultValue: "Connexion" })}
                   </Link>
-                  <Link
-                    href="/sign-up"
-                    className="text-sm font-semibold bg-primary text-primary-foreground px-3 py-1.5 rounded-md hover:opacity-90 transition-opacity whitespace-nowrap"
-                  >
+                  <Link href="/sign-up" className="text-sm font-semibold bg-primary text-primary-foreground px-3 py-1.5 rounded-md hover:opacity-90 transition-opacity whitespace-nowrap">
                     {t("nav.signup", { defaultValue: "Inscription" })}
                   </Link>
                 </div>
@@ -91,38 +87,43 @@ export function Navbar() {
             </>
           )}
 
+          {/* Always-visible: theme + language */}
           <div className="flex items-center gap-2 ml-1 shrink-0">
             <ThemeToggle />
             <LanguageSwitcher />
           </div>
         </div>
 
-        {/* Mobile: Theme + Hamburger */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile: always-visible controls */}
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          {/* Language + theme always visible on mobile */}
+          <LanguageSwitcher />
           <ThemeToggle />
           <button
             type="button"
-            className="text-foreground p-1"
+            className="w-9 h-9 flex items-center justify-center text-foreground rounded-lg hover:bg-muted/50 transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Menu"
           >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile dropdown menu */}
       {isOpen && (
         <div className="md:hidden border-t border-border bg-background/98 backdrop-blur-xl">
-          <div className="flex flex-col p-4 gap-3">
+          <div className="flex flex-col p-4 gap-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                  "text-base font-medium py-1",
-                  location === link.href ? "text-primary" : "text-foreground",
+                  "text-base font-medium py-2 px-3 rounded-lg transition-colors",
+                  location === link.href
+                    ? "text-primary bg-primary/8"
+                    : "text-foreground hover:bg-muted/50",
                   link.highlight && "text-secondary font-bold"
                 )}
               >
@@ -133,16 +134,29 @@ export function Navbar() {
             {isLoaded && (
               <div className="flex gap-3 border-t border-border pt-3 mt-1">
                 <Show when="signed-out">
-                  <Link href="/sign-in" onClick={() => setIsOpen(false)} className="flex-1 text-center border border-primary/40 text-primary py-2 rounded-md text-sm font-medium">
+                  <Link
+                    href="/sign-in"
+                    onClick={() => setIsOpen(false)}
+                    className="flex-1 text-center border border-primary/40 text-primary py-2 rounded-md text-sm font-medium"
+                  >
                     Connexion
                   </Link>
-                  <Link href="/sign-up" onClick={() => setIsOpen(false)} className="flex-1 text-center bg-primary text-primary-foreground py-2 rounded-md text-sm font-semibold">
+                  <Link
+                    href="/sign-up"
+                    onClick={() => setIsOpen(false)}
+                    className="flex-1 text-center bg-primary text-primary-foreground py-2 rounded-md text-sm font-semibold"
+                  >
                     Inscription
                   </Link>
                 </Show>
                 <Show when="signed-in">
-                  <Link href="/profile" onClick={() => setIsOpen(false)} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <User size={16} /> {user?.firstName ?? "Profil"}
+                  <Link
+                    href="/profile"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+                  >
+                    <User size={16} />
+                    {user?.firstName ?? "Profil"}
                   </Link>
                   <button
                     type="button"
@@ -154,10 +168,6 @@ export function Navbar() {
                 </Show>
               </div>
             )}
-
-            <div className="pt-2 border-t border-border">
-              <LanguageSwitcher />
-            </div>
           </div>
         </div>
       )}
