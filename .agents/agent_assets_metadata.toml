@@ -18,3 +18,9 @@ id = "xrHjcjiK_XNqRXlUhHLm7"
 uri = "file://artifacts/sport-mondial/public/images/donation-3.png"
 type = "image"
 title = "Child playing with toy"
+
+[[generated]]
+id = "1QNoUAXxlQO8GCdGgivoh"
+uri = "file://artifacts/sport-mondial-mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"

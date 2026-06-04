@@ -39,9 +39,14 @@ const buildAllowedOrigins = (): string[] => {
   return origins;
 };
 const allowedOrigins = buildAllowedOrigins();
+const isReplitDevOrigin = (origin: string) =>
+  /^https:\/\/[a-z0-9-]+(\.expo)?\.picard\.replit\.dev$/.test(origin) ||
+  /^https:\/\/[a-z0-9-]+\.replit\.dev$/.test(origin);
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    if (!origin) return cb(null, true);
+    if (allowedOrigins.includes(origin)) return cb(null, true);
+    if (process.env.NODE_ENV !== "production" && isReplitDevOrigin(origin)) return cb(null, true);
     cb(new Error(`CORS: origin '${origin}' not allowed`));
   },
   credentials: true,

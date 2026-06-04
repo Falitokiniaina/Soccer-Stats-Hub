@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/sport-mondial-mobile/"
+title = "Sport Pour Tous — Mobile"
+version = "1.0.0"
+id = "artifacts/sport-mondial-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/sport-mondial-mobile/" ]
+localPort = 19883
+
+[services.development]
+run = "pnpm --filter @workspace/sport-mondial-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sport-mondial-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/sport-mondial-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "19883"
+BASE_PATH = "/sport-mondial-mobile/"
