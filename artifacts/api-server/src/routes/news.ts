@@ -19,7 +19,7 @@ interface Article {
 }
 
 const newsCache: Record<string, { articles: Article[]; fetchedAt: number }> = {};
-const CACHE_TTL = 10 * 60 * 1000;
+const CACHE_TTL = 5 * 60 * 1000;
 
 const FALLBACK_NEWS: Article[] = [
   { id: "f1", title: "FIFA 2026 : Les 48 équipes qualifiées et les 12 groupes confirmés", summary: "La FIFA a officialisé les groupes pour la Coupe du Monde 2026. Format inédit avec 48 équipes réparties en 12 groupes de 4 en Amérique du Nord.", url: "https://fifa.com", imageUrl: null, sourceName: "FIFA.com", sourceLogoUrl: null, sport: "football", publishedAt: new Date(Date.now() - 3600000).toISOString() },
@@ -63,17 +63,25 @@ async function fetchRssFeed(source: { id: number; name: string; sport: string; r
     const rawItems: unknown = channel?.item || channel?.entry || [];
     const itemArray: any[] = Array.isArray(rawItems) ? rawItems : [rawItems];
 
-    const articles: Article[] = itemArray.slice(0, 10).map((item: any, idx: number) => ({
-      id: `${source.id}-${idx}`,
-      title: String(item.title || "").replace(/<[^>]+>/g, "").trim(),
-      summary: String(item.description || item.summary || item.content || "").replace(/<[^>]+>/g, "").slice(0, 300),
-      url: String(item.link || item.id || "#").trim(),
-      imageUrl: item.enclosure?.["@_url"] ?? item["media:content"]?.["@_url"] ?? null,
-      sourceName: source.name,
-      sourceLogoUrl: null,
-      sport: source.sport,
-      publishedAt: item.pubDate || item.published || item.updated || new Date().toISOString(),
-    })).filter(a => a.title && a.url !== "#");
+    const articles: Article[] = itemArray.slice(0, 10).map((item: any) => {
+      const rawLink = String(item.link || item.id || "").trim();
+      const rawGuid = String(item.guid?.["#text"] ?? item.guid ?? item.id ?? "").trim();
+      const stableKey = rawGuid || rawLink;
+      const stableId = stableKey
+        ? `${source.id}-${stableKey.slice(-48).replace(/[^a-zA-Z0-9_-]/g, "_")}`
+        : `${source.id}-${Buffer.from(String(item.title ?? "")).toString("base64").slice(0, 24)}`;
+      return {
+        id: stableId,
+        title: String(item.title || "").replace(/<[^>]+>/g, "").trim(),
+        summary: String(item.description || item.summary || item.content || "").replace(/<[^>]+>/g, "").slice(0, 300),
+        url: String(item.link || item.id || "#").trim(),
+        imageUrl: item.enclosure?.["@_url"] ?? item["media:content"]?.["@_url"] ?? null,
+        sourceName: source.name,
+        sourceLogoUrl: null,
+        sport: source.sport,
+        publishedAt: item.pubDate || item.published || item.updated || new Date().toISOString(),
+      };
+    }).filter(a => a.title && a.url !== "#");
 
     newsCache[cacheKey] = { articles, fetchedAt: Date.now() };
     return articles;
@@ -107,6 +115,14 @@ router.get("/news", async (req: Request, res: Response): Promise<void> => {
   } catch (e) {
     res.status(500).json({ error: "Failed to fetch news" });
   }
+});
+
+router.post("/news/refresh", (_req: Request, res: Response): void => {
+  const count = Object.keys(newsCache).length;
+  for (const key of Object.keys(newsCache)) {
+    delete newsCache[key];
+  }
+  res.json({ ok: true, cleared: count });
 });
 
 router.get("/news/sources", async (_req: Request, res: Response): Promise<void> => {

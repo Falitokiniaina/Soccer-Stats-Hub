@@ -44,6 +44,7 @@ export * from './platformClickStat';
 export * from './prediction';
 export * from './predictionInput';
 export * from './predictionStats';
+export * from './refreshNewsCache200';
 export * from './sponsorship';
 export * from './sponsorshipInput';
 export * from './sportEvent';

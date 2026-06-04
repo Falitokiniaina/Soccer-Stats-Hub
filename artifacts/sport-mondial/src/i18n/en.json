@@ -102,7 +102,8 @@
     "breaking": "Breaking News",
     "share_copied": "Link copied!",
     "read_more": "Read →",
-    "no_news": "No news found."
+    "no_news": "No news found.",
+    "refresh": "Refresh"
   },
   "footer": {
     "subscribe": "Subscribe",

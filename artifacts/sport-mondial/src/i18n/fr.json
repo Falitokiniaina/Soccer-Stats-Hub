@@ -102,7 +102,8 @@
     "breaking": "Flash Info",
     "share_copied": "Lien copié !",
     "read_more": "Lire →",
-    "no_news": "Aucune actualité trouvée."
+    "no_news": "Aucune actualité trouvée.",
+    "refresh": "Actualiser"
   },
   "footer": {
     "subscribe": "S'abonner",

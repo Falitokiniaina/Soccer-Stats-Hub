@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { useListNews, useListNewsSources } from "@workspace/api-client-react";
-import { useState, useEffect } from "react";
+import { useListNews, useListNewsSources, useRefreshNewsCache } from "@workspace/api-client-react";
+import { useState, useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getListNewsQueryKey } from "@workspace/api-client-react";
-import { FaShareAlt } from "react-icons/fa";
+import { FaShareAlt, FaSync } from "react-icons/fa";
 import { useToast } from "@/hooks/use-toast";
 
 const CATEGORIES = ["Tout", "Football", "Rugby", "Basketball", "Athletics", "Water", "Air", "Madagascar", "Africa"];
@@ -12,12 +12,15 @@ export default function News() {
   const { t } = useTranslation();
   const [sport, setSport] = useState("");
   const queryClient = useQueryClient();
+  const seenIds = useRef<Set<string>>(new Set());
+  const isFirstLoad = useRef(true);
 
   const { data: news, isLoading } = useListNews({
     sport: sport === "Tout" ? undefined : sport || undefined,
   });
   
   const { data: sources } = useListNewsSources();
+  const { mutate: refreshCache, isPending: isRefreshing } = useRefreshNewsCache();
 
   // Auto refresh every 5 mins
   useEffect(() => {
@@ -28,6 +31,34 @@ export default function News() {
   }, [queryClient]);
 
   const { toast } = useToast();
+
+  // Breaking news toast: fire when a genuinely new article appears after first load
+  useEffect(() => {
+    if (!news || news.length === 0) return;
+    if (isFirstLoad.current) {
+      for (const a of news) seenIds.current.add(String(a.id));
+      isFirstLoad.current = false;
+      return;
+    }
+    const newOnes = news.filter(a => !seenIds.current.has(String(a.id)));
+    if (newOnes.length > 0) {
+      for (const a of newOnes) seenIds.current.add(String(a.id));
+      toast({
+        title: `🔴 ${t("news.breaking")}`,
+        description: newOnes[0].title,
+        duration: 6000,
+      });
+    }
+  }, [news, t, toast]);
+
+  const handleRefresh = () => {
+    refreshCache(undefined, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: getListNewsQueryKey() });
+      },
+    });
+  };
+
   const handleShare = (url: string) => {
     navigator.clipboard.writeText(url);
     toast({ title: t("news.share_copied") });
@@ -35,7 +66,17 @@ export default function News() {
 
   return (
     <div className="container mx-auto px-4 py-16 min-h-screen">
-      <h1 className="text-4xl font-display text-white mb-8">{t("nav.news")}</h1>
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-4xl font-display text-white">{t("nav.news")}</h1>
+        <button
+          onClick={handleRefresh}
+          disabled={isRefreshing}
+          className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-white/10 hover:border-primary/50 text-sm font-medium text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
+        >
+          <FaSync size={12} className={isRefreshing ? "animate-spin" : ""} />
+          {t("news.refresh")}
+        </button>
+      </div>
 
       <div className="flex overflow-x-auto gap-2 mb-8 pb-2 no-scrollbar">
         {CATEGORIES.map(cat => (

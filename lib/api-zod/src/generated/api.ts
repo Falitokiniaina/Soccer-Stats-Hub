@@ -221,6 +221,15 @@ export const ListNewsResponse = zod.array(ListNewsResponseItem)
 
 
 /**
+ * @summary Invalidate the in-memory RSS cache so the next /news request refetches all feeds
+ */
+export const RefreshNewsCacheResponse = zod.object({
+  "ok": zod.boolean().optional(),
+  "cleared": zod.number().optional()
+})
+
+
+/**
  * @summary Available news sources by sport
  */
 export const ListNewsSourcesResponseItem = zod.object({

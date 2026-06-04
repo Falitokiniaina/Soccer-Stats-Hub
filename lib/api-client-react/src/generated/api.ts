@@ -55,6 +55,7 @@ import type {
   Prediction,
   PredictionInput,
   PredictionStats,
+  RefreshNewsCache200,
   Sponsorship,
   SponsorshipInput,
   SportEvent,
@@ -876,6 +877,76 @@ export function useListNews<TData = Awaited<ReturnType<typeof listNews>>, TError
 
 
 
+
+export const getRefreshNewsCacheUrl = () => {
+
+
+
+
+  return `/api/news/refresh`
+}
+
+/**
+ * @summary Invalidate the in-memory RSS cache so the next /news request refetches all feeds
+ */
+export const refreshNewsCache = async ( options?: RequestInit): Promise<RefreshNewsCache200> => {
+
+  return customFetch<RefreshNewsCache200>(getRefreshNewsCacheUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getRefreshNewsCacheMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refreshNewsCache>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof refreshNewsCache>>, TError,void, TContext> => {
+
+const mutationKey = ['refreshNewsCache'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof refreshNewsCache>>, void> = () => {
+
+
+          return  refreshNewsCache(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RefreshNewsCacheMutationResult = NonNullable<Awaited<ReturnType<typeof refreshNewsCache>>>
+
+    export type RefreshNewsCacheMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Invalidate the in-memory RSS cache so the next /news request refetches all feeds
+ */
+export const useRefreshNewsCache = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refreshNewsCache>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof refreshNewsCache>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getRefreshNewsCacheMutationOptions(options));
+    }
 
 export const getListNewsSourcesUrl = () => {
 

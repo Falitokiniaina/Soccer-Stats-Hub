@@ -462,6 +462,11 @@ sport?: string;
 limit?: number;
 };
 
+export type RefreshNewsCache200 = {
+  ok?: boolean;
+  cleared?: number;
+};
+
 export type ListEventsParams = {
 sport?: string;
 upcoming?: boolean;

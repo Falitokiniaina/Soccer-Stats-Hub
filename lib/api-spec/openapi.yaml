@@ -225,6 +225,24 @@ paths:
                 items:
                   $ref: "#/components/schemas/NewsArticle"
 
+  /news/refresh:
+    post:
+      operationId: refreshNewsCache
+      tags: [news]
+      summary: Invalidate the in-memory RSS cache so the next /news request refetches all feeds
+      responses:
+        "200":
+          description: Cache cleared
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  cleared:
+                    type: integer
+
   /news/sources:
     get:
       operationId: listNewsSources
