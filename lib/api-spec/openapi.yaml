@@ -1,22 +1,43 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Sport Pour Tous — FIFA 2026 API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: matches
+    description: Match operations
+  - name: predictions
+    description: Prediction operations
+  - name: news
+    description: News feed operations
+  - name: events
+    description: Sports events operations
+  - name: associations
+    description: Sports associations operations
+  - name: sponsorships
+    description: Sponsorship operations
+  - name: blog
+    description: Blog operations
+  - name: donations
+    description: Donation config operations
+  - name: affiliate
+    description: Affiliate tracking
+  - name: admin
+    description: Admin operations
+  - name: chat
+    description: Live chat operations
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +45,1004 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── MATCHES ────────────────────────────────────────────────────────────────
+  /matches:
+    get:
+      operationId: listMatches
+      tags: [matches]
+      summary: List all matches with optional filters
+      parameters:
+        - name: group
+          in: query
+          schema: { type: string }
+        - name: stage
+          in: query
+          schema: { type: string }
+        - name: team
+          in: query
+          schema: { type: string }
+        - name: upcoming
+          in: query
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: List of matches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Match"
+
+  /matches/today:
+    get:
+      operationId: getTodayMatches
+      tags: [matches]
+      summary: Matches starting soon / today
+      responses:
+        "200":
+          description: Today matches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Match"
+
+  /matches/groups:
+    get:
+      operationId: getGroupStandings
+      tags: [matches]
+      summary: Group standings (A–L)
+      responses:
+        "200":
+          description: Group standings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GroupStanding"
+
+  /matches/{id}:
+    get:
+      operationId: getMatch
+      tags: [matches]
+      summary: Get single match
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Match detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Match"
+
+  # ── PREDICTIONS ────────────────────────────────────────────────────────────
+  /predictions:
+    get:
+      operationId: listPredictions
+      tags: [predictions]
+      summary: List predictions (optionally for a match)
+      parameters:
+        - name: matchId
+          in: query
+          schema: { type: integer }
+        - name: userId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Predictions list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prediction"
+    post:
+      operationId: createPrediction
+      tags: [predictions]
+      summary: Submit a prediction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prediction"
+
+  /predictions/leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [predictions]
+      summary: Top Prophets leaderboard
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  /predictions/stats:
+    get:
+      operationId: getPredictionStats
+      tags: [predictions]
+      summary: Aggregated prediction stats per match (vote counts)
+      parameters:
+        - name: matchId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionStats"
+
+  # ── NEWS ───────────────────────────────────────────────────────────────────
+  /news:
+    get:
+      operationId: listNews
+      tags: [news]
+      summary: Proxied sport news from RSS feeds
+      parameters:
+        - name: sport
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer }
+      responses:
+        "200":
+          description: News articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsArticle"
+
+  /news/sources:
+    get:
+      operationId: listNewsSources
+      tags: [news]
+      summary: Available news sources by sport
+      responses:
+        "200":
+          description: News sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsSource"
+
+  # ── EVENTS ─────────────────────────────────────────────────────────────────
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List sports events
+      parameters:
+        - name: sport
+          in: query
+          schema: { type: string }
+        - name: upcoming
+          in: query
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SportEvent"
+    post:
+      operationId: createEvent
+      tags: [events]
+      summary: Submit an event for moderation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SportEventInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SportEvent"
+
+  /events/{id}:
+    get:
+      operationId: getEvent
+      tags: [events]
+      summary: Get event detail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SportEvent"
+
+  # ── ASSOCIATIONS ───────────────────────────────────────────────────────────
+  /associations:
+    get:
+      operationId: listAssociations
+      tags: [associations]
+      summary: List sports associations and clubs
+      parameters:
+        - name: sport
+          in: query
+          schema: { type: string }
+        - name: region
+          in: query
+          schema: { type: string }
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Associations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Association"
+    post:
+      operationId: createAssociation
+      tags: [associations]
+      summary: Request an association listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssociationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Association"
+
+  # ── SPONSORSHIPS ───────────────────────────────────────────────────────────
+  /sponsorships:
+    get:
+      operationId: listSponsorships
+      tags: [sponsorships]
+      summary: List sponsorship opportunities
+      parameters:
+        - name: sport
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Sponsorships
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sponsorship"
+    post:
+      operationId: createSponsorship
+      tags: [sponsorships]
+      summary: Submit sponsorship interest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SponsorshipInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sponsorship"
+
+  # ── BLOG ───────────────────────────────────────────────────────────────────
+  /blog:
+    get:
+      operationId: listBlogArticles
+      tags: [blog]
+      summary: List blog articles
+      parameters:
+        - name: sport
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Blog articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogArticle"
+    post:
+      operationId: createBlogArticle
+      tags: [blog]
+      summary: Create a blog article (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogArticleInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogArticle"
+
+  /blog/{id}:
+    get:
+      operationId: getBlogArticle
+      tags: [blog]
+      summary: Get single blog article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Article
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogArticle"
+    patch:
+      operationId: updateBlogArticle
+      tags: [blog]
+      summary: Update a blog article (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogArticleUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogArticle"
+
+  # ── DONATIONS ──────────────────────────────────────────────────────────────
+  /donations/config:
+    get:
+      operationId: getDonationConfig
+      tags: [donations]
+      summary: Get donation campaign config (counter, testimonials)
+      responses:
+        "200":
+          description: Donation config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonationConfig"
+    patch:
+      operationId: updateDonationConfig
+      tags: [donations]
+      summary: Update donation config (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonationConfigUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonationConfig"
+
+  # ── AFFILIATE ──────────────────────────────────────────────────────────────
+  /affiliate/click:
+    post:
+      operationId: trackAffiliateClick
+      tags: [affiliate]
+      summary: Track an affiliate link click
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AffiliateClickInput"
+      responses:
+        "201":
+          description: Tracked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AffiliateClick"
+
+  # ── ADMIN ──────────────────────────────────────────────────────────────────
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Admin analytics overview
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
+  /admin/users:
+    get:
+      operationId: listAdminUsers
+      tags: [admin]
+      summary: List all users (admin)
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer }
+        - name: offset
+          in: query
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Users list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUsersResponse"
+
+  /admin/users/{id}/flag:
+    patch:
+      operationId: flagUser
+      tags: [admin]
+      summary: Flag or ban a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserFlagInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRecord"
+
+  /admin/affiliate-stats:
+    get:
+      operationId: getAffiliateStats
+      tags: [admin]
+      summary: Affiliate click revenue stats
+      responses:
+        "200":
+          description: Affiliate stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AffiliateStats"
+
+  /admin/broadcast:
+    post:
+      operationId: sendBroadcast
+      tags: [admin]
+      summary: Send site-wide broadcast notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastInput"
+      responses:
+        "200":
+          description: Sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BroadcastResult"
+
+  # ── CHAT ───────────────────────────────────────────────────────────────────
+  /chat/messages:
+    get:
+      operationId: getChatMessages
+      tags: [chat]
+      summary: Get recent chat messages for a room
+      parameters:
+        - name: room
+          in: query
+          required: true
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+
 components:
   schemas:
     HealthStatus:
       type: object
       properties:
-        status:
-          type: string
-      required:
-        - status
+        status: { type: string }
+      required: [status]
 
+    # ── Match ────────────────────────────────────────────────────────────────
+    Match:
+      type: object
+      properties:
+        id: { type: integer }
+        homeTeam: { type: string }
+        awayTeam: { type: string }
+        homeFlag: { type: string }
+        awayFlag: { type: string }
+        group: { type: ["string", "null"] }
+        stage: { type: string }
+        stadium: { type: string }
+        city: { type: string }
+        country: { type: string }
+        kickoffUtc: { type: string }
+        homeScore: { type: ["integer", "null"] }
+        awayScore: { type: ["integer", "null"] }
+        status: { type: string }
+        odds: { $ref: "#/components/schemas/Odds" }
+      required: [id, homeTeam, awayTeam, stage, stadium, city, country, kickoffUtc, status]
+
+    Odds:
+      type: object
+      properties:
+        home: { type: ["number", "null"] }
+        draw: { type: ["number", "null"] }
+        away: { type: ["number", "null"] }
+
+    GroupStanding:
+      type: object
+      properties:
+        group: { type: string }
+        teams:
+          type: array
+          items:
+            $ref: "#/components/schemas/TeamStanding"
+      required: [group, teams]
+
+    TeamStanding:
+      type: object
+      properties:
+        team: { type: string }
+        flag: { type: string }
+        played: { type: integer }
+        won: { type: integer }
+        drawn: { type: integer }
+        lost: { type: integer }
+        goalsFor: { type: integer }
+        goalsAgainst: { type: integer }
+        points: { type: integer }
+        status: { type: string }
+      required: [team, flag, played, won, drawn, lost, goalsFor, goalsAgainst, points, status]
+
+    # ── Predictions ──────────────────────────────────────────────────────────
+    Prediction:
+      type: object
+      properties:
+        id: { type: integer }
+        matchId: { type: integer }
+        userId: { type: string }
+        userDisplayName: { type: string }
+        pick: { type: string }
+        homeScore: { type: ["integer", "null"] }
+        awayScore: { type: ["integer", "null"] }
+        isCorrect: { type: ["boolean", "null"] }
+        points: { type: ["integer", "null"] }
+        createdAt: { type: string }
+      required: [id, matchId, userId, pick, createdAt]
+
+    PredictionInput:
+      type: object
+      properties:
+        matchId: { type: integer }
+        pick: { type: string }
+        homeScore: { type: ["integer", "null"] }
+        awayScore: { type: ["integer", "null"] }
+      required: [matchId, pick]
+
+    PredictionStats:
+      type: object
+      properties:
+        matchId: { type: integer }
+        homeVotes: { type: integer }
+        drawVotes: { type: integer }
+        awayVotes: { type: integer }
+        total: { type: integer }
+      required: [matchId, homeVotes, drawVotes, awayVotes, total]
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        rank: { type: integer }
+        userId: { type: string }
+        displayName: { type: string }
+        avatarUrl: { type: ["string", "null"] }
+        totalPoints: { type: integer }
+        correctPredictions: { type: integer }
+        totalPredictions: { type: integer }
+        accuracy: { type: number }
+      required: [rank, userId, displayName, totalPoints, correctPredictions, totalPredictions, accuracy]
+
+    # ── News ─────────────────────────────────────────────────────────────────
+    NewsArticle:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        url: { type: string }
+        imageUrl: { type: ["string", "null"] }
+        sourceName: { type: string }
+        sourceLogoUrl: { type: ["string", "null"] }
+        sport: { type: string }
+        publishedAt: { type: string }
+      required: [id, title, summary, url, sourceName, sport, publishedAt]
+
+    NewsSource:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        sport: { type: string }
+        url: { type: string }
+        logoUrl: { type: ["string", "null"] }
+      required: [id, name, sport, url]
+
+    # ── Events ───────────────────────────────────────────────────────────────
+    SportEvent:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        sport: { type: string }
+        surface: { type: string }
+        location: { type: string }
+        country: { type: string }
+        startDate: { type: string }
+        endDate: { type: ["string", "null"] }
+        organizerName: { type: ["string", "null"] }
+        contactEmail: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        isPinned: { type: boolean }
+        status: { type: string }
+        createdAt: { type: string }
+      required: [id, title, description, sport, surface, location, country, startDate, isPinned, status, createdAt]
+
+    SportEventInput:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        sport: { type: string }
+        surface: { type: string }
+        location: { type: string }
+        country: { type: string }
+        startDate: { type: string }
+        endDate: { type: ["string", "null"] }
+        organizerName: { type: ["string", "null"] }
+        contactEmail: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+      required: [title, description, sport, surface, location, country, startDate]
+
+    # ── Associations ─────────────────────────────────────────────────────────
+    Association:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        sport: { type: string }
+        region: { type: string }
+        country: { type: string }
+        description: { type: string }
+        contactEmail: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        logoUrl: { type: ["string", "null"] }
+        memberCount: { type: ["integer", "null"] }
+        status: { type: string }
+        createdAt: { type: string }
+      required: [id, name, sport, region, country, description, status, createdAt]
+
+    AssociationInput:
+      type: object
+      properties:
+        name: { type: string }
+        sport: { type: string }
+        region: { type: string }
+        country: { type: string }
+        description: { type: string }
+        contactEmail: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        memberCount: { type: ["integer", "null"] }
+      required: [name, sport, region, country, description]
+
+    # ── Sponsorships ─────────────────────────────────────────────────────────
+    Sponsorship:
+      type: object
+      properties:
+        id: { type: integer }
+        eventOrAssociation: { type: string }
+        sport: { type: string }
+        audienceSize: { type: ["integer", "null"] }
+        packageDetails: { type: string }
+        contactEmail: { type: string }
+        website: { type: ["string", "null"] }
+        logoUrl: { type: ["string", "null"] }
+        status: { type: string }
+        createdAt: { type: string }
+      required: [id, eventOrAssociation, sport, packageDetails, contactEmail, status, createdAt]
+
+    SponsorshipInput:
+      type: object
+      properties:
+        eventOrAssociation: { type: string }
+        sport: { type: string }
+        audienceSize: { type: ["integer", "null"] }
+        packageDetails: { type: string }
+        contactEmail: { type: string }
+        website: { type: ["string", "null"] }
+        sponsorName: { type: string }
+        sponsorEmail: { type: string }
+        message: { type: ["string", "null"] }
+      required: [eventOrAssociation, sport, packageDetails, contactEmail, sponsorName, sponsorEmail]
+
+    # ── Blog ─────────────────────────────────────────────────────────────────
+    BlogArticle:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        slug: { type: string }
+        excerpt: { type: string }
+        content: { type: string }
+        sport: { type: ["string", "null"] }
+        imageUrl: { type: ["string", "null"] }
+        authorName: { type: string }
+        publishedAt: { type: ["string", "null"] }
+        createdAt: { type: string }
+        tags:
+          type: array
+          items: { type: string }
+      required: [id, title, slug, excerpt, content, authorName, createdAt, tags]
+
+    BlogArticleInput:
+      type: object
+      properties:
+        title: { type: string }
+        excerpt: { type: string }
+        content: { type: string }
+        sport: { type: ["string", "null"] }
+        imageUrl: { type: ["string", "null"] }
+        authorName: { type: string }
+        tags:
+          type: array
+          items: { type: string }
+      required: [title, excerpt, content, authorName, tags]
+
+    BlogArticleUpdate:
+      type: object
+      properties:
+        title: { type: string }
+        excerpt: { type: string }
+        content: { type: string }
+        sport: { type: ["string", "null"] }
+        imageUrl: { type: ["string", "null"] }
+        tags:
+          type: array
+          items: { type: string }
+        publishedAt: { type: ["string", "null"] }
+
+    # ── Donations ────────────────────────────────────────────────────────────
+    DonationConfig:
+      type: object
+      properties:
+        id: { type: integer }
+        totalCollectedEuros: { type: number }
+        campaignTitle: { type: string }
+        campaignDescription: { type: string }
+        testimonials:
+          type: array
+          items: { type: string }
+        weroPhone: { type: string }
+        updatedAt: { type: string }
+      required: [id, totalCollectedEuros, campaignTitle, campaignDescription, testimonials, weroPhone, updatedAt]
+
+    DonationConfigUpdate:
+      type: object
+      properties:
+        totalCollectedEuros: { type: number }
+        campaignTitle: { type: string }
+        campaignDescription: { type: string }
+        testimonials:
+          type: array
+          items: { type: string }
+
+    # ── Affiliate ────────────────────────────────────────────────────────────
+    AffiliateClickInput:
+      type: object
+      properties:
+        platform: { type: string }
+        matchId: { type: ["integer", "null"] }
+        userId: { type: ["string", "null"] }
+      required: [platform]
+
+    AffiliateClick:
+      type: object
+      properties:
+        id: { type: integer }
+        platform: { type: string }
+        matchId: { type: ["integer", "null"] }
+        userId: { type: ["string", "null"] }
+        createdAt: { type: string }
+      required: [id, platform, createdAt]
+
+    # ── Admin ────────────────────────────────────────────────────────────────
+    AdminStats:
+      type: object
+      properties:
+        totalUsers: { type: integer }
+        newUsersToday: { type: integer }
+        newUsersThisWeek: { type: integer }
+        activeNow: { type: integer }
+        totalPredictions: { type: integer }
+        totalAffiliateClicks: { type: integer }
+        totalDonationEuros: { type: number }
+        topPages:
+          type: array
+          items:
+            $ref: "#/components/schemas/PageView"
+      required: [totalUsers, newUsersToday, newUsersThisWeek, activeNow, totalPredictions, totalAffiliateClicks, totalDonationEuros, topPages]
+
+    PageView:
+      type: object
+      properties:
+        page: { type: string }
+        views: { type: integer }
+      required: [page, views]
+
+    AdminUsersResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserRecord"
+        total: { type: integer }
+      required: [users, total]
+
+    UserRecord:
+      type: object
+      properties:
+        id: { type: string }
+        displayName: { type: string }
+        email: { type: ["string", "null"] }
+        avatarUrl: { type: ["string", "null"] }
+        provider: { type: string }
+        country: { type: ["string", "null"] }
+        isBanned: { type: boolean }
+        createdAt: { type: string }
+        lastLoginAt: { type: ["string", "null"] }
+      required: [id, displayName, provider, isBanned, createdAt]
+
+    UserFlagInput:
+      type: object
+      properties:
+        isBanned: { type: boolean }
+        reason: { type: ["string", "null"] }
+      required: [isBanned]
+
+    AffiliateStats:
+      type: object
+      properties:
+        totalClicks: { type: integer }
+        clicksByPlatform:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlatformClickStat"
+        estimatedEarningsEuros: { type: number }
+      required: [totalClicks, clicksByPlatform, estimatedEarningsEuros]
+
+    PlatformClickStat:
+      type: object
+      properties:
+        platform: { type: string }
+        clicks: { type: integer }
+      required: [platform, clicks]
+
+    BroadcastInput:
+      type: object
+      properties:
+        message: { type: string }
+        type: { type: string }
+      required: [message, type]
+
+    BroadcastResult:
+      type: object
+      properties:
+        sent: { type: boolean }
+        recipientCount: { type: integer }
+      required: [sent, recipientCount]
+
+    # ── Chat ─────────────────────────────────────────────────────────────────
+    ChatMessage:
+      type: object
+      properties:
+        id: { type: integer }
+        room: { type: string }
+        userId: { type: string }
+        displayName: { type: string }
+        avatarUrl: { type: ["string", "null"] }
+        content: { type: string }
+        emoji: { type: ["string", "null"] }
+        createdAt: { type: string }
+      required: [id, room, userId, displayName, content, createdAt]

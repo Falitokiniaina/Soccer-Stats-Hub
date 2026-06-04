@@ -1,0 +1,1 @@
+- [Sport Pour Tous FIFA 2026 Architecture](sport-mondial-architecture.md) — full-stack multilingual sports platform key decisions and tech stack

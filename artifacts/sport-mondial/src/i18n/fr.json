@@ -1,0 +1,63 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "calendar": "Calendrier",
+    "groups": "Groupes",
+    "predictions": "Pronostics",
+    "live": "En direct",
+    "news": "Actualités",
+    "events": "Événements",
+    "associations": "Associations",
+    "sponsorships": "Sponsorings",
+    "blog": "Blog",
+    "donate": "Don",
+    "profile": "Profil",
+    "admin": "Admin"
+  },
+  "hero": {
+    "opening": "Match d'ouverture",
+    "final": "Finale",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes",
+    "mission_statement": "Le sport unit les communautés, inspire les jeunes et donne de l'espoir..."
+  },
+  "donation": {
+    "headline": "Aidez les enfants hospitalisés à Madagascar",
+    "description": "Vos dons vont directement à la cause, aucune commission n'est prélevée.",
+    "cta_wero": "Faire un don via Wero",
+    "cta_copy": "Copier le numéro",
+    "counter_label": "Total collecté",
+    "disclaimer": "Les dons vont directement à la cause, aucune commission n'est prise."
+  },
+  "news": {
+    "categories": "Catégories",
+    "filter_all": "Tout",
+    "breaking": "Flash Info"
+  },
+  "predictions": {
+    "vote": "Voter",
+    "leaderboard": "Classement",
+    "top_prophets": "Top Prophètes",
+    "share": "Partager"
+  },
+  "events": {
+    "submit_form": "Créer un événement"
+  },
+  "associations": {
+    "directory": "Annuaire",
+    "request": "Faire une demande"
+  },
+  "mission": {
+    "our_story": "Notre histoire",
+    "why_sports": "Pourquoi le sport",
+    "madagascar_cause": "La cause à Madagascar"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "login_required": "Connexion requise",
+    "search": "Rechercher"
+  }
+}

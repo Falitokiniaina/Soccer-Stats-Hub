@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "17u4DNZp8NgUHYN7e_ltf"
+uri = "file://artifacts/sport-mondial/public/images/donation-1.png"
+type = "image"
+title = "Hopeful child in hospital"
+
+[[generated]]
+id = "d_ypd1GYF-0zsfvId9Cnc"
+uri = "file://artifacts/sport-mondial/public/images/donation-2.png"
+type = "image"
+title = "Doctor comforting child"
+
+[[generated]]
+id = "xrHjcjiK_XNqRXlUhHLm7"
+uri = "file://artifacts/sport-mondial/public/images/donation-3.png"
+type = "image"
+title = "Child playing with toy"

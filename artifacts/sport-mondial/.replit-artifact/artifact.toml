@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sport Pour Tous — FIFA 2026"
+version = "1.0.0"
+id = "artifacts/sport-mondial"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23630
+
+[services.development]
+run = "pnpm --filter @workspace/sport-mondial run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sport-mondial", "run", "build" ]
+publicDir = "artifacts/sport-mondial/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23630"
+BASE_PATH = "/"

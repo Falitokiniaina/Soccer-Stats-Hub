@@ -1,0 +1,63 @@
+{
+  "nav": {
+    "home": "Home",
+    "calendar": "Calendar",
+    "groups": "Groups",
+    "predictions": "Predictions",
+    "live": "Live",
+    "news": "News",
+    "events": "Events",
+    "associations": "Associations",
+    "sponsorships": "Sponsorships",
+    "blog": "Blog",
+    "donate": "Donate",
+    "profile": "Profile",
+    "admin": "Admin"
+  },
+  "hero": {
+    "opening": "Opening Match",
+    "final": "Final",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "mission_statement": "Sports unite communities, inspire youth, and give hope..."
+  },
+  "donation": {
+    "headline": "Help hospitalized children in Madagascar",
+    "description": "Your donations go directly to the cause, no commission taken.",
+    "cta_wero": "Donate via Wero",
+    "cta_copy": "Copy number",
+    "counter_label": "Total collected",
+    "disclaimer": "Donations go directly to the cause, no commission taken."
+  },
+  "news": {
+    "categories": "Categories",
+    "filter_all": "All",
+    "breaking": "Breaking News"
+  },
+  "predictions": {
+    "vote": "Vote",
+    "leaderboard": "Leaderboard",
+    "top_prophets": "Top Prophets",
+    "share": "Share"
+  },
+  "events": {
+    "submit_form": "Submit Event"
+  },
+  "associations": {
+    "directory": "Directory",
+    "request": "Submit Request"
+  },
+  "mission": {
+    "our_story": "Our Story",
+    "why_sports": "Why Sports",
+    "madagascar_cause": "Madagascar Cause"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "login_required": "Login required",
+    "search": "Search"
+  }
+}

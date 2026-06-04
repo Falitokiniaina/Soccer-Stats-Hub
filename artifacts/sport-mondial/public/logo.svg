@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
+  <text x="4" y="46" font-family="'Bebas Neue', sans-serif" font-size="48" fill="#39FF14" letter-spacing="2">SPORT</text>
+  <text x="110" y="46" font-family="'Bebas Neue', sans-serif" font-size="48" fill="#ffffff" letter-spacing="2">+</text>
+  <circle cx="188" cy="30" r="14" fill="#39FF14" opacity="0.15" stroke="#39FF14" stroke-width="1.5"/>
+  <text x="182" y="36" font-family="sans-serif" font-size="14" fill="#39FF14">⚽</text>
+</svg>

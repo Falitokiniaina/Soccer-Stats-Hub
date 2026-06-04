@@ -1,0 +1,63 @@
+{
+  "nav": {
+    "home": "Fandraisana",
+    "calendar": "Kalandrie",
+    "groups": "Vondrona",
+    "predictions": "Fandaharan'andro",
+    "live": "Mivantana",
+    "news": "Vaovao",
+    "events": "Hetsika",
+    "associations": "Fikambanana",
+    "sponsorships": "Mpanohana",
+    "blog": "Bolongana",
+    "donate": "Fandraisana anjara",
+    "profile": "Piraofila",
+    "admin": "Admin"
+  },
+  "hero": {
+    "opening": "Lalao voalohany",
+    "final": "Famaranana",
+    "days": "Andro",
+    "hours": "Ora",
+    "minutes": "Minitra",
+    "seconds": "Segondra",
+    "mission_statement": "Mampiray ny fiaraha-monina ny fanatanjahantena..."
+  },
+  "donation": {
+    "headline": "Arongoa ny ankizy marary eny amin'ny hopitaly eto Madagasikara",
+    "description": "Tongava mivantana amin'ny antony ny fanomezanao.",
+    "cta_wero": "Manome Fanampiana",
+    "cta_copy": "Adikao ny laharana",
+    "counter_label": "Fitambarany azo",
+    "disclaimer": "Tsy misy komisiona alaina."
+  },
+  "news": {
+    "categories": "Sokajy",
+    "filter_all": "Rehetra",
+    "breaking": "Vaovao farany"
+  },
+  "predictions": {
+    "vote": "Hifidy",
+    "leaderboard": "Filaharana",
+    "top_prophets": "Maminany tsara",
+    "share": "Hizara"
+  },
+  "events": {
+    "submit_form": "Mamorona hetsika"
+  },
+  "associations": {
+    "directory": "Lisitra",
+    "request": "Hanao fangatahana"
+  },
+  "mission": {
+    "our_story": "Ny tantaranay",
+    "why_sports": "Nahoana no fanatanjahantena",
+    "madagascar_cause": "Ny antony eto Madagasikara"
+  },
+  "common": {
+    "loading": "Miandry...",
+    "error": "Misy hadisoana",
+    "login_required": "Mila fidirana",
+    "search": "Hikaroka"
+  }
+}
