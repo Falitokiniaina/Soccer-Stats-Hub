@@ -1,0 +1,181 @@
+Build a full-stack, visually stunning football/soccer fan website focused on the 
+FIFA World Cup 2026 (USA/Canada/Mexico). The site must be optimized for viral 
+sharing, high traffic engagement, and monetization.
+
+---
+
+## TECH STACK
+- Frontend: React + Tailwind CSS (dark theme, neon green/red/gold accents)
+- Backend: Node.js + Express
+- Database: PostgreSQL (via Supabase or Railway)
+- Auth: OAuth 2.0 — Google, Facebook, Twitter/X, Apple
+- Real-time: WebSockets (Socket.io) for live scores + chat
+- Hosting-ready: environment variables for all secrets
+
+---
+
+## VISUAL IDENTITY
+- Full-screen hero with animated football stadium background (parallax effect)
+- Dynamic particle effects simulating confetti/stadium flares on key events
+- Bold typography (Impact / Bebas Neue style), football shirt color palette
+- Responsive mobile-first design
+- Immersive photo sections: real footballer silhouettes, pitches, balls, crowds
+- Micro-animations on hover, scroll triggers (GSAP or Framer Motion)
+- Dark glassmorphism cards for stats/scores
+- Loading screen with animated football
+
+---
+
+## PUBLIC PAGES
+
+### 1. HOME — Hero Dashboard
+- Live countdown timer (days/hours/min/sec) to:
+  - World Cup opening match (June 11, 2026)
+  - World Cup Final (July 19, 2026)
+- "Matches starting soon" ticker bar (horizontal scroll)
+- Top 3 trending predictions of the day
+- Social share floating button (always visible)
+
+### 2. MATCH CALENDAR
+- Full interactive calendar (month/week/day view)
+- Filter by: Group, Team, Stage (Group phase → Final)
+- Each match card shows: teams + flags, date/time (auto timezone), stadium, 
+  current odds, quick-predict button
+- Add to Google Calendar / iCal export button per match
+
+### 3. LIVE WATCH PAGE
+- Curated embeds of official/licensed live streams (YouTube, FIFA+, broadcasters)
+- "Where to watch in your country" geolocation-based guide
+- Live chat sidebar (Socket.io) with emoji reactions + goal celebration animations
+- Live score ticker synced via free football API (api-football.com or football-data.org)
+
+### 4. WORLD CUP MAP — Groups & Pools Tracker
+- Interactive SVG/Mapbox world map
+- Click any country → see squad, group, match results, progression
+- Group stage table (A→L) with live standings
+- Bracket visualizer: from Round of 32 → Final, updating in real-time
+- Color-coded: eliminated (grey), active (green), champion (gold)
+
+### 5. PREDICTIONS & PRONOSTICS
+- Before each match: users vote on winner or score
+- After match: accuracy leaderboard ("Top Prophets")
+- Season-long prediction challenge with points system
+- Badge/trophy system for correct predictions
+- Share your prediction as a graphic card on social media
+
+### 6. LEGAL BETTING MODULE
+- Redirect/affiliate integration with licensed betting platforms 
+  (Bet365, Unibet, Winamax affiliate APIs or deep links)
+- Display real-time odds for upcoming matches (via OddsAPI or similar)
+- "Responsible gambling" legal disclaimer banner
+- Track affiliate clicks for admin revenue dashboard
+- Optional: internal points-based prediction game (no real money, 
+  bypasses gambling laws) with virtual prizes/badges
+
+### 7. RSS & NEWS FEED
+- Aggregate live RSS feeds from: FIFA.com, L'Équipe, BBC Sport, 
+  Goal.com, Eurosport
+- Filter by: team, topic (transfer, injury, result)
+- Auto-refresh every 5 minutes
+- "Breaking news" toast notification on major events
+- Each article has 1-click share buttons
+
+### 8. SOCIAL SHARING ENGINE
+- Floating share bar: WhatsApp, Facebook, Twitter/X, Instagram Stories, 
+  Telegram, Reddit, Email, Copy Link
+- Auto-generate OG meta tags (title, image, description) per page/match
+- Shareable prediction cards (canvas-generated PNG with user name + pick)
+- "Challenge a friend" feature: send a bet challenge via link
+
+---
+
+## AUTH & USER SYSTEM
+
+### OAuth Login
+- Providers: Google, Facebook, Twitter/X, Apple, email+password fallback
+- On login: capture and store in DB:
+  - Full name, email, avatar URL, provider, provider_id
+  - Login timestamp, IP address (anonymized), country (from IP geolocation)
+  - Browser/device info (user agent)
+  - Referrer source (how they found the site)
+- Session management with JWT + refresh tokens
+- "Login to predict / comment / bet" CTA gates on key actions
+
+### User Profile Page
+- Avatar + display name
+- Prediction history + accuracy score
+- Badges earned
+- Favorite team selector
+- Notification preferences
+
+---
+
+## ADMIN DASHBOARD (protected route /admin)
+
+### Analytics Overview
+- Total users registered (by provider breakdown: pie chart)
+- New users today / this week / this month
+- Active users right now (Socket.io presence)
+- Top pages by views (simple pageview tracking)
+- Traffic sources (referrer analytics)
+
+### User Management Table
+- Full list: name, email, provider, country, signup date, last login
+- Filter + search + export to CSV
+- Flag / ban user capability
+
+### Revenue Dashboard
+- Affiliate click tracker (betting redirects)
+- Estimated earnings from affiliate programs
+- Ad impressions placeholder (Google AdSense ready)
+
+### Content Management
+- Add/edit match schedule manually
+- Pin breaking news
+- Toggle features on/off (live chat, betting module, predictions)
+
+### Notifications Center
+- Send push notification / site-wide banner to all users
+
+---
+
+## MONETIZATION STRATEGY (built-in)
+1. Betting affiliate links → commission per referred user/bet
+2. Google AdSense slots (pre-configured placements)
+3. Sponsored "Match of the Day" banner slot
+4. Premium user tier (ad-free + advanced stats) — Stripe payment ready
+5. Newsletter capture → Mailchimp/Brevo integration for remarketing
+
+---
+
+## SEO & PERFORMANCE
+- Server-side rendering or static generation for key pages
+- Sitemap.xml + robots.txt auto-generated
+- Schema.org SportsEvent markup for match pages
+- Core Web Vitals optimized (lazy loading, image compression)
+- PWA support (installable, offline match schedule)
+
+---
+
+## SECURITY
+- Rate limiting on auth endpoints
+- CSRF protection
+- Input sanitization
+- Environment variables for all API keys (never hardcoded)
+- Admin route protected by role check middleware
+
+---
+
+## SAMPLE ENV VARIABLES NEEDED
+GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+FACEBOOK_APP_ID, FACEBOOK_APP_SECRET,
+DATABASE_URL, JWT_SECRET,
+FOOTBALL_API_KEY, ODDS_API_KEY,
+NEXT_PUBLIC_MAPBOX_TOKEN,
+STRIPE_SECRET_KEY, SENDGRID_API_KEY
+
+---
+
+Start by scaffolding the project structure, installing dependencies, 
+then build page by page starting with: Auth system → Home → Match Calendar → Admin.
+Use placeholder data for matches (FIFA 2026 schedule) and mock OAuth in dev mode.
