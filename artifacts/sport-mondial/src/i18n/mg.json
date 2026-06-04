@@ -79,10 +79,40 @@
     "testimonial_3": "Ny fikambana dia nandoa fandidiana maika roa noho ny fandraisana anjaran'ny diaspora. — Dr Rakoto, dokotera ankizy",
     "testimonial_4": "Ny ankizy ireo dia nahita ny hatsemboany indray. Ny fanatanjahantena sy ny firaisankina dia afaka manova ny fiainana marina. — Ekipa mpanolo-tsaina Sport Pour Tous"
   },
+  "home": {
+    "no_matches": "TSIA LALAO ANIO",
+    "headlines": "VAOVAO LEHIBE",
+    "correct_predictions": "marina",
+    "view_all_ranking": "Jereo ny lisitra →"
+  },
+  "groups": {
+    "group_label": "Vondrona",
+    "team": "Ekipa",
+    "col_played": "Lalao nataon'ny",
+    "col_played_abbr": "LN",
+    "col_goal_diff": "Fahasamihafana tanjona",
+    "col_goal_diff_abbr": "FT",
+    "col_points_abbr": "Pts",
+    "bracket_title": "Dingana famonoana",
+    "bracket_coming": "Fisehoana ny tableau (Bracket) ho avy rehefa vita ny dingana vondrona."
+  },
   "news": {
     "categories": "Sokajy",
     "filter_all": "Rehetra",
-    "breaking": "Vaovao farany"
+    "breaking": "Vaovao farany",
+    "share_copied": "Voadika ny rohy!",
+    "read_more": "Vakio →",
+    "no_news": "Tsy misy vaovao hita."
+  },
+  "footer": {
+    "subscribe": "Misoratra",
+    "copyright": "© 2026 Sport Pour Tous. Zo rehetra voatahiry.",
+    "mission_link": "Iraka",
+    "donation_link": "Fanomezana",
+    "associations_link": "Fikambanana"
+  },
+  "share": {
+    "message": "⚽ Sport Pour Tous — FIFA World Cup 2026. Faminaniana, vaovao, filaharana mivantana!"
   },
   "predictions": {
     "vote": "Hifidy",

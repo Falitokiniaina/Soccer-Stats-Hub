@@ -21,7 +21,30 @@ app.use(helmet({ crossOriginEmbedderPolicy: false, contentSecurityPolicy: false 
 // Clerk proxy must be mounted BEFORE body parsers (streams raw bytes)
 app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
 
-app.use(cors({ origin: true, credentials: true }));
+// CORS: lock to trusted origins (Replit dev domain + optional ALLOWED_ORIGINS override)
+const buildAllowedOrigins = (): string[] => {
+  const origins: string[] = [];
+  const replitDomains = process.env.REPLIT_DOMAINS ?? "";
+  for (const d of replitDomains.split(",").map((s) => s.trim()).filter(Boolean)) {
+    origins.push(`https://${d}`);
+  }
+  const extra = process.env.ALLOWED_ORIGINS ?? "";
+  for (const o of extra.split(",").map((s) => s.trim()).filter(Boolean)) {
+    origins.push(o);
+  }
+  if (process.env.NODE_ENV !== "production") {
+    origins.push("http://localhost:23630", "http://localhost:3000", "http://localhost:5173");
+  }
+  return origins;
+};
+const allowedOrigins = buildAllowedOrigins();
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    cb(new Error(`CORS: origin '${origin}' not allowed`));
+  },
+  credentials: true,
+}));
 
 app.use(
   pinoHttp({

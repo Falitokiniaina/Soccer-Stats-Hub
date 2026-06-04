@@ -89,7 +89,7 @@ export default function Home() {
               <span className="text-primary">{m.homeTeam}</span> vs <span className="text-primary">{m.awayTeam}</span> 
               <span className="text-white/40 ml-4 text-sm font-sans">{new Date(m.kickoffUtc).toLocaleTimeString()}</span>
             </span>
-          )) : <span className="mx-8 text-white/50">AUCUN MATCH AUJOURD'HUI</span>}
+          )) : <span className="mx-8 text-white/50">{t("home.no_matches")}</span>}
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export default function Home() {
         <div className="md:col-span-2">
           <h2 className="font-display text-3xl mb-6 flex items-center gap-2">
             <span className="w-2 h-8 bg-primary block rounded-sm"></span>
-            A LA UNE
+            {t("home.headlines")}
           </h2>
           <div className="grid gap-6">
             {news?.map(article => (
@@ -132,13 +132,13 @@ export default function Home() {
                 </div>
                 <div className="flex-1">
                   <div className="font-bold">{l.displayName}</div>
-                  <div className="text-xs text-muted-foreground">{l.correctPredictions} corrects</div>
+                  <div className="text-xs text-muted-foreground">{l.correctPredictions} {t("home.correct_predictions")}</div>
                 </div>
                 <div className="font-display text-xl text-primary">{l.totalPoints} pts</div>
               </div>
             ))}
             <Link href="/predictions" className="text-center text-sm text-muted-foreground hover:text-primary mt-2">
-              Voir tout le classement →
+              {t("home.view_all_ranking")}
             </Link>
           </div>
         </div>

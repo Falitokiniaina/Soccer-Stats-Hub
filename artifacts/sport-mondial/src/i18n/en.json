@@ -79,10 +79,40 @@
     "testimonial_3": "The association funded two urgent surgeries thanks to contributions from the diaspora. — Dr Rakoto, pediatric surgeon",
     "testimonial_4": "These children have found their smile again. Sports and solidarity can truly change lives. — Sport Pour Tous volunteer team"
   },
+  "home": {
+    "no_matches": "NO MATCHES TODAY",
+    "headlines": "TOP STORIES",
+    "correct_predictions": "correct",
+    "view_all_ranking": "View full rankings →"
+  },
+  "groups": {
+    "group_label": "Group",
+    "team": "Team",
+    "col_played": "Matches played",
+    "col_played_abbr": "MP",
+    "col_goal_diff": "Goal difference",
+    "col_goal_diff_abbr": "GD",
+    "col_points_abbr": "Pts",
+    "bracket_title": "Knockout Phase",
+    "bracket_coming": "Bracket visualizer coming soon once the group stage is complete."
+  },
   "news": {
     "categories": "Categories",
     "filter_all": "All",
-    "breaking": "Breaking News"
+    "breaking": "Breaking News",
+    "share_copied": "Link copied!",
+    "read_more": "Read →",
+    "no_news": "No news found."
+  },
+  "footer": {
+    "subscribe": "Subscribe",
+    "copyright": "© 2026 Sport Pour Tous. All rights reserved.",
+    "mission_link": "Mission",
+    "donation_link": "Donate",
+    "associations_link": "Associations"
+  },
+  "share": {
+    "message": "⚽ Sport Pour Tous — FIFA World Cup 2026 Hub. Live predictions, news, and rankings!"
   },
   "predictions": {
     "vote": "Vote",

@@ -13,19 +13,19 @@ export function FooterNewsletter() {
           {t("hero.mission_statement")}
         </p>
         <div className="flex max-w-sm mx-auto items-center gap-2">
-          <input 
-            type="email" 
-            placeholder="Email" 
+          <input
+            type="email"
+            placeholder="Email"
             className="flex-1 bg-background border border-white/10 rounded-md px-4 py-2 text-sm focus:outline-none focus:border-primary"
           />
-          <Button variant="default">S'abonner</Button>
+          <Button variant="default">{t("footer.subscribe")}</Button>
         </div>
         <div className="mt-8 pt-8 border-t border-white/5 text-sm text-muted-foreground flex flex-col md:flex-row items-center justify-between">
-          <p>© 2026 Sport Pour Tous. Tous droits réservés.</p>
+          <p>{t("footer.copyright")}</p>
           <div className="flex gap-4 mt-4 md:mt-0">
-            <Link href="/mission">Mission</Link>
-            <Link href="/don">Donation</Link>
-            <Link href="/associations">Associations</Link>
+            <Link href="/mission">{t("footer.mission_link")}</Link>
+            <Link href="/don">{t("footer.donation_link")}</Link>
+            <Link href="/associations">{t("footer.associations_link")}</Link>
           </div>
         </div>
       </div>

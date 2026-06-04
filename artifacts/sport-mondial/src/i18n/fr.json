@@ -79,10 +79,40 @@
     "testimonial_3": "L'association a financé deux opérations chirurgicales urgentes grâce aux contributions de la diaspora. — Dr Rakoto, chirurgien pédiatrique",
     "testimonial_4": "Ces enfants ont retrouvé le sourire. Le sport et la solidarité peuvent vraiment changer des vies. — Équipe bénévole Sport Pour Tous"
   },
+  "home": {
+    "no_matches": "AUCUN MATCH AUJOURD'HUI",
+    "headlines": "À LA UNE",
+    "correct_predictions": "corrects",
+    "view_all_ranking": "Voir tout le classement →"
+  },
+  "groups": {
+    "group_label": "Groupe",
+    "team": "Équipe",
+    "col_played": "Matchs joués",
+    "col_played_abbr": "MJ",
+    "col_goal_diff": "Différence de buts",
+    "col_goal_diff_abbr": "DB",
+    "col_points_abbr": "Pts",
+    "bracket_title": "Phase à élimination directe",
+    "bracket_coming": "Visualiseur de tableau (Bracket) à venir une fois la phase de groupes terminée."
+  },
   "news": {
     "categories": "Catégories",
     "filter_all": "Tout",
-    "breaking": "Flash Info"
+    "breaking": "Flash Info",
+    "share_copied": "Lien copié !",
+    "read_more": "Lire →",
+    "no_news": "Aucune actualité trouvée."
+  },
+  "footer": {
+    "subscribe": "S'abonner",
+    "copyright": "© 2026 Sport Pour Tous. Tous droits réservés.",
+    "mission_link": "Mission",
+    "donation_link": "Don",
+    "associations_link": "Associations"
+  },
+  "share": {
+    "message": "⚽ Sport Pour Tous — Hub FIFA World Cup 2026. Pronostics, actu, classement en direct !"
   },
   "predictions": {
     "vote": "Voter",

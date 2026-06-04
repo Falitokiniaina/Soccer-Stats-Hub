@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getListNewsQueryKey } from "@workspace/api-client-react";
 import { FaShareAlt } from "react-icons/fa";
+import { useToast } from "@/hooks/use-toast";
 
 const CATEGORIES = ["Tout", "Football", "Rugby", "Basketball", "Athletics", "Water", "Air", "Madagascar", "Africa"];
 
@@ -26,9 +27,10 @@ export default function News() {
     return () => clearInterval(int);
   }, [queryClient]);
 
+  const { toast } = useToast();
   const handleShare = (url: string) => {
     navigator.clipboard.writeText(url);
-    alert("Lien de l'article copié !");
+    toast({ title: t("news.share_copied") });
   };
 
   return (
@@ -94,7 +96,7 @@ export default function News() {
                       <FaShareAlt size={14} />
                     </button>
                     <a href={article.url} target="_blank" rel="noreferrer" className="text-xs font-medium text-white hover:text-primary transition-colors">
-                      Lire →
+                      {t("news.read_more")}
                     </a>
                   </div>
                 </div>
@@ -102,7 +104,7 @@ export default function News() {
             </div>
           ))}
           {!news?.length && (
-            <div className="col-span-full text-center py-12 text-muted-foreground">Aucune actualité trouvée.</div>
+            <div className="col-span-full text-center py-12 text-muted-foreground">{t("news.no_news")}</div>
           )}
         </div>
       )}
