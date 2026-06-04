@@ -18,6 +18,7 @@ export default function Admin() {
     campaignTitle: "",
     campaignDescription: "",
     weroPhone: "",
+    featuredPhotoUrl: "",
     testimonialsRaw: "",
   });
 
@@ -28,6 +29,7 @@ export default function Admin() {
         campaignTitle: donationConfig?.campaignTitle ?? "",
         campaignDescription: (donationConfig?.campaignDescription as string) ?? "",
         weroPhone: donationConfig?.weroPhone ?? "",
+        featuredPhotoUrl: (donationConfig as any)?.featuredPhotoUrl ?? "",
         testimonialsRaw: Array.isArray(donationConfig?.testimonials)
           ? (donationConfig.testimonials as string[]).join("\n")
           : "",
@@ -43,6 +45,8 @@ export default function Admin() {
     if (donationForm.campaignTitle.trim()) updates.campaignTitle = donationForm.campaignTitle.trim();
     if (donationForm.campaignDescription.trim()) updates.campaignDescription = donationForm.campaignDescription.trim();
     if (donationForm.weroPhone.trim()) updates.weroPhone = donationForm.weroPhone.trim();
+    if (donationForm.featuredPhotoUrl.trim()) updates.featuredPhotoUrl = donationForm.featuredPhotoUrl.trim();
+    else if (donationForm.featuredPhotoUrl === "") updates.featuredPhotoUrl = null;
     if (donationForm.testimonialsRaw.trim()) {
       updates.testimonials = donationForm.testimonialsRaw
         .split("\n")
@@ -172,6 +176,19 @@ export default function Admin() {
                     placeholder="+33753334545"
                     className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
+                </div>
+
+                {/* Featured photo URL */}
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t("admin.featured_photo_url")}</label>
+                  <input
+                    type="url"
+                    value={donationForm.featuredPhotoUrl}
+                    onChange={(e) => setDonationForm((p) => ({ ...p, featuredPhotoUrl: e.target.value }))}
+                    placeholder="https://..."
+                    className="w-full bg-background border border-white/10 rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">{t("admin.featured_photo_hint")}</p>
                 </div>
 
                 {/* Testimonials (one per line) */}

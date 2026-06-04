@@ -13,5 +13,7 @@ export interface DonationConfig {
   campaignDescription: string;
   testimonials: string[];
   weroPhone: string;
+  /** @nullable */
+  featuredPhotoUrl?: string | null;
   updatedAt: string;
 }

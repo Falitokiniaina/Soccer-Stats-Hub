@@ -27,6 +27,8 @@ tags:
     description: Donation config operations
   - name: affiliate
     description: Affiliate tracking
+  - name: user
+    description: User profile operations
   - name: admin
     description: Admin operations
   - name: chat
@@ -487,6 +489,51 @@ paths:
               schema:
                 $ref: "#/components/schemas/DonationConfig"
 
+  # ── USER PROFILE ───────────────────────────────────────────────────────────
+  /user/profile:
+    get:
+      operationId: getUserProfile
+      tags: [user]
+      summary: Get current user profile with prediction stats
+      security:
+        - clerkAuth: []
+      responses:
+        "200":
+          description: User profile with stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Not authenticated
+        "404":
+          description: Profile not found
+    patch:
+      operationId: updateUserProfile
+      tags: [user]
+      summary: Update current user profile
+      security:
+        - clerkAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfilePatch"
+        "400":
+          description: Validation error
+        "401":
+          description: Not authenticated
+        "404":
+          description: Profile not found
+
   # ── AFFILIATE ──────────────────────────────────────────────────────────────
   /affiliate/click:
     post:
@@ -914,6 +961,7 @@ components:
           type: array
           items: { type: string }
         weroPhone: { type: string }
+        featuredPhotoUrl: { type: ["string", "null"] }
         updatedAt: { type: string }
       required: [id, totalCollectedEuros, campaignTitle, campaignDescription, testimonials, weroPhone, updatedAt]
 
@@ -926,6 +974,47 @@ components:
         testimonials:
           type: array
           items: { type: string }
+        weroPhone: { type: string }
+        featuredPhotoUrl: { type: ["string", "null"] }
+
+    # ── User Profile ─────────────────────────────────────────────────────────
+    UserProfile:
+      type: object
+      properties:
+        userId: { type: string }
+        displayName: { type: string }
+        email: { type: ["string", "null"] }
+        avatarUrl: { type: ["string", "null"] }
+        country: { type: ["string", "null"] }
+        isBanned: { type: boolean }
+        createdAt: { type: string }
+        lastLoginAt: { type: ["string", "null"] }
+        stats:
+          type: object
+          properties:
+            totalPredictions: { type: integer }
+            correctPredictions: { type: integer }
+            totalPoints: { type: number }
+            accuracy: { type: number }
+            badge: { type: string }
+          required: [totalPredictions, correctPredictions, totalPoints, accuracy, badge]
+      required: [userId, displayName, isBanned, createdAt, stats]
+
+    UserProfileUpdate:
+      type: object
+      properties:
+        displayName: { type: string, minLength: 2, maxLength: 50 }
+        avatarUrl: { type: ["string", "null"] }
+        country: { type: ["string", "null"], maxLength: 100 }
+
+    UserProfilePatch:
+      type: object
+      properties:
+        userId: { type: string }
+        displayName: { type: string }
+        avatarUrl: { type: ["string", "null"] }
+        country: { type: ["string", "null"] }
+      required: [userId, displayName]
 
     # ── Affiliate ────────────────────────────────────────────────────────────
     AffiliateClickInput:

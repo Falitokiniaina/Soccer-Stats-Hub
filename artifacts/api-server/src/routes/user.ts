@@ -7,12 +7,11 @@ import { requireAuth, getClerkUserId } from "../middlewares/requireAuth";
 
 const router = Router();
 
+// Only update columns that actually exist in usersTable
 const PatchProfileSchema = z.object({
   displayName: z.string().min(2).max(50).optional(),
   avatarUrl: z.string().url().optional().nullable(),
-  bio: z.string().max(300).optional().nullable(),
-  favoriteSport: z.string().max(100).optional().nullable(),
-  nationality: z.string().max(100).optional().nullable(),
+  country: z.string().max(100).optional().nullable(),
 });
 
 router.get("/user/profile", requireAuth, async (req: Request, res: Response): Promise<void> => {
@@ -24,7 +23,6 @@ router.get("/user/profile", requireAuth, async (req: Request, res: Response): Pr
       return;
     }
 
-    // Aggregate prediction stats from DB
     const [stats] = await db.select({
       totalPredictions: count(),
       correctPredictions: sql<number>`COUNT(*) FILTER (WHERE ${predictionsTable.isCorrect} = true)`,
@@ -36,20 +34,21 @@ router.get("/user/profile", requireAuth, async (req: Request, res: Response): Pr
     const totalPoints = Number(stats?.totalPoints ?? 0);
     const accuracy = totalPredictions > 0 ? correctPredictions / totalPredictions : 0;
 
-    // Badge system based on accuracy (requires >=5 predictions)
-    const badge = computeBadge(accuracy, totalPredictions);
-
     res.json({
       userId: user.id,
       displayName: user.displayName,
+      email: user.email ?? null,
       avatarUrl: user.avatarUrl ?? null,
+      country: user.country ?? null,
+      isBanned: user.isBanned,
       createdAt: user.createdAt.toISOString(),
+      lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
       stats: {
         totalPredictions,
         correctPredictions,
         totalPoints,
         accuracy,
-        badge,
+        badge: computeBadge(accuracy, totalPredictions),
       },
     });
   } catch {
@@ -65,24 +64,24 @@ router.patch("/user/profile", requireAuth, async (req: Request, res: Response): 
   }
   try {
     const userId = getClerkUserId(req)!;
-    const updates: Record<string, unknown> = { updatedAt: new Date() };
+    const updates: Record<string, unknown> = {};
     const d = parsed.data;
     if (d.displayName !== undefined) updates.displayName = d.displayName;
     if (d.avatarUrl !== undefined) updates.avatarUrl = d.avatarUrl;
-    if (d.bio !== undefined) updates["bio"] = d.bio;
-    if (d.favoriteSport !== undefined) updates["favoriteSport"] = d.favoriteSport;
-    if (d.nationality !== undefined) updates["nationality"] = d.nationality;
+    if (d.country !== undefined) updates.country = d.country;
+
+    if (Object.keys(updates).length === 0) {
+      res.status(400).json({ error: "No updatable fields provided" });
+      return;
+    }
 
     const [user] = await db.update(usersTable)
       .set(updates as any)
       .where(eq(usersTable.id, userId))
       .returning();
 
-    if (!user) {
-      res.status(404).json({ error: "User profile not found" });
-      return;
-    }
-    res.json({ userId: user.id, displayName: user.displayName, avatarUrl: user.avatarUrl ?? null });
+    if (!user) { res.status(404).json({ error: "User profile not found" }); return; }
+    res.json({ userId: user.id, displayName: user.displayName, avatarUrl: user.avatarUrl ?? null, country: user.country ?? null });
   } catch {
     res.status(500).json({ error: "Failed to update user profile" });
   }

@@ -9,6 +9,7 @@ export const donationConfigTable = pgTable("donation_config", {
   campaignDescription: text("campaign_description").notNull().default("Des centaines d'enfants sont hospitalisés chaque année à Madagascar sans ressources suffisantes. Votre don finance des soins, des médicaments et du soutien pour ces enfants."),
   testimonials: text("testimonials").array().notNull().default([]),
   weroPhone: text("wero_phone").notNull().default("+33753334545"),
+  featuredPhotoUrl: text("featured_photo_url"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 

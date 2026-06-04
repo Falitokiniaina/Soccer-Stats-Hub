@@ -486,6 +486,7 @@ export const GetDonationConfigResponse = zod.object({
   "campaignDescription": zod.string(),
   "testimonials": zod.array(zod.string()),
   "weroPhone": zod.string(),
+  "featuredPhotoUrl": zod.string().nullish(),
   "updatedAt": zod.string()
 })
 
@@ -497,7 +498,9 @@ export const UpdateDonationConfigBody = zod.object({
   "totalCollectedEuros": zod.number().optional(),
   "campaignTitle": zod.string().optional(),
   "campaignDescription": zod.string().optional(),
-  "testimonials": zod.array(zod.string()).optional()
+  "testimonials": zod.array(zod.string()).optional(),
+  "weroPhone": zod.string().optional(),
+  "featuredPhotoUrl": zod.string().nullish()
 })
 
 export const UpdateDonationConfigResponse = zod.object({
@@ -507,7 +510,54 @@ export const UpdateDonationConfigResponse = zod.object({
   "campaignDescription": zod.string(),
   "testimonials": zod.array(zod.string()),
   "weroPhone": zod.string(),
+  "featuredPhotoUrl": zod.string().nullish(),
   "updatedAt": zod.string()
+})
+
+
+/**
+ * @summary Get current user profile with prediction stats
+ */
+export const GetUserProfileResponse = zod.object({
+  "userId": zod.string(),
+  "displayName": zod.string(),
+  "email": zod.string().nullish(),
+  "avatarUrl": zod.string().nullish(),
+  "country": zod.string().nullish(),
+  "isBanned": zod.boolean(),
+  "createdAt": zod.string(),
+  "lastLoginAt": zod.string().nullish(),
+  "stats": zod.object({
+  "totalPredictions": zod.number(),
+  "correctPredictions": zod.number(),
+  "totalPoints": zod.number(),
+  "accuracy": zod.number(),
+  "badge": zod.string()
+})
+})
+
+
+/**
+ * @summary Update current user profile
+ */
+export const updateUserProfileBodyDisplayNameMin = 2;
+export const updateUserProfileBodyDisplayNameMax = 50;
+
+export const updateUserProfileBodyCountryMax = 100;
+
+
+
+export const UpdateUserProfileBody = zod.object({
+  "displayName": zod.string().min(updateUserProfileBodyDisplayNameMin).max(updateUserProfileBodyDisplayNameMax).optional(),
+  "avatarUrl": zod.string().nullish(),
+  "country": zod.string().max(updateUserProfileBodyCountryMax).nullish()
+})
+
+export const UpdateUserProfileResponse = zod.object({
+  "userId": zod.string(),
+  "displayName": zod.string(),
+  "avatarUrl": zod.string().nullish(),
+  "country": zod.string().nullish()
 })
 
 

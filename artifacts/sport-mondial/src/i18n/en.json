@@ -212,6 +212,8 @@
     "campaign_title": "Campaign Title",
     "campaign_description": "Campaign Description",
     "wero_phone": "Wero Phone",
+    "featured_photo_url": "Featured Photo URL",
+    "featured_photo_hint": "URL of an image to display as a banner on the donation page (leave empty to remove)",
     "testimonials": "Testimonials",
     "testimonials_count": "testimonials",
     "testimonials_hint": "one per line",

@@ -279,6 +279,8 @@ export interface DonationConfig {
   campaignDescription: string;
   testimonials: string[];
   weroPhone: string;
+  /** @nullable */
+  featuredPhotoUrl?: string | null;
   updatedAt: string;
 }
 
@@ -287,6 +289,57 @@ export interface DonationConfigUpdate {
   campaignTitle?: string;
   campaignDescription?: string;
   testimonials?: string[];
+  weroPhone?: string;
+  /** @nullable */
+  featuredPhotoUrl?: string | null;
+}
+
+export type UserProfileStats = {
+  totalPredictions: number;
+  correctPredictions: number;
+  totalPoints: number;
+  accuracy: number;
+  badge: string;
+};
+
+export interface UserProfile {
+  userId: string;
+  displayName: string;
+  /** @nullable */
+  email?: string | null;
+  /** @nullable */
+  avatarUrl?: string | null;
+  /** @nullable */
+  country?: string | null;
+  isBanned: boolean;
+  createdAt: string;
+  /** @nullable */
+  lastLoginAt?: string | null;
+  stats: UserProfileStats;
+}
+
+export interface UserProfileUpdate {
+  /**
+     * @minLength 2
+     * @maxLength 50
+     */
+  displayName?: string;
+  /** @nullable */
+  avatarUrl?: string | null;
+  /**
+     * @maxLength 100
+     * @nullable
+     */
+  country?: string | null;
+}
+
+export interface UserProfilePatch {
+  userId: string;
+  displayName: string;
+  /** @nullable */
+  avatarUrl?: string | null;
+  /** @nullable */
+  country?: string | null;
 }
 
 export interface AffiliateClickInput {

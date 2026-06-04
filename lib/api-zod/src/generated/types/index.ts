@@ -50,4 +50,8 @@ export * from './sportEvent';
 export * from './sportEventInput';
 export * from './teamStanding';
 export * from './userFlagInput';
+export * from './userProfile';
+export * from './userProfilePatch';
+export * from './userProfileStats';
+export * from './userProfileUpdate';
 export * from './userRecord';

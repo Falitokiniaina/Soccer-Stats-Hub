@@ -212,6 +212,8 @@
     "campaign_title": "Lohateny fampielezan-kevitra",
     "campaign_description": "Famaritana ny fampielezan-kevitra",
     "wero_phone": "Laharana Wero",
+    "featured_photo_url": "URL sary voafidy",
+    "featured_photo_hint": "URL sary ho aseho ho toy ny banner amin'ny pejy fanomezana (avereno foana mba hamafa)",
     "testimonials": "Vavolombelona",
     "testimonials_count": "vavolombelona",
     "testimonials_hint": "iray isaky ny andalana",

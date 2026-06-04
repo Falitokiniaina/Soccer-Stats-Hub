@@ -212,6 +212,8 @@
     "campaign_title": "Titre de la campagne",
     "campaign_description": "Description de la campagne",
     "wero_phone": "Numéro Wero",
+    "featured_photo_url": "URL photo vedette",
+    "featured_photo_hint": "URL d'une image à afficher en bannière sur la page don (laisser vide pour supprimer)",
     "testimonials": "Témoignages",
     "testimonials_count": "témoignages",
     "testimonials_hint": "un par ligne",
