@@ -44,4 +44,3 @@ channel = "stable-25_05"
 WERO_PHONE = "+33753334545"
 
 [userenv.development]
-ALLOW_ALL_ADMINS_IN_DEV = "true"
