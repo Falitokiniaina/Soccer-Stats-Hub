@@ -243,6 +243,10 @@
     "access_denied_hint": "Vous n'avez pas les droits administrateur.",
     "connection_problem": "Problème de connexion",
     "connection_problem_hint": "Impossible de vérifier vos droits pour le moment. Veuillez réessayer.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "iban": "IBAN",
+    "bic": "BIC / SWIFT",
+    "show_bank_transfer": "Afficher le virement bancaire (IBAN) sur la page de don",
+    "iban_required": "Veuillez saisir un IBAN pour activer le virement bancaire."
   }
 }

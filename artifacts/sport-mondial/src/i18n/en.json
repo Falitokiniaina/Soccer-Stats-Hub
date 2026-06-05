@@ -243,6 +243,10 @@
     "access_denied_hint": "You do not have administrator privileges.",
     "connection_problem": "Connection problem",
     "connection_problem_hint": "Unable to verify your permissions right now. Please try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "iban": "IBAN",
+    "bic": "BIC / SWIFT",
+    "show_bank_transfer": "Show bank transfer (IBAN) on the donation page",
+    "iban_required": "Please enter an IBAN to enable bank transfer."
   }
 }

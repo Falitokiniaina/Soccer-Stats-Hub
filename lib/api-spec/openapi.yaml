@@ -979,9 +979,12 @@ components:
           type: array
           items: { type: string }
         weroPhone: { type: string }
+        iban: { type: string }
+        bic: { type: string }
+        showBankTransfer: { type: boolean }
         featuredPhotoUrl: { type: ["string", "null"] }
         updatedAt: { type: string }
-      required: [id, totalCollectedEuros, campaignTitle, campaignDescription, testimonials, weroPhone, updatedAt]
+      required: [id, totalCollectedEuros, campaignTitle, campaignDescription, testimonials, weroPhone, iban, bic, showBankTransfer, updatedAt]
 
     DonationConfigUpdate:
       type: object
@@ -993,6 +996,9 @@ components:
           type: array
           items: { type: string }
         weroPhone: { type: string }
+        iban: { type: string }
+        bic: { type: string }
+        showBankTransfer: { type: boolean }
         featuredPhotoUrl: { type: ["string", "null"] }
 
     # ── User Profile ─────────────────────────────────────────────────────────

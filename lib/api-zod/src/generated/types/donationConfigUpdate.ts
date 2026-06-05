@@ -12,6 +12,9 @@ export interface DonationConfigUpdate {
   campaignDescription?: string;
   testimonials?: string[];
   weroPhone?: string;
+  iban?: string;
+  bic?: string;
+  showBankTransfer?: boolean;
   /** @nullable */
   featuredPhotoUrl?: string | null;
 }

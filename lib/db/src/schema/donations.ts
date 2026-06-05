@@ -1,4 +1,4 @@
-import { pgTable, serial, text, real, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, real, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -9,6 +9,9 @@ export const donationConfigTable = pgTable("donation_config", {
   campaignDescription: text("campaign_description").notNull().default("Des centaines d'enfants sont hospitalisés chaque année à Madagascar sans ressources suffisantes. Votre don finance des soins, des médicaments et du soutien pour ces enfants."),
   testimonials: text("testimonials").array().notNull().default([]),
   weroPhone: text("wero_phone").notNull().default("+33753334545"),
+  iban: text("iban").notNull().default(""),
+  bic: text("bic").notNull().default(""),
+  showBankTransfer: boolean("show_bank_transfer").notNull().default(false),
   featuredPhotoUrl: text("featured_photo_url"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

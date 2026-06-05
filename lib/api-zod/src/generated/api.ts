@@ -495,6 +495,9 @@ export const GetDonationConfigResponse = zod.object({
   "campaignDescription": zod.string(),
   "testimonials": zod.array(zod.string()),
   "weroPhone": zod.string(),
+  "iban": zod.string(),
+  "bic": zod.string(),
+  "showBankTransfer": zod.boolean(),
   "featuredPhotoUrl": zod.string().nullish(),
   "updatedAt": zod.string()
 })
@@ -509,6 +512,9 @@ export const UpdateDonationConfigBody = zod.object({
   "campaignDescription": zod.string().optional(),
   "testimonials": zod.array(zod.string()).optional(),
   "weroPhone": zod.string().optional(),
+  "iban": zod.string().optional(),
+  "bic": zod.string().optional(),
+  "showBankTransfer": zod.boolean().optional(),
   "featuredPhotoUrl": zod.string().nullish()
 })
 
@@ -519,6 +525,9 @@ export const UpdateDonationConfigResponse = zod.object({
   "campaignDescription": zod.string(),
   "testimonials": zod.array(zod.string()),
   "weroPhone": zod.string(),
+  "iban": zod.string(),
+  "bic": zod.string(),
+  "showBankTransfer": zod.boolean(),
   "featuredPhotoUrl": zod.string().nullish(),
   "updatedAt": zod.string()
 })

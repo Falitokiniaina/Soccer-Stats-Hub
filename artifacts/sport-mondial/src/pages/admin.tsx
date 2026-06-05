@@ -41,6 +41,9 @@ export default function Admin() {
     campaignTitle: "",
     campaignDescription: "",
     weroPhone: "",
+    iban: "",
+    bic: "",
+    showBankTransfer: false,
     featuredPhotoUrl: "",
     testimonialsRaw: "",
   });
@@ -73,6 +76,9 @@ export default function Admin() {
         campaignTitle: donationConfig?.campaignTitle ?? "",
         campaignDescription: (donationConfig?.campaignDescription as string) ?? "",
         weroPhone: donationConfig?.weroPhone ?? "",
+        iban: (donationConfig as any)?.iban ?? "",
+        bic: (donationConfig as any)?.bic ?? "",
+        showBankTransfer: Boolean((donationConfig as any)?.showBankTransfer),
         featuredPhotoUrl: (donationConfig as any)?.featuredPhotoUrl ?? "",
         testimonialsRaw: Array.isArray(donationConfig?.testimonials)
           ? (donationConfig.testimonials as string[]).join("\n")
@@ -83,12 +89,19 @@ export default function Admin() {
   };
 
   const handleDonationSave = () => {
+    if (donationForm.showBankTransfer && !donationForm.iban.trim()) {
+      toast({ title: t("admin.iban_required"), variant: "destructive" });
+      return;
+    }
     const updates: Record<string, unknown> = {};
     const amount = parseFloat(donationForm.totalCollectedEuros);
     if (!isNaN(amount)) updates.totalCollectedEuros = amount;
     if (donationForm.campaignTitle.trim()) updates.campaignTitle = donationForm.campaignTitle.trim();
     if (donationForm.campaignDescription.trim()) updates.campaignDescription = donationForm.campaignDescription.trim();
     if (donationForm.weroPhone.trim()) updates.weroPhone = donationForm.weroPhone.trim();
+    updates.iban = donationForm.iban.trim();
+    updates.bic = donationForm.bic.trim();
+    updates.showBankTransfer = donationForm.showBankTransfer;
     if (donationForm.featuredPhotoUrl.trim()) updates.featuredPhotoUrl = donationForm.featuredPhotoUrl.trim();
     else if (donationForm.featuredPhotoUrl === "") updates.featuredPhotoUrl = null;
     if (donationForm.testimonialsRaw.trim()) {
@@ -365,6 +378,38 @@ export default function Admin() {
                     className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
                   />
                 </div>
+
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t("admin.iban")}</label>
+                  <input
+                    type="text"
+                    value={donationForm.iban}
+                    onChange={(e) => setDonationForm((p) => ({ ...p, iban: e.target.value }))}
+                    placeholder="FR76 ...."
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1 block">{t("admin.bic")}</label>
+                  <input
+                    type="text"
+                    value={donationForm.bic}
+                    onChange={(e) => setDonationForm((p) => ({ ...p, bic: e.target.value }))}
+                    placeholder="AGRIFRPP"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none font-mono"
+                  />
+                </div>
+
+                <label className="flex items-start gap-3 cursor-pointer bg-background border border-border rounded-md px-3 py-3">
+                  <input
+                    type="checkbox"
+                    checked={donationForm.showBankTransfer}
+                    onChange={(e) => setDonationForm((p) => ({ ...p, showBankTransfer: e.target.checked }))}
+                    className="w-4 h-4 mt-0.5 accent-primary"
+                  />
+                  <span className="text-xs text-muted-foreground leading-relaxed">{t("admin.show_bank_transfer")}</span>
+                </label>
 
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.featured_photo_url")}</label>

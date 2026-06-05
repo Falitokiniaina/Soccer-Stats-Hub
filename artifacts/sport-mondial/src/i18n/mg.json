@@ -243,6 +243,10 @@
     "access_denied_hint": "Tsy manana zo mpitantana ianao.",
     "connection_problem": "Olana amin'ny fifandraisana",
     "connection_problem_hint": "Tsy afaka manamarina ny zonao izao. Andramo indray azafady.",
-    "retry": "Andramo indray"
+    "retry": "Andramo indray",
+    "iban": "IBAN",
+    "bic": "BIC / SWIFT",
+    "show_bank_transfer": "Asehoy ny famindram-bola (IBAN) ao amin'ny pejy fanomezana",
+    "iban_required": "Ampidiro IBAN mba hampandehanana ny famindram-bola."
   }
 }

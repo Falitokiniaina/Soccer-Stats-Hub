@@ -13,6 +13,9 @@ export default function Donation() {
   const [activeTab, setActiveTab] = useState<"wero" | "bank">("wero");
 
   const phone = config?.weroPhone || WERO_PHONE_DEFAULT;
+  const iban = config?.iban || "";
+  const bic = config?.bic || "";
+  const showBank = Boolean(config?.showBankTransfer);
   const phoneDisplay = phone.replace(/(\+\d{2})(\d{1})(\d{2})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4 $5 $6");
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`wero:${phone}`)}`;
 
@@ -27,8 +30,9 @@ export default function Donation() {
   };
 
   const handleCopyIban = () => {
-    navigator.clipboard.writeText("FR76 3000 6000 0112 3456 7890 189").then(() => {
-      toast({ title: t("donation.iban_copied"), description: "FR76 3000 6000 0112 3456 7890 189" });
+    if (!iban) return;
+    navigator.clipboard.writeText(iban).then(() => {
+      toast({ title: t("donation.iban_copied"), description: iban });
     });
   };
 
@@ -43,8 +47,8 @@ export default function Donation() {
 
   const bankRows = [
     { label: t("donation.bank_beneficiary"), value: "Association Sport Pour Tous Madagascar" },
-    { label: "IBAN", value: "FR76 3000 6000 0112 3456 7890 189" },
-    { label: "BIC/SWIFT", value: "AGRIFRPP" },
+    ...(iban ? [{ label: "IBAN", value: iban }] : []),
+    ...(bic ? [{ label: "BIC/SWIFT", value: bic }] : []),
     { label: t("donation.bank_reference"), value: "Don Enfants Madagascar" },
   ];
 
@@ -147,13 +151,15 @@ export default function Donation() {
               >
                 <QrCode size={18} /> {t("donation.tab_wero")}
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("bank")}
-                className={`flex-1 flex items-center justify-center gap-3 py-4 px-4 text-sm font-bold uppercase tracking-widest transition-all ${activeTab === "bank" ? "bg-primary text-primary-foreground shadow-md transform -translate-y-1" : "bg-muted text-muted-foreground hover:bg-muted/80"}`}
-              >
-                <Building2 size={18} /> {t("donation.bank_transfer")}
-              </button>
+              {showBank && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("bank")}
+                  className={`flex-1 flex items-center justify-center gap-3 py-4 px-4 text-sm font-bold uppercase tracking-widest transition-all ${activeTab === "bank" ? "bg-primary text-primary-foreground shadow-md transform -translate-y-1" : "bg-muted text-muted-foreground hover:bg-muted/80"}`}
+                >
+                  <Building2 size={18} /> {t("donation.bank_transfer")}
+                </button>
+              )}
             </div>
 
             {activeTab === "wero" && (
@@ -197,7 +203,7 @@ export default function Donation() {
               </div>
             )}
 
-            {activeTab === "bank" && (
+            {activeTab === "bank" && showBank && (
               <div className="space-y-6 animate-in fade-in zoom-in-95 duration-300">
                 <p className="text-muted-foreground font-serif">{t("donation.bank_secure")}</p>
                 <div className="space-y-3 bg-muted p-6 border border-border">
@@ -208,13 +214,15 @@ export default function Donation() {
                     </div>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyIban}
-                  className="w-full flex items-center justify-center gap-3 bg-foreground hover:bg-foreground/90 text-background py-4 text-sm font-bold uppercase tracking-widest transition-transform hover:-translate-y-1 shadow-md"
-                >
-                  <Copy size={16} /> {t("donation.copy_iban")}
-                </button>
+                {iban && (
+                  <button
+                    type="button"
+                    onClick={handleCopyIban}
+                    className="w-full flex items-center justify-center gap-3 bg-foreground hover:bg-foreground/90 text-background py-4 text-sm font-bold uppercase tracking-widest transition-transform hover:-translate-y-1 shadow-md"
+                  >
+                    <Copy size={16} /> {t("donation.copy_iban")}
+                  </button>
+                )}
                 <p className="text-sm font-serif italic text-muted-foreground text-center">{t("donation.bank_delay")}</p>
               </div>
             )}
