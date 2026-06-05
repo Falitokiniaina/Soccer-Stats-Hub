@@ -1,4 +1,5 @@
 import { type Request, type Response, type NextFunction } from "express";
+import { getAuth as clerkGetAuth } from "@clerk/express";
 
 interface ClerkAuth {
   userId: string | null;
@@ -6,7 +7,12 @@ interface ClerkAuth {
 }
 
 function getAuth(req: Request): ClerkAuth | null {
-  return (req as any).auth ?? null;
+  try {
+    const auth = clerkGetAuth(req);
+    return { userId: auth.userId ?? null, sessionClaims: auth.sessionClaims as Record<string, unknown> | undefined };
+  } catch {
+    return null;
+  }
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction): void {
