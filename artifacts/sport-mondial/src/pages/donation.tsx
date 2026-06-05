@@ -226,6 +226,37 @@ export default function Donation() {
           </div>
         </div>
 
+        {/* Gallery — real photos */}
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center gap-6 mb-12">
+            <h2 className="text-4xl font-display text-foreground whitespace-nowrap">
+              {t("donation.gallery_title")}
+            </h2>
+            <div className="h-px bg-border flex-1"></div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { src: "/images/photos/kids-football.jpg", caption: t("donation.gallery_caption_1") },
+              { src: "/images/photos/celebration-2.jpg", caption: t("donation.gallery_caption_2") },
+              { src: "/images/photos/fans-flags.jpg", caption: t("donation.gallery_caption_3") },
+            ].map((photo) => (
+              <figure key={photo.src} className="group relative aspect-[4/5] overflow-hidden bg-muted shadow-lg">
+                <img
+                  src={photo.src}
+                  alt={photo.caption}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/10 to-transparent" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-6 text-white font-serif text-lg leading-snug">
+                  <span className="block w-8 h-1 bg-secondary mb-3" />
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
         {/* Testimonials */}
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-6 mb-12">

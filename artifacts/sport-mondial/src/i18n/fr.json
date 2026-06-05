@@ -15,7 +15,8 @@
     "admin": "Admin",
     "signin": "Connexion",
     "signup": "Inscription",
-    "signout": "Déconnexion"
+    "signout": "Déconnexion",
+    "donate_cta": "Faire un don"
   },
   "hero": {
     "opening": "Match d'ouverture",
@@ -79,7 +80,11 @@
     "testimonial_2": "Mon fils était hospitalisé depuis 3 semaines. Sans votre aide, je n'aurais pas pu payer les soins. Merci du fond du cœur. — Maman Volana",
     "testimonial_3": "L'association a financé deux opérations chirurgicales urgentes grâce aux contributions de la diaspora. — Dr Rakoto, chirurgien pédiatrique",
     "testimonial_4": "Ces enfants ont retrouvé le sourire. Le sport et la solidarité peuvent vraiment changer des vies. — Équipe bénévole Sport Pour Tous",
-    "how_to_donate": "Comment Donner"
+    "how_to_donate": "Comment Donner",
+    "gallery_title": "En Images",
+    "gallery_caption_1": "Le sport rassemble les enfants de Madagascar",
+    "gallery_caption_2": "Chaque match porte un message d'espoir",
+    "gallery_caption_3": "Une communauté unie par la solidarité"
   },
   "home": {
     "no_matches": "AUCUN MATCH AUJOURD'HUI",

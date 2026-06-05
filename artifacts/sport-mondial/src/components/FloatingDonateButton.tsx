@@ -6,7 +6,7 @@ export function FloatingDonateButton() {
   const { t } = useTranslation();
 
   return (
-    <Link href="/don" aria-label={t("nav.donate", { defaultValue: "Faire un don" })}>
+    <Link href="/don" aria-label={t("nav.donate_cta", { defaultValue: "Faire un don" })}>
       <button
         type="button"
         className={[
@@ -20,7 +20,7 @@ export function FloatingDonateButton() {
         ].join(" ")}
       >
         <Heart className="w-5 h-5 fill-current group-hover:animate-pulse" />
-        <span className="font-bold uppercase tracking-widest text-sm hidden sm:inline text-shadow-sm">Faire un don</span>
+        <span className="font-bold uppercase tracking-widest text-sm hidden sm:inline text-shadow-sm">{t("nav.donate_cta", { defaultValue: "Faire un don" })}</span>
       </button>
     </Link>
   );

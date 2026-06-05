@@ -15,7 +15,8 @@
     "admin": "Admin",
     "signin": "Hiditra",
     "signup": "Misoratra",
-    "signout": "Hivoaka"
+    "signout": "Hivoaka",
+    "donate_cta": "Manaova fanomezana"
   },
   "hero": {
     "opening": "Lalao voalohany",
@@ -79,7 +80,11 @@
     "testimonial_2": "Ny zanako lahy dia tao amin'ny hopitaly nandritra ny herinandro 3. Raha tsy ny fanampianareo, tsy ho afaka nandoa ny fitsaboana aho. Misaotra avy amin'ny fony. — Neny Volana",
     "testimonial_3": "Ny fikambana dia nandoa fandidiana maika roa noho ny fandraisana anjaran'ny diaspora. — Dr Rakoto, dokotera ankizy",
     "testimonial_4": "Ny ankizy ireo dia nahita ny hatsemboany indray. Ny fanatanjahantena sy ny firaisankina dia afaka manova ny fiainana marina. — Ekipa mpanolo-tsaina Sport Pour Tous",
-    "how_to_donate": "Ahoana no Manome"
+    "how_to_donate": "Ahoana no Manome",
+    "gallery_title": "Amin'ny Sary",
+    "gallery_caption_1": "Ny fanatanjahantena mampivondrona ny ankizy eto Madagasikara",
+    "gallery_caption_2": "Ny lalao tsirairay mitondra hafatra fanantenana",
+    "gallery_caption_3": "Vondrom-piarahamonina mitambatra amin'ny firaisankina"
   },
   "home": {
     "no_matches": "TSIA LALAO ANIO",

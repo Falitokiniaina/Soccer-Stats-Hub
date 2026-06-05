@@ -15,7 +15,8 @@
     "admin": "Admin",
     "signin": "Sign In",
     "signup": "Sign Up",
-    "signout": "Sign Out"
+    "signout": "Sign Out",
+    "donate_cta": "Make a Donation"
   },
   "hero": {
     "opening": "Opening Match",
@@ -79,7 +80,11 @@
     "testimonial_2": "My son had been hospitalized for 3 weeks. Without your help, I couldn't have paid for his care. Thank you from the bottom of my heart. — Mother Volana",
     "testimonial_3": "The association funded two urgent surgeries thanks to contributions from the diaspora. — Dr Rakoto, pediatric surgeon",
     "testimonial_4": "These children have found their smile again. Sports and solidarity can truly change lives. — Sport Pour Tous volunteer team",
-    "how_to_donate": "How to Donate"
+    "how_to_donate": "How to Donate",
+    "gallery_title": "In Pictures",
+    "gallery_caption_1": "Sport brings the children of Madagascar together",
+    "gallery_caption_2": "Every match carries a message of hope",
+    "gallery_caption_3": "A community united by solidarity"
   },
   "home": {
     "no_matches": "NO MATCHES TODAY",
