@@ -76,10 +76,10 @@ export default function Donation() {
               <Heart className="w-10 h-10 fill-current animate-pulse" />
             </div>
           </div>
-          <h1 className="text-4xl md:text-6xl font-display text-white mb-6 uppercase tracking-wide leading-tight text-shadow-md">
+          <h1 className="text-4xl md:text-6xl font-display text-background mb-6 uppercase tracking-wide leading-tight text-shadow-md">
             {config?.campaignTitle || t("donation.headline")}
           </h1>
-          <p className="text-xl md:text-2xl text-white/80 font-serif max-w-3xl mx-auto leading-relaxed border-t border-b border-white/10 py-6">
+          <p className="text-xl md:text-2xl text-background/80 font-serif max-w-3xl mx-auto leading-relaxed border-t border-b border-background/10 py-6">
             {config?.campaignDescription || t("donation.description")}
           </p>
         </div>
@@ -111,11 +111,11 @@ export default function Donation() {
           <div className="lg:col-span-5 space-y-12">
             {/* Collected amount */}
             <div className="bg-foreground text-background p-10 text-center shadow-xl border-b-8 border-b-primary">
-              <div className="text-xs font-bold uppercase text-white/50 mb-4 tracking-widest">{t("donation.total_label")}</div>
+              <div className="text-xs font-bold uppercase text-background/50 mb-4 tracking-widest">{t("donation.total_label")}</div>
               <div className="text-6xl sm:text-7xl font-display text-primary drop-shadow-md mb-2">
                 {(config?.totalCollectedEuros ?? 0).toLocaleString("fr-FR")} €
               </div>
-              <div className="text-white/70 font-serif italic text-sm">{t("donation.each_euro")}</div>
+              <div className="text-background/70 font-serif italic text-sm">{t("donation.each_euro")}</div>
             </div>
 
             {/* Trust signals */}
@@ -256,7 +256,7 @@ export default function Donation() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/10 to-transparent" />
-                <figcaption className="absolute bottom-0 left-0 right-0 p-6 text-white font-serif text-lg leading-snug">
+                <figcaption className="absolute bottom-0 left-0 right-0 p-6 text-background font-serif text-lg leading-snug">
                   <span className="block w-8 h-1 bg-secondary mb-3" />
                   {photo.caption}
                 </figcaption>

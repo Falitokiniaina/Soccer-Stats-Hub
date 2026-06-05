@@ -32,10 +32,10 @@ export default function Mission() {
           <div className="inline-flex items-center justify-center gap-2 text-primary font-bold uppercase tracking-widest text-sm mb-6 bg-primary/10 px-4 py-2">
             <Globe size={16} /> Impact Global
           </div>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-white mb-8 text-shadow-md leading-[0.9]">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-background mb-8 text-shadow-md leading-[0.9]">
             {t("mission.title")}
           </h1>
-          <p className="text-xl md:text-2xl text-white/80 font-serif leading-relaxed max-w-3xl mx-auto border-t border-b border-white/10 py-6">
+          <p className="text-xl md:text-2xl text-background/80 font-serif leading-relaxed max-w-3xl mx-auto border-t border-b border-background/10 py-6">
             {t("hero.mission_statement")}
           </p>
         </div>

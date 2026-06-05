@@ -78,13 +78,13 @@ export default function Predictions() {
         </div>
         <div className="container-responsive lg:pl-16! relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-4 border-secondary pb-6">
-            <h1 className="text-5xl md:text-7xl font-display text-white text-shadow-md">
+            <h1 className="text-5xl md:text-7xl font-display text-background text-shadow-md">
               {t("nav.predictions")}
             </h1>
             <button
               type="button"
               onClick={handleShare}
-              className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold uppercase tracking-widest text-white px-5 py-3 transition-colors"
+              className="flex items-center gap-2 bg-background/10 hover:bg-background/20 border border-background/20 text-sm font-bold uppercase tracking-widest text-background px-5 py-3 transition-colors"
             >
               <Share2 size={16} /> {t("predictions.share")}
             </button>
@@ -212,7 +212,7 @@ export default function Predictions() {
 
           <div className="lg:col-span-4">
             <div className="bg-foreground text-background border-t-8 border-t-accent p-6 sm:p-8 sticky top-28 shadow-2xl">
-              <h2 className="text-3xl font-display text-white mb-8 flex items-center gap-3 border-b border-white/10 pb-4">
+              <h2 className="text-3xl font-display text-background mb-8 flex items-center gap-3 border-b border-background/10 pb-4">
                 <Trophy className="text-accent" size={28} /> {t("predictions.top_prophets")}
               </h2>
 
@@ -220,7 +220,7 @@ export default function Predictions() {
                 {leaders?.map((l, i) => (
                   <div
                     key={l.userId}
-                    className={`flex items-center gap-4 p-4 border-b border-white/10 last:border-0 hover:bg-white/5 transition-colors ${i < 3 ? 'bg-white/5' : ''}`}
+                    className={`flex items-center gap-4 p-4 border-b border-background/10 last:border-0 hover:bg-background/5 transition-colors ${i < 3 ? 'bg-background/5' : ''}`}
                   >
                     <div
                       className={`w-10 h-10 flex items-center justify-center font-display text-2xl shrink-0 ${
@@ -230,14 +230,14 @@ export default function Predictions() {
                           ? "bg-zinc-300 text-zinc-900"
                           : i === 2
                           ? "bg-amber-700 text-white"
-                          : "bg-background border border-white/20 text-white/50"
+                          : "bg-background border border-background/20 text-background/50"
                       }`}
                     >
                       {l.rank}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-bold text-white text-base truncate">{l.displayName}</div>
-                      <div className="text-xs font-serif text-white/50 italic">
+                      <div className="font-bold text-background text-base truncate">{l.displayName}</div>
+                      <div className="text-xs font-serif text-background/50 italic">
                         {Math.round(l.accuracy * 100)}{t("predictions.accuracy")}
                       </div>
                     </div>
@@ -248,7 +248,7 @@ export default function Predictions() {
                 ))}
 
                 {!leaders?.length && (
-                  <p className="text-center text-white/50 font-serif italic py-8 border border-dashed border-white/20 mt-4">{t("common.no_data")}</p>
+                  <p className="text-center text-background/50 font-serif italic py-8 border border-dashed border-background/20 mt-4">{t("common.no_data")}</p>
                 )}
               </div>
             </div>

@@ -126,12 +126,12 @@ export default function Calendar() {
           <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent"></div>
         </div>
         <div className="container-responsive lg:pl-16! relative z-10">
-          <h1 className="text-5xl md:text-7xl font-display text-white mb-6 text-shadow-md">
+          <h1 className="text-5xl md:text-7xl font-display text-background mb-6 text-shadow-md">
             {t("nav.calendar")}
           </h1>
-          <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-start sm:items-center p-6 bg-background/10 backdrop-blur-sm border border-white/20 inline-flex">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-start sm:items-center p-6 bg-background/10 backdrop-blur-sm border border-background/20 inline-flex">
             <select
-              className="bg-transparent border-b-2 border-primary text-white text-lg font-display uppercase tracking-widest focus:outline-none focus:border-white pb-1 min-w-[150px] appearance-none"
+              className="bg-transparent border-b-2 border-primary text-background text-lg font-display uppercase tracking-widest focus:outline-none focus:border-background pb-1 min-w-[150px] appearance-none"
               value={filterGroup}
               onChange={(e) => setFilterGroup(e.target.value)}
             >
@@ -140,9 +140,9 @@ export default function Calendar() {
                 <option key={g} value={g} className="text-foreground">{t("calendar.group")} {g}</option>
               ))}
             </select>
-            <span className="hidden sm:block text-white/30">/</span>
+            <span className="hidden sm:block text-background/30">/</span>
             <select
-              className="bg-transparent border-b-2 border-secondary text-white text-lg font-display uppercase tracking-widest focus:outline-none focus:border-white pb-1 min-w-[180px] appearance-none"
+              className="bg-transparent border-b-2 border-secondary text-background text-lg font-display uppercase tracking-widest focus:outline-none focus:border-background pb-1 min-w-[180px] appearance-none"
               value={filterStage}
               onChange={(e) => setFilterStage(e.target.value)}
             >
@@ -155,7 +155,7 @@ export default function Calendar() {
             <button
               onClick={handleICalExport}
               disabled={!matches?.length}
-              className="ml-auto flex items-center gap-2 px-5 py-3 bg-white text-foreground hover:bg-white/90 font-bold uppercase tracking-widest text-xs transition-colors disabled:opacity-50"
+              className="ml-auto flex items-center gap-2 px-5 py-3 bg-background text-foreground hover:bg-background/90 font-bold uppercase tracking-widest text-xs transition-colors disabled:opacity-50"
             >
               <Download size={16} /> {t("calendar.export_ical")}
             </button>

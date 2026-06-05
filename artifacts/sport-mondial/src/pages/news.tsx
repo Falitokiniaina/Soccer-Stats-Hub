@@ -74,13 +74,13 @@ export default function News() {
         </div>
         <div className="container-responsive lg:pl-16! relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b-4 border-primary pb-6">
-            <h1 className="text-5xl md:text-7xl font-display text-white text-shadow-md">
+            <h1 className="text-5xl md:text-7xl font-display text-background text-shadow-md">
               {t("nav.news")}
             </h1>
             <button
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold uppercase tracking-widest text-white transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-3 bg-background/10 hover:bg-background/20 border border-background/20 text-sm font-bold uppercase tracking-widest text-background transition-colors disabled:opacity-50"
             >
               <FaSync size={14} className={isRefreshing ? "animate-spin" : ""} />
               {t("news.refresh")}
@@ -95,7 +95,7 @@ export default function News() {
                 className={`px-5 py-2 text-sm font-bold uppercase tracking-widest whitespace-nowrap transition-transform active:scale-95 ${
                   (sport === cat) || (!sport && cat === "Tout")
                     ? "bg-primary text-primary-foreground shadow-md"
-                    : "bg-background/10 border border-white/20 text-white/70 hover:text-white hover:border-white/50"
+                    : "bg-background/10 border border-background/20 text-background/70 hover:text-background hover:border-background/50"
                 }`}
               >
                 {cat === "Tout" ? t("news.filter_all") : cat}

@@ -119,7 +119,7 @@ export default function Live() {
         <div className="container-responsive relative z-10">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-4 h-4 rounded-full bg-secondary animate-pulse shadow-[0_0_15px_rgba(230,57,70,0.8)]" />
-            <h1 className="text-5xl md:text-7xl font-display text-white text-shadow-md">
+            <h1 className="text-5xl md:text-7xl font-display text-background text-shadow-md">
               {t("nav.live")}
             </h1>
           </div>

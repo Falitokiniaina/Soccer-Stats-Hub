@@ -169,7 +169,7 @@ export default function Admin() {
     <div className="container mx-auto px-4 py-16 min-h-screen">
       <div className="flex items-center gap-3 mb-8">
         <ShieldAlert className="w-8 h-8 text-destructive" />
-        <h1 className="text-4xl font-display text-white">{t("nav.admin")}</h1>
+        <h1 className="text-4xl font-display text-foreground">{t("nav.admin")}</h1>
       </div>
 
       {statsLoading ? (
@@ -180,22 +180,22 @@ export default function Admin() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
             <div className="bg-card border border-border rounded-xl p-6">
               <Users className="w-6 h-6 text-primary mb-3" />
-              <div className="text-3xl font-display text-white mb-1">{stats?.totalUsers ?? 0}</div>
+              <div className="text-3xl font-display text-foreground mb-1">{stats?.totalUsers ?? 0}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("admin.users")}</div>
             </div>
             <div className="bg-card border border-border rounded-xl p-6">
               <TrendingUp className="w-6 h-6 text-accent mb-3" />
-              <div className="text-3xl font-display text-white mb-1">{stats?.totalPredictions ?? 0}</div>
+              <div className="text-3xl font-display text-foreground mb-1">{stats?.totalPredictions ?? 0}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("admin.predictions_count")}</div>
             </div>
             <div className="bg-card border border-border rounded-xl p-6">
               <MousePointerClick className="w-6 h-6 text-[#00e676] mb-3" />
-              <div className="text-3xl font-display text-white mb-1">{stats?.totalAffiliateClicks ?? 0}</div>
+              <div className="text-3xl font-display text-foreground mb-1">{stats?.totalAffiliateClicks ?? 0}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-wider">{t("admin.affiliate_clicks")}</div>
             </div>
             <div className="bg-card border border-secondary/30 rounded-xl p-6 bg-secondary/5">
               <Heart className="w-6 h-6 text-secondary mb-3" />
-              <div className="text-3xl font-display text-white mb-1">{stats?.totalDonationEuros ?? 0} €</div>
+              <div className="text-3xl font-display text-foreground mb-1">{stats?.totalDonationEuros ?? 0} €</div>
               <div className="text-xs text-secondary/80 uppercase tracking-wider">{t("admin.donations")}</div>
             </div>
           </div>
@@ -203,7 +203,7 @@ export default function Admin() {
           {/* Match Score Entry */}
           <div className="bg-card border border-border rounded-xl p-6 mb-8">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-xl text-white flex items-center gap-2">
+              <h2 className="font-display text-xl text-foreground flex items-center gap-2">
                 <Zap className="text-primary" size={20} /> Saisie des scores
               </h2>
               <button
@@ -237,7 +237,7 @@ export default function Admin() {
                       className="flex flex-wrap items-center gap-3 bg-background/50 border border-border rounded-lg px-4 py-3"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm font-medium text-white truncate">
+                        <div className="text-sm font-medium text-foreground truncate">
                           {match.homeTeam} vs {match.awayTeam}
                         </div>
                         <div className="text-xs text-muted-foreground flex items-center gap-2 mt-0.5">
@@ -254,7 +254,7 @@ export default function Admin() {
                           value={form.homeScore}
                           onChange={(e) => updateScoreForm(match.id, { homeScore: e.target.value })}
                           placeholder="0"
-                          className="w-14 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-white text-center focus:border-primary outline-none"
+                          className="w-14 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-foreground text-center focus:border-primary outline-none"
                         />
                         <span className="text-muted-foreground text-sm font-display">–</span>
                         <input
@@ -263,14 +263,14 @@ export default function Admin() {
                           value={form.awayScore}
                           onChange={(e) => updateScoreForm(match.id, { awayScore: e.target.value })}
                           placeholder="0"
-                          className="w-14 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-white text-center focus:border-primary outline-none"
+                          className="w-14 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-foreground text-center focus:border-primary outline-none"
                         />
                       </div>
 
                       <select
                         value={form.status}
                         onChange={(e) => updateScoreForm(match.id, { status: e.target.value })}
-                        className="bg-background border border-border rounded-md px-2 py-1.5 text-xs text-white focus:border-primary outline-none shrink-0"
+                        className="bg-background border border-border rounded-md px-2 py-1.5 text-xs text-foreground focus:border-primary outline-none shrink-0"
                       >
                         <option value="scheduled">Planifié</option>
                         <option value="live">En cours</option>
@@ -309,7 +309,7 @@ export default function Admin() {
           {/* Donation Config Editor */}
           <div className="bg-card border border-border rounded-xl p-6 mb-8">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-xl text-white">{t("admin.donation_config")}</h2>
+              <h2 className="font-display text-xl text-foreground">{t("admin.donation_config")}</h2>
               <button
                 type="button"
                 onClick={handleDonationEdit}
@@ -324,13 +324,13 @@ export default function Admin() {
             {donationConfig && !editingDonation && (
               <div className="text-sm text-muted-foreground space-y-1">
                 <div>{t("admin.total_collected")}: <span className="text-primary font-bold">{donationConfig.totalCollectedEuros} €</span></div>
-                <div>{t("admin.wero_phone")}: <span className="text-white">{donationConfig.weroPhone}</span></div>
-                <div>{t("admin.campaign_title")}: <span className="text-white">{(donationConfig as any).campaignTitle || "—"}</span></div>
+                <div>{t("admin.wero_phone")}: <span className="text-foreground">{donationConfig.weroPhone}</span></div>
+                <div>{t("admin.campaign_title")}: <span className="text-foreground">{(donationConfig as any).campaignTitle || "—"}</span></div>
                 {(donationConfig as any).campaignDescription && (
-                  <div>{t("admin.campaign_description")}: <span className="text-white/70 text-xs">{(donationConfig as any).campaignDescription}</span></div>
+                  <div>{t("admin.campaign_description")}: <span className="text-foreground/70 text-xs">{(donationConfig as any).campaignDescription}</span></div>
                 )}
                 {Array.isArray(donationConfig.testimonials) && donationConfig.testimonials.length > 0 && (
-                  <div>{t("admin.testimonials")}: <span className="text-white">{(donationConfig.testimonials as string[]).length} {t("admin.testimonials_count")}</span></div>
+                  <div>{t("admin.testimonials")}: <span className="text-foreground">{(donationConfig.testimonials as string[]).length} {t("admin.testimonials_count")}</span></div>
                 )}
               </div>
             )}
@@ -344,7 +344,7 @@ export default function Admin() {
                     step="0.01"
                     value={donationForm.totalCollectedEuros}
                     onChange={(e) => setDonationForm((p) => ({ ...p, totalCollectedEuros: e.target.value }))}
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
                   />
                 </div>
 
@@ -354,7 +354,7 @@ export default function Admin() {
                     type="text"
                     value={donationForm.campaignTitle}
                     onChange={(e) => setDonationForm((p) => ({ ...p, campaignTitle: e.target.value }))}
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
                   />
                 </div>
 
@@ -364,7 +364,7 @@ export default function Admin() {
                     value={donationForm.campaignDescription}
                     onChange={(e) => setDonationForm((p) => ({ ...p, campaignDescription: e.target.value }))}
                     rows={3}
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none resize-none"
                   />
                 </div>
 
@@ -375,7 +375,7 @@ export default function Admin() {
                     value={donationForm.weroPhone}
                     onChange={(e) => setDonationForm((p) => ({ ...p, weroPhone: e.target.value }))}
                     placeholder="+33753334545"
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
                   />
                 </div>
 
@@ -386,7 +386,7 @@ export default function Admin() {
                     value={donationForm.iban}
                     onChange={(e) => setDonationForm((p) => ({ ...p, iban: e.target.value }))}
                     placeholder="FR76 ...."
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none font-mono"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none font-mono"
                   />
                 </div>
 
@@ -397,7 +397,7 @@ export default function Admin() {
                     value={donationForm.bic}
                     onChange={(e) => setDonationForm((p) => ({ ...p, bic: e.target.value }))}
                     placeholder="AGRIFRPP"
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none font-mono"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none font-mono"
                   />
                 </div>
 
@@ -418,21 +418,21 @@ export default function Admin() {
                     value={donationForm.featuredPhotoUrl}
                     onChange={(e) => setDonationForm((p) => ({ ...p, featuredPhotoUrl: e.target.value }))}
                     placeholder="https://..."
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t("admin.featured_photo_hint")}</p>
                 </div>
 
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">
-                    {t("admin.testimonials")} <span className="text-white/30">({t("admin.testimonials_hint")})</span>
+                    {t("admin.testimonials")} <span className="text-foreground/30">({t("admin.testimonials_hint")})</span>
                   </label>
                   <textarea
                     value={donationForm.testimonialsRaw}
                     onChange={(e) => setDonationForm((p) => ({ ...p, testimonialsRaw: e.target.value }))}
                     rows={6}
                     placeholder={`${t("donation.testimonial_1")}\n${t("donation.testimonial_2")}`}
-                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-white focus:border-primary outline-none resize-y font-mono"
+                    className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none resize-y font-mono"
                   />
                   <p className="text-xs text-muted-foreground mt-1">{t("admin.testimonials_format")}</p>
                 </div>
@@ -468,10 +468,10 @@ export default function Admin() {
                 <tbody>
                   {usersData?.users?.map((u) => (
                     <tr key={u.id} className="border-b border-border last:border-0">
-                      <td className="px-4 py-3 font-medium text-white">{u.displayName}</td>
+                      <td className="px-4 py-3 font-medium text-foreground">{u.displayName}</td>
                       <td className="px-4 py-3 text-muted-foreground">{u.email || "-"}</td>
                       <td className="px-4 py-3">
-                        <span className="bg-white/10 px-2 py-1 rounded text-xs">{u.provider}</span>
+                        <span className="bg-muted px-2 py-1 rounded text-xs">{u.provider}</span>
                       </td>
                       <td className="px-4 py-3 text-muted-foreground">
                         {new Date(u.createdAt).toLocaleDateString()}

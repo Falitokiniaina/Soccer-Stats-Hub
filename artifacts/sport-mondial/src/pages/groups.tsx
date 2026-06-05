@@ -54,8 +54,8 @@ export default function Groups() {
           <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent"></div>
         </div>
         <div className="container-responsive lg:pl-16! relative z-10 border-b-4 border-secondary pb-6">
-          <h1 className="text-5xl md:text-7xl font-display text-white text-shadow-md">
-            {t("nav.groups")} <span className="text-white/50 font-serif italic text-3xl md:text-5xl">&amp; Bracket</span>
+          <h1 className="text-5xl md:text-7xl font-display text-background text-shadow-md">
+            {t("nav.groups")} <span className="text-background/50 font-serif italic text-3xl md:text-5xl">&amp; Bracket</span>
           </h1>
         </div>
       </div>

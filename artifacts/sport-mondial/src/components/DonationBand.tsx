@@ -33,18 +33,18 @@ export function DonationBand() {
             <Heart className="w-8 h-8 fill-current" />
           </div>
           <div>
-            <h2 className="text-3xl sm:text-4xl font-display uppercase tracking-wide text-white mb-2">
+            <h2 className="text-3xl sm:text-4xl font-display uppercase tracking-wide text-background mb-2">
               {t("donation.headline")}
             </h2>
-            <p className="text-white/70 font-serif leading-relaxed text-sm sm:text-base">
+            <p className="text-background/70 font-serif leading-relaxed text-sm sm:text-base">
               {t("donation.description")}
             </p>
           </div>
         </div>
         
         <div className="flex flex-col items-center md:items-end gap-4 shrink-0 w-full md:w-auto">
-          <div className="text-center md:text-right bg-background/10 backdrop-blur-sm p-4 border border-white/10 w-full">
-            <div className="text-xs font-bold text-white/60 uppercase tracking-widest mb-1">
+          <div className="text-center md:text-right bg-background/10 backdrop-blur-sm p-4 border border-background/10 w-full">
+            <div className="text-xs font-bold text-background/60 uppercase tracking-widest mb-1">
               {t("donation.counter_label")}
             </div>
             <div className="text-4xl sm:text-5xl font-display text-primary drop-shadow-md">
