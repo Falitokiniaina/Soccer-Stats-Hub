@@ -1,4 +1,4 @@
-modules = ["nodejs-24"]
+modules = ["nodejs-24", "postgresql-16"]
 
 [deployment]
 router = "application"
@@ -42,3 +42,6 @@ channel = "stable-25_05"
 
 [userenv.shared]
 WERO_PHONE = "+33753334545"
+
+[userenv.development]
+ALLOW_ALL_ADMINS_IN_DEV = "true"
