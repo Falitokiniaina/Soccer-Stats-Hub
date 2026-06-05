@@ -19,6 +19,10 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
 }
 
 export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
+  // TEMP DEBUG: log the Clerk session the API sees, to capture the admin's user ID
+  const debugAuth = getAuth(req);
+  console.log("[ADMIN-DEBUG] clerk userId =", debugAuth?.userId ?? "(none — session not recognized)");
+
   // In development, ALLOW_ALL_ADMINS_IN_DEV bypasses both auth and admin-ID checks
   const devOverride = process.env.NODE_ENV !== "production" && process.env.ALLOW_ALL_ADMINS_IN_DEV === "true";
   if (devOverride) {
