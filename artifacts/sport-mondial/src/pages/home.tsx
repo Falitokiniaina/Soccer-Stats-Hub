@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { DonationBand } from "@/components/DonationBand";
-import { useGetTodayMatches, useListNews, useGetLeaderboard } from "@workspace/api-client-react";
+import { useGetTodayMatches, useListNews, useGetLeaderboard, useListPartners } from "@workspace/api-client-react";
 import { Link } from "wouter";
-import { ArrowRight, Trophy } from "lucide-react";
+import { ArrowRight, Trophy, Handshake } from "lucide-react";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -34,6 +34,8 @@ export default function Home() {
   const { data: todayMatches } = useGetTodayMatches();
   const { data: news } = useListNews({ limit: 3 });
   const { data: leaders } = useGetLeaderboard({ limit: 5 });
+  const { data: partners } = useListPartners();
+  const logoPartners = (partners ?? []).filter((p) => p.logoUrl);
 
   return (
     <div className="flex flex-col min-h-screen bg-grain">
@@ -209,6 +211,40 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Partners Strip */}
+      {logoPartners.length > 0 && (
+        <section className="border-t border-border bg-card/40">
+          <div className="container-responsive py-16 sm:py-20">
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary mb-3">
+                <Handshake className="w-4 h-4" /> {t("home.partners_eyebrow")}
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl text-foreground">{t("home.partners_title")}</h2>
+              <p className="text-muted-foreground mt-3 max-w-xl mx-auto font-serif">{t("home.partners_subtitle")}</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              {logoPartners.map((p) => (
+                <div
+                  key={p.id}
+                  title={p.name}
+                  className="w-28 h-20 sm:w-36 sm:h-24 rounded-xl bg-white border border-border flex items-center justify-center p-3 sm:p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                >
+                  <img src={p.logoUrl!} alt={p.name} loading="lazy" className="max-w-full max-h-full object-contain" />
+                </div>
+              ))}
+            </div>
+            <div className="text-center mt-10">
+              <Link
+                href="/partenaires"
+                className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary hover:text-primary/80 group"
+              >
+                {t("home.partners_cta")} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
     </div>
   );

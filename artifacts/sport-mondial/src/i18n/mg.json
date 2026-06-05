@@ -96,7 +96,11 @@
     "view_all_news": "Hijery rehetra",
     "our_mission": "Ny Iraka Nankinina Aminay",
     "our_mission_desc": "Mihoatra noho ny kianja, ny baolina kitra dia manana hery hanova fiainana. Fantaro ny asanay any Madagasikara.",
-    "read_story": "Vakio ny tantara"
+    "read_story": "Vakio ny tantara",
+    "partners_eyebrow": "Miara-dia aminay izy ireo",
+    "partners_title": "Ireo mpiara-miombon antoka",
+    "partners_subtitle": "Fikambanana miara-miasa aminay ho an ny ankizy marary eto Madagasikara.",
+    "partners_cta": "Hijery ny mpiara-miombon antoka rehetra"
   },
   "groups": {
     "group_label": "Vondrona",
@@ -118,7 +122,21 @@
     "share_copied": "Voadika ny rohy!",
     "read_more": "Vakio →",
     "no_news": "Tsy misy vaovao hita.",
-    "refresh": "Havaozina"
+    "refresh": "Havaozina",
+    "cat": {
+      "football": "Baolina kitra",
+      "rugby": "Rugby",
+      "basketball": "Basikety",
+      "athletics": "Atletisma",
+      "cycling": "Bisikileta",
+      "tennis": "Tenisy",
+      "combat": "Fanatanjahantena ady",
+      "volleyball": "Volley",
+      "water": "Fanatanjahantena an-drano",
+      "river": "Rano mahery",
+      "air": "Fanatanjahantena an habakabaka",
+      "madagascar": "Madagasikara"
+    }
   },
   "footer": {
     "subscribe": "Misoratra",

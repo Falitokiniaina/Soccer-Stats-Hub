@@ -7,7 +7,21 @@ import { FaShareAlt, FaSync } from "react-icons/fa";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowRight } from "lucide-react";
 
-const CATEGORIES = ["Tout", "Football", "Rugby", "Basketball", "Athletics", "Water", "Air", "Madagascar", "Africa"];
+const CATEGORIES: { key: string; labelKey: string }[] = [
+  { key: "", labelKey: "news.filter_all" },
+  { key: "football", labelKey: "news.cat.football" },
+  { key: "rugby", labelKey: "news.cat.rugby" },
+  { key: "basketball", labelKey: "news.cat.basketball" },
+  { key: "athletics", labelKey: "news.cat.athletics" },
+  { key: "cycling", labelKey: "news.cat.cycling" },
+  { key: "tennis", labelKey: "news.cat.tennis" },
+  { key: "combat", labelKey: "news.cat.combat" },
+  { key: "volleyball", labelKey: "news.cat.volleyball" },
+  { key: "water", labelKey: "news.cat.water" },
+  { key: "river", labelKey: "news.cat.river" },
+  { key: "air", labelKey: "news.cat.air" },
+  { key: "madagascar", labelKey: "news.cat.madagascar" },
+];
 
 export default function News() {
   const { t } = useTranslation();
@@ -17,7 +31,7 @@ export default function News() {
   const isFirstLoad = useRef(true);
 
   const { data: news, isLoading } = useListNews({
-    sport: sport === "Tout" ? undefined : sport || undefined,
+    sport: sport || undefined,
   });
   
   const { data: sources } = useListNewsSources();
@@ -90,15 +104,15 @@ export default function News() {
           <div className="flex overflow-x-auto gap-3 pb-4 no-scrollbar">
             {CATEGORIES.map(cat => (
               <button
-                key={cat}
-                onClick={() => setSport(cat === "Tout" ? "" : cat)}
+                key={cat.key || "all"}
+                onClick={() => setSport(cat.key)}
                 className={`px-5 py-2 text-sm font-bold uppercase tracking-widest whitespace-nowrap transition-transform active:scale-95 ${
-                  (sport === cat) || (!sport && cat === "Tout")
+                  sport === cat.key
                     ? "bg-primary text-primary-foreground shadow-md"
                     : "bg-background/10 border border-background/20 text-background/70 hover:text-background hover:border-background/50"
                 }`}
               >
-                {cat === "Tout" ? t("news.filter_all") : cat}
+                {t(cat.labelKey)}
               </button>
             ))}
           </div>

@@ -6,6 +6,7 @@ import { logger } from "./lib/logger";
 import { db } from "@workspace/db";
 import { chatMessagesTable } from "@workspace/db";
 import { setIo } from "./socket";
+import { seedPartners } from "./lib/seedPartners";
 
 const rawPort = process.env["PORT"];
 
@@ -120,4 +121,5 @@ httpServer.listen(port, (err?: Error) => {
     process.exit(1);
   }
   logger.info({ port }, "Server listening with Socket.io");
+  void seedPartners();
 });

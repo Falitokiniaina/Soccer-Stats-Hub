@@ -105,8 +105,9 @@ router.get("/news", async (req: Request, res: Response): Promise<void> => {
     const supplemental = FALLBACK_NEWS.filter(f => !sportsWithRss.has(f.sport));
     const allArticles = [...rssArticles, ...supplemental];
 
-    const filtered = sport && sport !== "all"
-      ? allArticles.filter(a => a.sport === sport)
+    const sportKey = sport && sport !== "all" ? sport.toLowerCase() : null;
+    const filtered = sportKey
+      ? allArticles.filter(a => a.sport?.toLowerCase() === sportKey)
       : allArticles;
 
     filtered.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());

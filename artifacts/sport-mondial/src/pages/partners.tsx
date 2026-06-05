@@ -29,9 +29,9 @@ export default function Partners() {
             const card = (
               <>
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 rounded-xl bg-background border border-border flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-16 h-16 rounded-xl bg-white border border-border flex items-center justify-center shrink-0 overflow-hidden p-1.5">
                     {p.logoUrl ? (
-                      <img src={p.logoUrl} alt={p.name} className="w-12 h-12 object-contain" />
+                      <img src={p.logoUrl} alt={p.name} className="max-w-full max-h-full object-contain" />
                     ) : (
                       <Handshake className="text-primary w-7 h-7" />
                     )}

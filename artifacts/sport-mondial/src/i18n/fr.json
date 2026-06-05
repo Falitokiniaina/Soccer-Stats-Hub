@@ -96,7 +96,11 @@
     "view_all_news": "Tout voir",
     "our_mission": "Notre Mission",
     "our_mission_desc": "Au-delà du terrain, le football a le pouvoir de transformer des vies. Découvrez notre action à Madagascar.",
-    "read_story": "Lire l'histoire"
+    "read_story": "Lire l'histoire",
+    "partners_eyebrow": "Ils nous soutiennent",
+    "partners_title": "Nos partenaires",
+    "partners_subtitle": "Des organisations engagées à nos côtés pour les enfants malades de Madagascar.",
+    "partners_cta": "Voir tous nos partenaires"
   },
   "groups": {
     "group_label": "Groupe",
@@ -118,7 +122,21 @@
     "share_copied": "Lien copié !",
     "read_more": "Lire →",
     "no_news": "Aucune actualité trouvée.",
-    "refresh": "Actualiser"
+    "refresh": "Actualiser",
+    "cat": {
+      "football": "Football",
+      "rugby": "Rugby",
+      "basketball": "Basket-ball",
+      "athletics": "Athlétisme",
+      "cycling": "Cyclisme",
+      "tennis": "Tennis",
+      "combat": "Sports de combat",
+      "volleyball": "Volley-ball",
+      "water": "Sports nautiques",
+      "river": "Eaux vives",
+      "air": "Sports aériens",
+      "madagascar": "Madagascar"
+    }
   },
   "footer": {
     "subscribe": "S'abonner",
