@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
-import { predictionsTable } from "@workspace/db";
+import { predictionsTable, usersTable } from "@workspace/db";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { requireAuth, getClerkUserId, getClerkDisplayName } from "../middlewares/requireAuth";
 
@@ -12,10 +12,14 @@ router.get("/predictions", async (req: Request, res: Response): Promise<void> =>
     const conditions: ReturnType<typeof eq>[] = [];
     if (matchId) conditions.push(eq(predictionsTable.matchId, parseInt(matchId)));
     if (userId) conditions.push(eq(predictionsTable.userId, userId));
-    const predictions = conditions.length > 0
-      ? await db.select().from(predictionsTable).where(and(...conditions)).orderBy(desc(predictionsTable.createdAt))
-      : await db.select().from(predictionsTable).orderBy(desc(predictionsTable.createdAt)).limit(50);
-    res.json(predictions.map(formatPrediction));
+    const base = db
+      .select({ prediction: predictionsTable, displayName: usersTable.displayName })
+      .from(predictionsTable)
+      .leftJoin(usersTable, eq(usersTable.id, predictionsTable.userId));
+    const rows = conditions.length > 0
+      ? await base.where(and(...conditions)).orderBy(desc(predictionsTable.createdAt))
+      : await base.orderBy(desc(predictionsTable.createdAt)).limit(50);
+    res.json(rows.map((r) => formatPrediction(r.prediction, r.displayName)));
   } catch (e) {
     res.status(500).json({ error: "Failed to fetch predictions" });
   }
@@ -24,7 +28,12 @@ router.get("/predictions", async (req: Request, res: Response): Promise<void> =>
 router.post("/predictions", requireAuth, async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = getClerkUserId(req)!;
-    const displayName = getClerkDisplayName(req);
+    const [dbUser] = await db
+      .select({ displayName: usersTable.displayName })
+      .from(usersTable)
+      .where(eq(usersTable.id, userId))
+      .limit(1);
+    const displayName = dbUser?.displayName || getClerkDisplayName(req);
     const { matchId, pick, homeScore, awayScore } = req.body;
 
     if (!matchId || !pick) {
@@ -58,12 +67,13 @@ router.get("/predictions/leaderboard", async (req: Request, res: Response): Prom
     const limit = parseInt((req.query.limit as string) || "20");
     const rows = await db.select({
       userId: predictionsTable.userId,
-      displayName: predictionsTable.userDisplayName,
+      displayName: sql<string>`COALESCE(${usersTable.displayName}, MAX(${predictionsTable.userDisplayName}))`,
       totalPoints: sql<number>`COALESCE(SUM(${predictionsTable.points}), 0)`,
       correctPredictions: sql<number>`COUNT(*) FILTER (WHERE ${predictionsTable.isCorrect} = true)`,
       totalPredictions: sql<number>`COUNT(*)`,
     }).from(predictionsTable)
-      .groupBy(predictionsTable.userId, predictionsTable.userDisplayName)
+      .leftJoin(usersTable, eq(usersTable.id, predictionsTable.userId))
+      .groupBy(predictionsTable.userId, usersTable.displayName)
       .orderBy(sql`SUM(${predictionsTable.points}) DESC NULLS LAST`)
       .limit(limit);
     res.json(rows.map((r, i) => ({
@@ -105,12 +115,15 @@ router.get("/predictions/stats", async (req: Request, res: Response): Promise<vo
   }
 });
 
-function formatPrediction(p: typeof predictionsTable.$inferSelect) {
+function formatPrediction(
+  p: typeof predictionsTable.$inferSelect,
+  displayName?: string | null,
+) {
   return {
     id: p.id,
     matchId: p.matchId,
     userId: p.userId,
-    userDisplayName: p.userDisplayName,
+    userDisplayName: displayName || p.userDisplayName,
     pick: p.pick,
     homeScore: p.homeScore,
     awayScore: p.awayScore,

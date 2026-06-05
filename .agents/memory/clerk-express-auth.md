@@ -45,3 +45,9 @@ Replit-managed Clerk auto-swaps `pk_test`/`sk_test` → live keys on publish, bu
 There is no Clerk webhook syncing users into the local `users` table. Users are synced **lazily** inside `requireAuth`/`requireAdmin` via `ensureUserSynced(userId)`: update-first (refreshes `lastLoginAt`, single round trip for existing users); if no row updated, fetch the profile from `clerkClient.users.getUser()` once and `insert(...).onConflictDoNothing()`. Wrapped in try/catch so a sync failure never blocks the request.
 
 **Why:** before this, nothing ever inserted into `users`, so the table stayed empty after login → admin dashboard showed 0 users and `/user/profile` 404'd. **How to apply:** any code that assumes a `users` row exists for an authed user is safe only on endpoints behind `requireAuth`/`requireAdmin`; predictions have no FK to `users`, so they can exist without a user row.
+
+# Source the user's display name from the local users table, NOT session claims
+
+`getClerkDisplayName(req)` reads `sessionClaims.name`/`.email` from the Clerk session token, which are **usually absent**, so it falls back to the literal `"Joueur"`. Persisting that to a snapshot column (e.g. `predictions.userDisplayName`) makes every row show "Joueur".
+
+**Rule:** for any user-facing name, read `usersTable.displayName` by `userId` (kept fresh by `ensureUserSynced`); use `getClerkDisplayName` only as a last-resort fallback. For lists/leaderboards, LEFT JOIN `users` and `COALESCE(users.displayName, <stored>)` so legacy snapshot rows are corrected live. When aggregating per user, group by `userId` (+ `users.displayName`) and wrap the stored snapshot in `MAX(...)` — never group by the snapshot column or one user splits into multiple rows.
