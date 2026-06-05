@@ -16,7 +16,9 @@
     "signin": "Hiditra",
     "signup": "Misoratra",
     "signout": "Hivoaka",
-    "donate_cta": "Manaova fanomezana"
+    "donate_cta": "Manaova fanomezana",
+    "partners": "Mpiara-miombon antoka",
+    "contact": "Fifandraisana"
   },
   "hero": {
     "opening": "Lalao voalohany",
@@ -247,6 +249,43 @@
     "iban": "IBAN",
     "bic": "BIC / SWIFT",
     "show_bank_transfer": "Asehoy ny famindram-bola (IBAN) ao amin'ny pejy fanomezana",
-    "iban_required": "Ampidiro IBAN mba hampandehanana ny famindram-bola."
+    "iban_required": "Ampidiro IBAN mba hampandehanana ny famindram-bola.",
+    "deleted": "Voafafa",
+    "delete": "Fafao",
+    "partners_title": "Mpiara-miombon antoka",
+    "partners_count": "Mpiara-miombon antoka {{count}} aseho ao amin ny tranonkala",
+    "partners_empty": "Tsy misy mpiara-miombon antoka.",
+    "partner_name_required": "Ilaina ny anaran ny mpiara-miombon antoka.",
+    "partner_name": "Anaran ny mpiara-miombon antoka *",
+    "partner_category": "Sokajy (oh. Sponsor, Fikambanana)",
+    "partner_logo": "URL ny logo (https://...)",
+    "partner_website": "Tranonkala (https://...)",
+    "partner_description": "Famaritana",
+    "partner_add": "Hampiditra mpiara-miombon antoka",
+    "messages_title": "Hafatra fifandraisana",
+    "messages_empty": "Tsy misy hafatra voaray.",
+    "unread": "Tsy novakiana",
+    "mark_read": "Mariho fa novakiana",
+    "mark_unread": "Mariho fa tsy novakiana"
+  },
+  "partners": {
+    "eyebrow": "Miaraka ho an ny ankizy",
+    "title": "Ireo Mpiara-miombon antoka",
+    "subtitle": "Fantaro ireo fikambanana sy orinasa manohana ny iraka ataonay ho an ny ankizy marary any Madagasikara.",
+    "empty": "Mbola tsy misy mpiara-miombon antoka. Avereno tsidihina tsy ho ela!"
+  },
+  "contact": {
+    "eyebrow": "Manana fanontaniana?",
+    "title": "Mifandraisa aminay",
+    "subtitle": "Fanontaniana, tolo-kevitra fiaraha-miasa, na te hanampy fotsiny? Soraty aminay.",
+    "name": "Anarana",
+    "email": "Mailaka",
+    "subject": "Lohahevitra",
+    "message": "Hafatra",
+    "send": "Alefaso ny hafatra",
+    "send_another": "Mandefa hafatra hafa",
+    "invalid": "Fenoy azafady ny saha ilaina rehetra.",
+    "success_title": "Voalefa ny hafatra!",
+    "success_desc": "Misaotra anao nifandray taminay. Hamaly anao izahay raha vetivety."
   }
 }

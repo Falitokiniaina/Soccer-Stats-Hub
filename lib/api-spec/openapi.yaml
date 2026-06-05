@@ -33,6 +33,10 @@ tags:
     description: Admin operations
   - name: chat
     description: Live chat operations
+  - name: partners
+    description: Partner operations
+  - name: contact
+    description: Contact message operations
 
 paths:
   /healthz:
@@ -395,6 +399,146 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Sponsorship"
+
+  # ── PARTNERS ────────────────────────────────────────────────────────────────
+  /partners:
+    get:
+      operationId: listPartners
+      tags: [partners]
+      summary: List active partners
+      responses:
+        "200":
+          description: Partners
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Partner"
+    post:
+      operationId: createPartner
+      tags: [partners]
+      summary: Create a partner (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartnerInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Partner"
+
+  /partners/{id}:
+    patch:
+      operationId: updatePartner
+      tags: [partners]
+      summary: Update a partner (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartnerUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Partner"
+    delete:
+      operationId: deletePartner
+      tags: [partners]
+      summary: Delete a partner (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+
+  # ── CONTACT ─────────────────────────────────────────────────────────────────
+  /contact:
+    post:
+      operationId: createContactMessage
+      tags: [contact]
+      summary: Submit a contact message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessageInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+
+  /contact/messages:
+    get:
+      operationId: listContactMessages
+      tags: [contact]
+      summary: List contact messages (admin)
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+
+  /contact/messages/{id}:
+    patch:
+      operationId: updateContactMessage
+      tags: [contact]
+      summary: Update a contact message (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessageUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+    delete:
+      operationId: deleteContactMessage
+      tags: [contact]
+      summary: Delete a contact message (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
 
   # ── BLOG ───────────────────────────────────────────────────────────────────
   /blog:
@@ -920,6 +1064,71 @@ components:
         sponsorEmail: { type: string }
         message: { type: ["string", "null"] }
       required: [eventOrAssociation, sport, packageDetails, contactEmail, sponsorName, sponsorEmail]
+
+    # ── Partners ─────────────────────────────────────────────────────────────
+    Partner:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: ["string", "null"] }
+        logoUrl: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        category: { type: ["string", "null"] }
+        displayOrder: { type: integer }
+        active: { type: boolean }
+        createdAt: { type: string }
+      required: [id, name, displayOrder, active, createdAt]
+
+    PartnerInput:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: ["string", "null"] }
+        logoUrl: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        category: { type: ["string", "null"] }
+        displayOrder: { type: ["integer", "null"] }
+        active: { type: ["boolean", "null"] }
+      required: [name]
+
+    PartnerUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: ["string", "null"] }
+        logoUrl: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        category: { type: ["string", "null"] }
+        displayOrder: { type: integer }
+        active: { type: boolean }
+
+    # ── Contact ──────────────────────────────────────────────────────────────
+    ContactMessage:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        subject: { type: ["string", "null"] }
+        message: { type: string }
+        isRead: { type: boolean }
+        createdAt: { type: string }
+      required: [id, name, email, message, isRead, createdAt]
+
+    ContactMessageInput:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string }
+        subject: { type: ["string", "null"] }
+        message: { type: string }
+      required: [name, email, message]
+
+    ContactMessageUpdate:
+      type: object
+      properties:
+        isRead: { type: boolean }
 
     # ── Blog ─────────────────────────────────────────────────────────────────
     BlogArticle:

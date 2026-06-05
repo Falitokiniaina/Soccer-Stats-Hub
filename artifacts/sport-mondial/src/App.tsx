@@ -29,6 +29,8 @@ import Sponsorships from "./pages/sponsorships";
 import Blog from "./pages/blog";
 import Profile from "./pages/profile";
 import Admin from "./pages/admin";
+import Partners from "./pages/partners";
+import Contact from "./pages/contact";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -270,6 +272,8 @@ function Router() {
         <Route path="/events" component={Events} />
         <Route path="/associations" component={Associations} />
         <Route path="/sponsorships" component={Sponsorships} />
+        <Route path="/partenaires" component={Partners} />
+        <Route path="/contact" component={Contact} />
         <Route path="/blog" component={Blog} />
         <Route path="/profile" component={Profile} />
         <Route path="/admin" component={ProtectedAdminRoute} />

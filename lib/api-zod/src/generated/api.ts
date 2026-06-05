@@ -394,6 +394,131 @@ export const CreateSponsorshipBody = zod.object({
 
 
 /**
+ * @summary List active partners
+ */
+export const ListPartnersResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string().nullish(),
+  "logoUrl": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "displayOrder": zod.number(),
+  "active": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListPartnersResponse = zod.array(ListPartnersResponseItem)
+
+
+/**
+ * @summary Create a partner (admin)
+ */
+export const CreatePartnerBody = zod.object({
+  "name": zod.string(),
+  "description": zod.string().nullish(),
+  "logoUrl": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "displayOrder": zod.number().nullish(),
+  "active": zod.boolean().nullish()
+})
+
+
+/**
+ * @summary Update a partner (admin)
+ */
+export const UpdatePartnerParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdatePartnerBody = zod.object({
+  "name": zod.string().optional(),
+  "description": zod.string().nullish(),
+  "logoUrl": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "displayOrder": zod.number().optional(),
+  "active": zod.boolean().optional()
+})
+
+export const UpdatePartnerResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "description": zod.string().nullish(),
+  "logoUrl": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "category": zod.string().nullish(),
+  "displayOrder": zod.number(),
+  "active": zod.boolean(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a partner (admin)
+ */
+export const DeletePartnerParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Submit a contact message
+ */
+export const CreateContactMessageBody = zod.object({
+  "name": zod.string(),
+  "email": zod.string(),
+  "subject": zod.string().nullish(),
+  "message": zod.string()
+})
+
+
+/**
+ * @summary List contact messages (admin)
+ */
+export const ListContactMessagesResponseItem = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "email": zod.string(),
+  "subject": zod.string().nullish(),
+  "message": zod.string(),
+  "isRead": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListContactMessagesResponse = zod.array(ListContactMessagesResponseItem)
+
+
+/**
+ * @summary Update a contact message (admin)
+ */
+export const UpdateContactMessageParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateContactMessageBody = zod.object({
+  "isRead": zod.boolean().optional()
+})
+
+export const UpdateContactMessageResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "email": zod.string(),
+  "subject": zod.string().nullish(),
+  "message": zod.string(),
+  "isRead": zod.boolean(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a contact message (admin)
+ */
+export const DeleteContactMessageParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
  * @summary List blog articles
  */
 export const ListBlogArticlesQueryParams = zod.object({

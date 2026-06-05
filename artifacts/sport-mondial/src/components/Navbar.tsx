@@ -22,6 +22,8 @@ export function Navbar() {
     { href: "/groups", label: t("nav.groups") },
     { href: "/predictions", label: t("nav.predictions") },
     { href: "/news", label: t("nav.news") },
+    { href: "/partenaires", label: t("nav.partners") },
+    { href: "/contact", label: t("nav.contact") },
     { href: "/don", label: t("nav.donate"), highlight: true },
   ];
 

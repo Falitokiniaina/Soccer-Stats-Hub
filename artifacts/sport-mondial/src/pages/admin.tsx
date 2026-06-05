@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { useGetAdminStats, useListAdminUsers, useUpdateDonationConfig, useGetDonationConfig, useListMatches } from "@workspace/api-client-react";
+import { useGetAdminStats, useListAdminUsers, useUpdateDonationConfig, useGetDonationConfig, useListMatches, useListPartners, useCreatePartner, useDeletePartner, useListContactMessages, useUpdateContactMessage, useDeleteContactMessage } from "@workspace/api-client-react";
 import { useState } from "react";
-import { Users, TrendingUp, Heart, MousePointerClick, ShieldAlert, Save, ChevronDown, ChevronUp, Zap, CheckCircle2, Clock } from "lucide-react";
+import { Users, TrendingUp, Heart, MousePointerClick, ShieldAlert, Save, ChevronDown, ChevronUp, Zap, CheckCircle2, Clock, Handshake, Plus, Trash2, Mail, MailOpen, Inbox } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -49,6 +49,67 @@ export default function Admin() {
   });
   const [scoreForms, setScoreForms] = useState<Record<number, ScoreFormState>>({});
   const [savingMatch, setSavingMatch] = useState<number | null>(null);
+
+  // Partners
+  const { data: partners, refetch: refetchPartners } = useListPartners();
+  const createPartner = useCreatePartner();
+  const deletePartner = useDeletePartner();
+  const [showPartners, setShowPartners] = useState(false);
+  const [partnerForm, setPartnerForm] = useState({ name: "", category: "", description: "", logoUrl: "", website: "" });
+
+  // Contact messages
+  const { data: messages, refetch: refetchMessages } = useListContactMessages();
+  const updateMessage = useUpdateContactMessage();
+  const deleteMessage = useDeleteContactMessage();
+
+  const handleAddPartner = () => {
+    if (partnerForm.name.trim().length < 2) {
+      toast({ title: t("admin.partner_name_required"), variant: "destructive" });
+      return;
+    }
+    createPartner.mutate(
+      {
+        data: {
+          name: partnerForm.name.trim(),
+          category: partnerForm.category.trim() || null,
+          description: partnerForm.description.trim() || null,
+          logoUrl: partnerForm.logoUrl.trim() || null,
+          website: partnerForm.website.trim() || null,
+        },
+      },
+      {
+        onSuccess: () => {
+          toast({ title: t("admin.save"), description: "✓" });
+          setPartnerForm({ name: "", category: "", description: "", logoUrl: "", website: "" });
+          refetchPartners();
+        },
+        onError: () => toast({ title: t("common.error"), variant: "destructive" }),
+      }
+    );
+  };
+
+  const handleDeletePartner = (id: number) => {
+    deletePartner.mutate({ id }, {
+      onSuccess: () => { toast({ title: t("admin.deleted") }); refetchPartners(); },
+      onError: () => toast({ title: t("common.error"), variant: "destructive" }),
+    });
+  };
+
+  const handleToggleRead = (id: number, isRead: boolean) => {
+    updateMessage.mutate({ id, data: { isRead } }, {
+      onSuccess: () => refetchMessages(),
+      onError: () => toast({ title: t("common.error"), variant: "destructive" }),
+    });
+  };
+
+  const handleDeleteMessage = (id: number) => {
+    deleteMessage.mutate({ id }, {
+      onSuccess: () => { toast({ title: t("admin.deleted") }); refetchMessages(); },
+      onError: () => toast({ title: t("common.error"), variant: "destructive" }),
+    });
+  };
+
+  const unreadCount = messages?.filter((m) => !m.isRead).length ?? 0;
 
   const updateMatchMutation = useMutation({
     mutationFn: ({ id, body }: { id: number; body: { homeScore: number; awayScore: number; status: string } }) =>
@@ -447,6 +508,151 @@ export default function Admin() {
                 </button>
               </div>
             )}
+          </div>
+
+          {/* Partners Management */}
+          <div className="bg-card border border-border rounded-xl p-6 mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl text-foreground flex items-center gap-2">
+                <Handshake size={20} className="text-primary" /> {t("admin.partners_title")}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowPartners((v) => !v)}
+                className="flex items-center gap-1 text-xs text-primary hover:underline"
+              >
+                {showPartners ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {showPartners ? t("common.no_data") : t("admin.edit")}
+              </button>
+            </div>
+
+            <p className="text-sm text-muted-foreground mb-4">{t("admin.partners_count", { count: partners?.length ?? 0 })}</p>
+
+            {showPartners && (
+              <>
+                {/* Add form */}
+                <div className="grid sm:grid-cols-2 gap-3 mb-5 p-4 bg-background border border-border rounded-lg">
+                  <input
+                    type="text"
+                    value={partnerForm.name}
+                    onChange={(e) => setPartnerForm((p) => ({ ...p, name: e.target.value }))}
+                    placeholder={t("admin.partner_name")}
+                    className="bg-card border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={partnerForm.category}
+                    onChange={(e) => setPartnerForm((p) => ({ ...p, category: e.target.value }))}
+                    placeholder={t("admin.partner_category")}
+                    className="bg-card border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+                  />
+                  <input
+                    type="url"
+                    value={partnerForm.logoUrl}
+                    onChange={(e) => setPartnerForm((p) => ({ ...p, logoUrl: e.target.value }))}
+                    placeholder={t("admin.partner_logo")}
+                    className="bg-card border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+                  />
+                  <input
+                    type="url"
+                    value={partnerForm.website}
+                    onChange={(e) => setPartnerForm((p) => ({ ...p, website: e.target.value }))}
+                    placeholder={t("admin.partner_website")}
+                    className="bg-card border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+                  />
+                  <textarea
+                    value={partnerForm.description}
+                    onChange={(e) => setPartnerForm((p) => ({ ...p, description: e.target.value }))}
+                    placeholder={t("admin.partner_description")}
+                    rows={2}
+                    className="sm:col-span-2 bg-card border border-border rounded-md px-3 py-2 text-sm text-foreground focus:border-primary outline-none resize-y"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddPartner}
+                    disabled={createPartner.isPending}
+                    className="sm:col-span-2 flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50"
+                  >
+                    <Plus size={16} /> {t("admin.partner_add")}
+                  </button>
+                </div>
+
+                {/* List */}
+                <div className="space-y-2">
+                  {partners?.map((p) => (
+                    <div key={p.id} className="flex items-center gap-3 p-3 bg-background border border-border rounded-lg">
+                      <div className="w-10 h-10 rounded-md bg-card border border-border flex items-center justify-center shrink-0 overflow-hidden">
+                        {p.logoUrl ? <img src={p.logoUrl} alt="" className="w-7 h-7 object-contain" /> : <Handshake size={16} className="text-muted-foreground" />}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-medium text-foreground truncate">{p.name}</div>
+                        {p.category && <div className="text-xs text-primary uppercase tracking-wider truncate">{p.category}</div>}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeletePartner(p.id)}
+                        className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
+                        title={t("admin.delete")}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
+                  {!partners?.length && (
+                    <div className="text-center py-6 text-sm text-muted-foreground">{t("admin.partners_empty")}</div>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Contact Messages */}
+          <div className="bg-card border border-border rounded-xl overflow-hidden mb-8">
+            <div className="p-4 border-b border-border bg-sidebar font-display text-lg flex items-center gap-2">
+              <Inbox size={20} className="text-primary" /> {t("admin.messages_title")}
+              {unreadCount > 0 && (
+                <span className="ml-2 bg-secondary text-secondary-foreground text-xs font-bold px-2 py-0.5 rounded-full">{unreadCount}</span>
+              )}
+            </div>
+            <div className="divide-y divide-border">
+              {messages?.map((m) => (
+                <div key={m.id} className={`p-4 ${m.isRead ? "" : "bg-primary/5"}`}>
+                  <div className="flex items-start justify-between gap-3 mb-1">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-medium text-foreground">{m.name}</span>
+                        <a href={`mailto:${m.email}`} className="text-xs text-accent hover:underline">{m.email}</a>
+                        {!m.isRead && <span className="text-[10px] uppercase font-bold text-secondary">{t("admin.unread")}</span>}
+                      </div>
+                      {m.subject && <div className="text-sm font-medium text-foreground/90 mt-0.5">{m.subject}</div>}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleRead(m.id, !m.isRead)}
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                        title={m.isRead ? t("admin.mark_unread") : t("admin.mark_read")}
+                      >
+                        {m.isRead ? <Mail size={16} /> : <MailOpen size={16} />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteMessage(m.id)}
+                        className="text-muted-foreground hover:text-destructive transition-colors"
+                        title={t("admin.delete")}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm text-foreground/80 whitespace-pre-wrap leading-relaxed">{m.message}</p>
+                  <div className="text-xs text-muted-foreground mt-2">{new Date(m.createdAt).toLocaleString()}</div>
+                </div>
+              ))}
+              {!messages?.length && (
+                <div className="text-center py-10 text-sm text-muted-foreground">{t("admin.messages_empty")}</div>
+              )}
+            </div>
           </div>
 
           {/* Users Table */}

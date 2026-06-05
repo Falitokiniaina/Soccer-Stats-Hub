@@ -230,6 +230,75 @@ export interface SponsorshipInput {
   message?: string | null;
 }
 
+export interface Partner {
+  id: number;
+  name: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  logoUrl?: string | null;
+  /** @nullable */
+  website?: string | null;
+  /** @nullable */
+  category?: string | null;
+  displayOrder: number;
+  active: boolean;
+  createdAt: string;
+}
+
+export interface PartnerInput {
+  name: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  logoUrl?: string | null;
+  /** @nullable */
+  website?: string | null;
+  /** @nullable */
+  category?: string | null;
+  /** @nullable */
+  displayOrder?: number | null;
+  /** @nullable */
+  active?: boolean | null;
+}
+
+export interface PartnerUpdate {
+  name?: string;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  logoUrl?: string | null;
+  /** @nullable */
+  website?: string | null;
+  /** @nullable */
+  category?: string | null;
+  displayOrder?: number;
+  active?: boolean;
+}
+
+export interface ContactMessage {
+  id: number;
+  name: string;
+  email: string;
+  /** @nullable */
+  subject?: string | null;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface ContactMessageInput {
+  name: string;
+  email: string;
+  /** @nullable */
+  subject?: string | null;
+  message: string;
+}
+
+export interface ContactMessageUpdate {
+  isRead?: boolean;
+}
+
 export interface BlogArticle {
   id: number;
   title: string;

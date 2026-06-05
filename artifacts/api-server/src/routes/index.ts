@@ -12,6 +12,8 @@ import affiliateRouter from "./affiliate";
 import adminRouter from "./admin";
 import chatRouter from "./chat";
 import userRouter from "./user";
+import partnersRouter from "./partners";
+import contactRouter from "./contact";
 
 const router: IRouter = Router();
 
@@ -28,5 +30,7 @@ router.use(affiliateRouter);
 router.use(adminRouter);
 router.use(chatRouter);
 router.use(userRouter);
+router.use(partnersRouter);
+router.use(contactRouter);
 
 export default router;

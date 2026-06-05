@@ -9,3 +9,5 @@ export * from "./affiliate";
 export * from "./users";
 export * from "./news_sources";
 export * from "./chat";
+export * from "./partners";
+export * from "./contact";

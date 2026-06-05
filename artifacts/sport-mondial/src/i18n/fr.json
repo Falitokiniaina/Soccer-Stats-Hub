@@ -16,7 +16,9 @@
     "signin": "Connexion",
     "signup": "Inscription",
     "signout": "Déconnexion",
-    "donate_cta": "Faire un don"
+    "donate_cta": "Faire un don",
+    "partners": "Partenaires",
+    "contact": "Contact"
   },
   "hero": {
     "opening": "Match d'ouverture",
@@ -247,6 +249,43 @@
     "iban": "IBAN",
     "bic": "BIC / SWIFT",
     "show_bank_transfer": "Afficher le virement bancaire (IBAN) sur la page de don",
-    "iban_required": "Veuillez saisir un IBAN pour activer le virement bancaire."
+    "iban_required": "Veuillez saisir un IBAN pour activer le virement bancaire.",
+    "deleted": "Supprimé",
+    "delete": "Supprimer",
+    "partners_title": "Partenaires",
+    "partners_count": "{{count}} partenaire(s) affiché(s) sur le site",
+    "partners_empty": "Aucun partenaire ajouté.",
+    "partner_name_required": "Le nom du partenaire est requis.",
+    "partner_name": "Nom du partenaire *",
+    "partner_category": "Catégorie (ex. Sponsor, Association)",
+    "partner_logo": "URL du logo (https://...)",
+    "partner_website": "Site web (https://...)",
+    "partner_description": "Description",
+    "partner_add": "Ajouter le partenaire",
+    "messages_title": "Messages de contact",
+    "messages_empty": "Aucun message reçu.",
+    "unread": "Non lu",
+    "mark_read": "Marquer comme lu",
+    "mark_unread": "Marquer comme non lu"
+  },
+  "partners": {
+    "eyebrow": "Ensemble pour les enfants",
+    "title": "Nos Partenaires",
+    "subtitle": "Découvrez les organisations et entreprises qui soutiennent notre mission au profit des enfants malades de Madagascar.",
+    "empty": "Aucun partenaire pour le moment. Revenez bientôt !"
+  },
+  "contact": {
+    "eyebrow": "Une question ?",
+    "title": "Contactez-nous",
+    "subtitle": "Une question, une proposition de partenariat ou simplement envie d’aider ? Écrivez-nous.",
+    "name": "Nom",
+    "email": "E-mail",
+    "subject": "Sujet",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "send_another": "Envoyer un autre message",
+    "invalid": "Veuillez remplir tous les champs obligatoires.",
+    "success_title": "Message envoyé !",
+    "success_desc": "Merci de nous avoir contactés. Nous vous répondrons dès que possible."
   }
 }
