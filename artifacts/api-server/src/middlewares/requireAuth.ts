@@ -79,6 +79,10 @@ export async function requireAdmin(req: Request, res: Response, next: NextFuncti
     return;
   }
 
+  // Sync first, so even a not-yet-authorized user who reaches an admin route is
+  // recorded in the users table (needed to bootstrap the first admin id).
+  await ensureUserSynced(auth.userId);
+
   const adminIds = (process.env.ADMIN_CLERK_USER_IDS ?? "")
     .split(",")
     .map((s) => s.trim())
@@ -89,7 +93,6 @@ export async function requireAdmin(req: Request, res: Response, next: NextFuncti
     return;
   }
 
-  await ensureUserSynced(auth.userId);
   next();
 }
 

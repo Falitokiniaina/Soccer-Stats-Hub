@@ -206,6 +206,40 @@ function ClerkQueryClientCacheInvalidator() {
   return null;
 }
 
+function UserSyncOnSignIn() {
+  const { isSignedIn, isLoaded, userId } = useAuth();
+  const syncedForRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (!isSignedIn || !userId) {
+      // Signed out: clear the guard so the next account also syncs.
+      syncedForRef.current = null;
+      return;
+    }
+    if (syncedForRef.current === userId) return;
+    let cancelled = false;
+    (async () => {
+      // Hit a requireAuth endpoint once after sign-in so the backend records the
+      // user in the `users` table (lazy sync). Cookie auth may briefly 401 on a
+      // cold reload, so retry a few times before giving up silently.
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          const r = await fetch("/api/user/profile", { credentials: "include" });
+          if (cancelled) return;
+          if (r.ok || r.status === 403) { syncedForRef.current = userId; return; }
+        } catch {
+          if (cancelled) return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 600));
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [isLoaded, isSignedIn, userId]);
+
+  return null;
+}
+
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
@@ -281,6 +315,7 @@ function ClerkProviderWithRoutes() {
     >
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
+        <UserSyncOnSignIn />
         <Router />
       </QueryClientProvider>
     </ClerkProvider>
