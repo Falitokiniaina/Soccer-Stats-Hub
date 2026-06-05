@@ -32,11 +32,11 @@ export function Navbar() {
       <div className="container-responsive h-16 sm:h-20 flex items-center justify-between gap-4">
 
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary flex items-center justify-center text-primary-foreground font-display text-xl sm:text-2xl rounded-sm transform -rotate-3 group-hover:rotate-0 transition-transform">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 bg-primary flex items-center justify-center text-primary-foreground font-display text-xl sm:text-2xl rounded-sm transform -rotate-3 group-hover:rotate-0 transition-transform">
             SPT
           </div>
-          <span className="font-display text-xl sm:text-3xl tracking-wide text-foreground">
+          <span className="font-display text-lg sm:text-3xl tracking-wide text-foreground truncate">
             SPORT <span className="text-muted-foreground">POUR TOUS</span>
           </span>
         </Link>
@@ -101,11 +101,10 @@ export function Navbar() {
 
         {/* Mobile: always-visible controls */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
-          <LanguageSwitcher />
           <ThemeToggle />
           <button
             type="button"
-            className="w-10 h-10 flex items-center justify-center text-foreground rounded-none border border-border hover:bg-muted transition-colors"
+            className="w-10 h-10 flex items-center justify-center shrink-0 text-foreground rounded-none border border-border hover:bg-muted transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Menu"
           >
@@ -134,6 +133,13 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+
+            <div className="flex items-center gap-3 border-t border-border pt-6 mt-2">
+              <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
+                {t("nav.language", { defaultValue: "Langue" })}
+              </span>
+              <LanguageSwitcher />
+            </div>
 
             {isLoaded && (
               <div className="flex flex-col gap-4 border-t border-border pt-6 mt-2">

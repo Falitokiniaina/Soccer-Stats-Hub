@@ -6,5 +6,6 @@
 - [Expo Mobile Clerk Setup](expo-clerk-setup.md) — Clerk for Expo requires specific SDK 54 version pins and dev script env var injection
 - [Clerk @clerk/express auth](clerk-express-auth.md) — req.auth is a FUNCTION in v2.x; must use getAuth(req); admin = userId in ADMIN_CLERK_USER_IDS; web cold-reload 401 is transient (retry, 403 is real)
 - [Tailwind v4 custom-utility precedence](tailwind-v4-custom-utility-precedence.md) — custom @layer utilities classes beat plain generated utilities; use `!` suffix (e.g. `lg:pl-16!`) to override
+- [Service worker blank-page hazard](sw-blank-page.md) — never ship a cache-first SW for the web SPA; it strands returning visitors on a dead build (blank page). Heal with self-destruct sw.js.
 - [Partners seed & news sport filter](partners-seed.md) — example partners via idempotent startup seed; sport filter must be lowercase/case-insensitive (no "Africa" data)
 - [Adding an API-backed feature](adding-api-feature.md) — DB→API→OpenAPI→codegen→web steps; api-server needs a RESTART for new route files (no hot-reload); curl needs https:// scheme

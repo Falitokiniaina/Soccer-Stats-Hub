@@ -1,44 +1,22 @@
-const CACHE_NAME = "sport-pour-tous-v1";
-const STATIC_ASSETS = [
-  "/",
-  "/manifest.json",
-  "/favicon.svg",
-  "/logo.svg",
-];
+// Self-destructing service worker.
+// A previous version used a cache-first strategy that served a stale app shell
+// (old index.html referencing hashed assets that no longer exist after a
+// redeploy), causing a blank page for returning visitors. This version takes
+// over, clears all caches, unregisters itself, and reloads open clients so
+// they fetch the current build from the network.
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting())
-  );
+self.addEventListener("install", () => {
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
-  const url = new URL(request.url);
-
-  if (request.method !== "GET") return;
-
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ws/")) return;
-
-  if (url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request).then((response) => {
-        if (response.ok && url.pathname.match(/\.(html|js|css|svg|png|ico|json)$/)) {
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
-        }
-        return response;
-      });
-      return cached || networkFetch;
-    })
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((key) => caches.delete(key)));
+      await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: "window" });
+      clients.forEach((client) => client.navigate(client.url));
+    })()
   );
 });
