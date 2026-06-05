@@ -1,18 +1,41 @@
 import { useTranslation } from "react-i18next";
-import { useGetAdminStats, useListAdminUsers, useUpdateDonationConfig, useGetDonationConfig } from "@workspace/api-client-react";
+import { useGetAdminStats, useListAdminUsers, useUpdateDonationConfig, useGetDonationConfig, useListMatches } from "@workspace/api-client-react";
 import { useState } from "react";
-import { Users, TrendingUp, Heart, MousePointerClick, ShieldAlert, Save, ChevronDown, ChevronUp } from "lucide-react";
+import { Users, TrendingUp, Heart, MousePointerClick, ShieldAlert, Save, ChevronDown, ChevronUp, Zap, CheckCircle2, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+async function patchAdminMatch(id: number, body: { homeScore: number; awayScore: number; status: string }): Promise<void> {
+  const r = await fetch(`/api/admin/matches/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    throw new Error((err as any).error || "Failed to update match");
+  }
+}
+
+interface ScoreFormState {
+  homeScore: string;
+  awayScore: string;
+  status: string;
+}
 
 export default function Admin() {
   const { t } = useTranslation();
   const { toast } = useToast();
+  const qc = useQueryClient();
   const { data: stats, isLoading: statsLoading } = useGetAdminStats();
   const { data: usersData } = useListAdminUsers({ limit: 10 });
   const { data: donationConfig, refetch: refetchDonation } = useGetDonationConfig();
+  const { data: allMatches } = useListMatches({});
   const updateDonationConfig = useUpdateDonationConfig();
 
   const [editingDonation, setEditingDonation] = useState(false);
+  const [showMatchEditor, setShowMatchEditor] = useState(false);
   const [donationForm, setDonationForm] = useState({
     totalCollectedEuros: "",
     campaignTitle: "",
@@ -20,6 +43,27 @@ export default function Admin() {
     weroPhone: "",
     featuredPhotoUrl: "",
     testimonialsRaw: "",
+  });
+  const [scoreForms, setScoreForms] = useState<Record<number, ScoreFormState>>({});
+  const [savingMatch, setSavingMatch] = useState<number | null>(null);
+
+  const updateMatchMutation = useMutation({
+    mutationFn: ({ id, body }: { id: number; body: { homeScore: number; awayScore: number; status: string } }) =>
+      patchAdminMatch(id, body),
+    onSuccess: (_, { id }) => {
+      toast({ title: "✅ Score enregistré", description: "Les pronostics ont été recalculés." });
+      setSavingMatch(null);
+      setScoreForms((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+      qc.invalidateQueries({ queryKey: ["listMatches"] });
+    },
+    onError: (err: Error) => {
+      toast({ title: t("common.error"), description: err.message, variant: "destructive" });
+      setSavingMatch(null);
+    },
   });
 
   const handleDonationEdit = () => {
@@ -66,6 +110,48 @@ export default function Admin() {
     });
   };
 
+  const getScoreForm = (matchId: number, match: { homeScore?: number | null; awayScore?: number | null; status: string }): ScoreFormState => {
+    return scoreForms[matchId] ?? {
+      homeScore: match.homeScore != null ? String(match.homeScore) : "",
+      awayScore: match.awayScore != null ? String(match.awayScore) : "",
+      status: match.status,
+    };
+  };
+
+  const updateScoreForm = (matchId: number, updates: Partial<ScoreFormState>) => {
+    setScoreForms((prev) => ({
+      ...prev,
+      [matchId]: { ...getScoreForm(matchId, allMatches?.find(m => m.id === matchId) ?? { status: "scheduled" }), ...prev[matchId], ...updates },
+    }));
+  };
+
+  const handleSaveScore = (matchId: number) => {
+    const form = scoreForms[matchId];
+    if (!form) return;
+    const homeScore = parseInt(form.homeScore);
+    const awayScore = parseInt(form.awayScore);
+    if (isNaN(homeScore) || isNaN(awayScore)) {
+      toast({ title: "Scores invalides", description: "Entrez des nombres valides.", variant: "destructive" });
+      return;
+    }
+    setSavingMatch(matchId);
+    updateMatchMutation.mutate({ id: matchId, body: { homeScore, awayScore, status: form.status } });
+  };
+
+  const statusLabel: Record<string, string> = {
+    scheduled: "Planifié",
+    live: "En cours",
+    finished: "Terminé",
+    postponed: "Reporté",
+  };
+
+  const statusColor: Record<string, string> = {
+    scheduled: "text-muted-foreground",
+    live: "text-secondary",
+    finished: "text-primary",
+    postponed: "text-destructive",
+  };
+
   return (
     <div className="container mx-auto px-4 py-16 min-h-screen">
       <div className="flex items-center gap-3 mb-8">
@@ -101,6 +187,112 @@ export default function Admin() {
             </div>
           </div>
 
+          {/* Match Score Entry */}
+          <div className="bg-card border border-border rounded-xl p-6 mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl text-white flex items-center gap-2">
+                <Zap className="text-primary" size={20} /> Saisie des scores
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowMatchEditor((v) => !v)}
+                className="flex items-center gap-1 text-xs text-primary hover:underline"
+              >
+                {showMatchEditor ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {showMatchEditor ? "Réduire" : "Ouvrir"}
+              </button>
+            </div>
+
+            {!showMatchEditor && (
+              <p className="text-sm text-muted-foreground">
+                Saisissez les scores des matchs terminés pour déclencher le calcul des points et les notifications en temps réel.
+              </p>
+            )}
+
+            {showMatchEditor && (
+              <div className="space-y-3 mt-2">
+                {!allMatches?.length && (
+                  <p className="text-muted-foreground text-sm py-4 text-center">{t("common.no_data")}</p>
+                )}
+                {allMatches?.map((match) => {
+                  const form = getScoreForm(match.id, match);
+                  const isSaving = savingMatch === match.id;
+                  const isFinished = match.status === "finished";
+                  return (
+                    <div
+                      key={match.id}
+                      className="flex flex-wrap items-center gap-3 bg-background/50 border border-border rounded-lg px-4 py-3"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-medium text-white truncate">
+                          {match.homeTeam} vs {match.awayTeam}
+                        </div>
+                        <div className="text-xs text-muted-foreground flex items-center gap-2 mt-0.5">
+                          <span>{match.stage}</span>
+                          {match.group && <span>· Groupe {match.group}</span>}
+                          <span>· {new Date(match.kickoffUtc).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" })}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <input
+                          type="number"
+                          min={0}
+                          value={form.homeScore}
+                          onChange={(e) => updateScoreForm(match.id, { homeScore: e.target.value })}
+                          placeholder="0"
+                          className="w-14 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-white text-center focus:border-primary outline-none"
+                        />
+                        <span className="text-muted-foreground text-sm font-display">–</span>
+                        <input
+                          type="number"
+                          min={0}
+                          value={form.awayScore}
+                          onChange={(e) => updateScoreForm(match.id, { awayScore: e.target.value })}
+                          placeholder="0"
+                          className="w-14 bg-background border border-border rounded-md px-2 py-1.5 text-sm text-white text-center focus:border-primary outline-none"
+                        />
+                      </div>
+
+                      <select
+                        value={form.status}
+                        onChange={(e) => updateScoreForm(match.id, { status: e.target.value })}
+                        className="bg-background border border-border rounded-md px-2 py-1.5 text-xs text-white focus:border-primary outline-none shrink-0"
+                      >
+                        <option value="scheduled">Planifié</option>
+                        <option value="live">En cours</option>
+                        <option value="finished">Terminé</option>
+                        <option value="postponed">Reporté</option>
+                      </select>
+
+                      <button
+                        type="button"
+                        onClick={() => handleSaveScore(match.id)}
+                        disabled={isSaving}
+                        className="flex items-center gap-1.5 bg-primary text-black px-3 py-1.5 rounded-md text-xs font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 shrink-0"
+                      >
+                        {isSaving ? (
+                          <span className="animate-spin">↻</span>
+                        ) : isFinished ? (
+                          <CheckCircle2 size={13} />
+                        ) : (
+                          <Clock size={13} />
+                        )}
+                        {isSaving ? "..." : "Enregistrer"}
+                      </button>
+
+                      {match.status && (
+                        <span className={`text-xs font-bold shrink-0 ${statusColor[match.status] ?? "text-muted-foreground"}`}>
+                          {statusLabel[match.status] ?? match.status}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           {/* Donation Config Editor */}
           <div className="bg-card border border-border rounded-xl p-6 mb-8">
             <div className="flex items-center justify-between mb-4">
@@ -132,7 +324,6 @@ export default function Admin() {
 
             {editingDonation && (
               <div className="grid gap-4">
-                {/* Total collected */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.total_collected")}</label>
                   <input
@@ -144,7 +335,6 @@ export default function Admin() {
                   />
                 </div>
 
-                {/* Campaign title */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.campaign_title")}</label>
                   <input
@@ -155,7 +345,6 @@ export default function Admin() {
                   />
                 </div>
 
-                {/* Campaign description */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.campaign_description")}</label>
                   <textarea
@@ -166,7 +355,6 @@ export default function Admin() {
                   />
                 </div>
 
-                {/* Wero phone */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.wero_phone")}</label>
                   <input
@@ -178,7 +366,6 @@ export default function Admin() {
                   />
                 </div>
 
-                {/* Featured photo URL */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">{t("admin.featured_photo_url")}</label>
                   <input
@@ -191,7 +378,6 @@ export default function Admin() {
                   <p className="text-xs text-muted-foreground mt-1">{t("admin.featured_photo_hint")}</p>
                 </div>
 
-                {/* Testimonials (one per line) */}
                 <div>
                   <label className="text-xs text-muted-foreground mb-1 block">
                     {t("admin.testimonials")} <span className="text-white/30">({t("admin.testimonials_hint")})</span>

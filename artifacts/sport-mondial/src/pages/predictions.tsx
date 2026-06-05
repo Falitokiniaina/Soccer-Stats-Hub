@@ -1,16 +1,35 @@
 import { useTranslation } from "react-i18next";
 import { useListMatches, useGetLeaderboard, useCreatePrediction } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
-import { Trophy, Share2, Lock } from "lucide-react";
+import { Trophy, Share2, Lock, Zap } from "lucide-react";
 import { useAuth } from "@clerk/react";
+import { useCallback, useState } from "react";
+import { useMatchSocket, type MatchResultEvent } from "@/hooks/useMatchSocket";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function Predictions() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const { isSignedIn } = useAuth();
+  const qc = useQueryClient();
+
   const { data: upcomingMatches, isLoading } = useListMatches({ upcoming: true });
-  const { data: leaders } = useGetLeaderboard({ limit: 10 });
+  const { data: leaders, refetch: refetchLeaderboard } = useGetLeaderboard({ limit: 10 });
   const createPrediction = useCreatePrediction();
+
+  const [liveResults, setLiveResults] = useState<Record<number, MatchResultEvent>>({});
+
+  const handleMatchResult = useCallback((event: MatchResultEvent) => {
+    setLiveResults((prev) => ({ ...prev, [event.matchId]: event }));
+    refetchLeaderboard();
+    qc.invalidateQueries({ queryKey: ["getLeaderboard"] });
+    toast({
+      title: `⚽ Résultat — ${event.homeTeam} vs ${event.awayTeam}`,
+      description: `Score final : ${event.homeScore} – ${event.awayScore}`,
+    });
+  }, [refetchLeaderboard, qc, toast]);
+
+  useMatchSocket(handleMatchResult);
 
   const handlePredict = (matchId: number, pick: string) => {
     if (!isSignedIn) {
@@ -56,6 +75,23 @@ export default function Predictions() {
         </button>
       </div>
 
+      {Object.keys(liveResults).length > 0 && (
+        <div className="mb-8 flex flex-col gap-2">
+          {Object.values(liveResults).map((r) => (
+            <div
+              key={r.matchId}
+              className="flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-xl px-5 py-3 animate-pulse-once"
+            >
+              <Zap className="text-primary shrink-0" size={18} />
+              <span className="font-bold text-primary text-sm">RÉSULTAT EN DIRECT</span>
+              <span className="text-foreground text-sm font-medium">
+                {r.homeTeam} <span className="font-display text-primary mx-1">{r.homeScore} – {r.awayScore}</span> {r.awayTeam}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
           <h2 className="text-2xl font-display text-foreground mb-4">{t("predictions.upcoming_matches")}</h2>
@@ -63,64 +99,82 @@ export default function Predictions() {
           {isLoading ? (
             <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>
           ) : (
-            upcomingMatches?.map((match) => (
-              <div key={match.id} className="bg-card border border-border rounded-xl p-6">
-                <div className="flex justify-between items-center mb-6">
-                  <div className="text-sm text-muted-foreground">
-                    {new Date(match.kickoffUtc).toLocaleString()}
+            upcomingMatches?.map((match) => {
+              const live = liveResults[match.id];
+              return (
+                <div key={match.id} className="bg-card border border-border rounded-xl p-6">
+                  <div className="flex justify-between items-center mb-6">
+                    <div className="text-sm text-muted-foreground">
+                      {new Date(match.kickoffUtc).toLocaleString()}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {live && (
+                        <div className="flex items-center gap-1 text-xs bg-primary/20 text-primary px-2 py-1 rounded font-bold">
+                          <Zap size={11} /> EN DIRECT
+                        </div>
+                      )}
+                      <div className="text-xs bg-primary/20 text-primary px-2 py-1 rounded uppercase font-bold tracking-wider">
+                        {match.stage}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-xs bg-primary/20 text-primary px-2 py-1 rounded uppercase font-bold tracking-wider">
-                    {match.stage}
-                  </div>
-                </div>
 
-                <div className="flex items-center justify-between mb-8">
-                  <div className="flex-1 text-center">
-                    <div className="text-4xl mb-2">{match.homeFlag || "🏳️"}</div>
-                    <div className="font-bold">{match.homeTeam}</div>
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="flex-1 text-center">
+                      <div className="text-4xl mb-2">{match.homeFlag || "🏳️"}</div>
+                      <div className="font-bold">{match.homeTeam}</div>
+                    </div>
+                    <div className="px-4 font-display text-2xl text-muted-foreground">
+                      {live ? (
+                        <span className="text-primary">
+                          {live.homeScore} – {live.awayScore}
+                        </span>
+                      ) : (
+                        "VS"
+                      )}
+                    </div>
+                    <div className="flex-1 text-center">
+                      <div className="text-4xl mb-2">{match.awayFlag || "🏳️"}</div>
+                      <div className="font-bold">{match.awayTeam}</div>
+                    </div>
                   </div>
-                  <div className="px-4 font-display text-2xl text-muted-foreground">VS</div>
-                  <div className="flex-1 text-center">
-                    <div className="text-4xl mb-2">{match.awayFlag || "🏳️"}</div>
-                    <div className="font-bold">{match.awayTeam}</div>
-                  </div>
-                </div>
 
-                {isSignedIn ? (
-                  <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handlePredict(match.id, "home")}
-                      disabled={createPrediction.isPending}
-                      className="bg-white/5 hover:bg-primary/20 hover:text-primary hover:border-primary/50 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
-                    >
-                      1
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handlePredict(match.id, "draw")}
-                      disabled={createPrediction.isPending}
-                      className="bg-white/5 hover:bg-white/20 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
-                    >
-                      N
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handlePredict(match.id, "away")}
-                      disabled={createPrediction.isPending}
-                      className="bg-white/5 hover:bg-primary/20 hover:text-primary hover:border-primary/50 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
-                    >
-                      2
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground border border-border rounded-lg bg-white/5">
-                    <Lock size={14} />
-                    <a href="/sign-in" className="text-primary hover:underline">{t("predictions.login_to_predict")}</a>
-                  </div>
-                )}
-              </div>
-            ))
+                  {isSignedIn ? (
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handlePredict(match.id, "home")}
+                        disabled={createPrediction.isPending}
+                        className="bg-white/5 hover:bg-primary/20 hover:text-primary hover:border-primary/50 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
+                      >
+                        1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePredict(match.id, "draw")}
+                        disabled={createPrediction.isPending}
+                        className="bg-white/5 hover:bg-white/20 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
+                      >
+                        N
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePredict(match.id, "away")}
+                        disabled={createPrediction.isPending}
+                        className="bg-white/5 hover:bg-primary/20 hover:text-primary hover:border-primary/50 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
+                      >
+                        2
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground border border-border rounded-lg bg-white/5">
+                      <Lock size={14} />
+                      <a href="/sign-in" className="text-primary hover:underline">{t("predictions.login_to_predict")}</a>
+                    </div>
+                  )}
+                </div>
+              );
+            })
           )}
         </div>
 

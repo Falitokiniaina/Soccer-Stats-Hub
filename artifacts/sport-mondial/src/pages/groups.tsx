@@ -1,6 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { useGetGroupStandings } from "@workspace/api-client-react";
 import { getFlagImageUrl } from "@/lib/countryFlags";
+import { useMatchSocket, type MatchResultEvent } from "@/hooks/useMatchSocket";
+import { useCallback, useState } from "react";
+import { Zap } from "lucide-react";
 
 interface TeamFlagProps {
   teamName: string;
@@ -32,13 +35,36 @@ function TeamFlag({ teamName, emoji, size = 24 }: TeamFlagProps) {
 
 export default function Groups() {
   const { t } = useTranslation();
-  const { data: groups, isLoading } = useGetGroupStandings();
+  const { data: groups, isLoading, refetch } = useGetGroupStandings();
+  const [liveFlash, setLiveFlash] = useState<MatchResultEvent | null>(null);
+
+  const handleMatchResult = useCallback((event: MatchResultEvent) => {
+    setLiveFlash(event);
+    refetch();
+    setTimeout(() => setLiveFlash(null), 8000);
+  }, [refetch]);
+
+  useMatchSocket(handleMatchResult);
 
   return (
     <div className="container mx-auto px-4 sm:px-6 py-20 sm:py-24 min-h-screen">
       <h1 className="text-3xl sm:text-4xl font-display text-foreground mb-8">
         {t("nav.groups")} &amp; Bracket
       </h1>
+
+      {liveFlash && (
+        <div className="mb-6 flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-xl px-5 py-3">
+          <Zap className="text-primary shrink-0 animate-pulse" size={18} />
+          <span className="font-bold text-primary text-sm">RÉSULTAT EN DIRECT</span>
+          <span className="text-foreground text-sm font-medium">
+            {liveFlash.homeTeam}{" "}
+            <span className="font-display text-primary mx-1">
+              {liveFlash.homeScore} – {liveFlash.awayScore}
+            </span>{" "}
+            {liveFlash.awayTeam} — classements mis à jour
+          </span>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>

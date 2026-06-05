@@ -3,6 +3,7 @@ import { db } from "@workspace/db";
 import { matchesTable } from "@workspace/db";
 import { eq, and, gte, sql } from "drizzle-orm";
 import { logger } from "../lib/logger";
+import { finalizeMatch } from "../lib/matchFinalization";
 
 const router = Router();
 
@@ -133,10 +134,26 @@ async function syncLiveScores(): Promise<void> {
     });
 
     if (candidates.length === 1) {
+      const dbMatch = candidates[0];
+      const wasFinished = dbMatch.status === "finished";
+      const becomesFinished = status === "finished" && homeScore !== null && awayScore !== null;
+
       await db
         .update(matchesTable)
         .set({ homeScore, awayScore, status })
-        .where(eq(matchesTable.id, candidates[0].id));
+        .where(eq(matchesTable.id, dbMatch.id));
+
+      if (!wasFinished && becomesFinished) {
+        finalizeMatch({
+          id: dbMatch.id,
+          homeTeam: dbMatch.homeTeam,
+          awayTeam: dbMatch.awayTeam,
+          homeScore: homeScore as number,
+          awayScore: awayScore as number,
+        }).catch((err) =>
+          logger.error({ err, matchId: dbMatch.id }, "syncLiveScores: finalizeMatch failed"),
+        );
+      }
     } else if (candidates.length > 1) {
       logger.warn(
         { homeTeamName, awayTeamName, candidates: candidates.map((c) => c.id) },

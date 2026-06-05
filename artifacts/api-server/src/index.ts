@@ -5,6 +5,7 @@ import app from "./app";
 import { logger } from "./lib/logger";
 import { db } from "@workspace/db";
 import { chatMessagesTable } from "@workspace/db";
+import { setIo } from "./socket";
 
 const rawPort = process.env["PORT"];
 
@@ -24,6 +25,8 @@ const io = new SocketIOServer(httpServer, {
   cors: { origin: "*", methods: ["GET", "POST"] },
   path: "/ws/socket.io",
 });
+
+setIo(io);
 
 interface SocketData {
   userId: string | null;

@@ -1,8 +1,9 @@
 import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
-import { usersTable, predictionsTable, affiliateClicksTable, donationConfigTable } from "@workspace/db";
+import { usersTable, predictionsTable, affiliateClicksTable, donationConfigTable, matchesTable } from "@workspace/db";
 import { eq, sql, desc, and } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/requireAuth";
+import { finalizeMatch } from "../lib/matchFinalization";
 
 const router = Router();
 
@@ -146,6 +147,91 @@ router.patch("/admin/donation-config", requireAdmin, async (req: Request, res: R
     res.json(updated);
   } catch (e) {
     res.status(500).json({ error: "Failed to update donation config" });
+  }
+});
+
+router.get("/admin/matches", requireAdmin, async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const matches = await db.select().from(matchesTable).orderBy(matchesTable.kickoffUtc);
+    res.json(matches.map(m => ({
+      id: m.id,
+      homeTeam: m.homeTeam,
+      awayTeam: m.awayTeam,
+      homeFlag: m.homeFlag,
+      awayFlag: m.awayFlag,
+      group: m.group,
+      stage: m.stage,
+      kickoffUtc: m.kickoffUtc.toISOString(),
+      homeScore: m.homeScore,
+      awayScore: m.awayScore,
+      status: m.status,
+    })));
+  } catch (e) {
+    res.status(500).json({ error: "Failed to fetch matches" });
+  }
+});
+
+router.patch("/admin/matches/:id", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  try {
+    const matchId = parseInt(String(req.params.id));
+    if (!matchId) {
+      res.status(400).json({ error: "Invalid match id" });
+      return;
+    }
+
+    const { homeScore, awayScore, status } = req.body as {
+      homeScore?: number;
+      awayScore?: number;
+      status?: string;
+    };
+
+    const validStatuses = ["scheduled", "live", "finished", "postponed"];
+    if (status && !validStatuses.includes(status)) {
+      res.status(400).json({ error: `status must be one of: ${validStatuses.join(", ")}` });
+      return;
+    }
+
+    const updateData: Record<string, unknown> = {};
+    if (homeScore !== undefined) updateData.homeScore = homeScore;
+    if (awayScore !== undefined) updateData.awayScore = awayScore;
+    if (status !== undefined) updateData.status = status;
+
+    const [match] = await db
+      .update(matchesTable)
+      .set(updateData)
+      .where(eq(matchesTable.id, matchId))
+      .returning();
+
+    if (!match) {
+      res.status(404).json({ error: "Match not found" });
+      return;
+    }
+
+    if (
+      match.status === "finished" &&
+      match.homeScore !== null &&
+      match.awayScore !== null
+    ) {
+      await finalizeMatch({
+        id: matchId,
+        homeTeam: match.homeTeam,
+        awayTeam: match.awayTeam,
+        homeScore: match.homeScore,
+        awayScore: match.awayScore,
+      });
+    }
+
+    res.json({
+      id: match.id,
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      homeScore: match.homeScore,
+      awayScore: match.awayScore,
+      status: match.status,
+      kickoffUtc: match.kickoffUtc.toISOString(),
+    });
+  } catch (e) {
+    res.status(500).json({ error: "Failed to update match" });
   }
 });
 
