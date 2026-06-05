@@ -105,21 +105,31 @@ const queryClient = new QueryClient({
 
 function ProtectedAdminRoute() {
   const { isSignedIn, isLoaded } = useAuth();
-  const [adminStatus, setAdminStatus] = useState<"loading" | "ok" | "forbidden">("loading");
+  const [adminStatus, setAdminStatus] = useState<"loading" | "ok" | "forbidden" | "error">("loading");
 
   useEffect(() => {
     if (!isLoaded || !isSignedIn) return;
     let cancelled = false;
     (async () => {
-      try {
-        // Use cookies only (no Bearer token) — Clerk dev mode uses __session cookie
-        const r = await fetch("/api/admin/stats", {
-          credentials: "include",
-        });
-        if (!cancelled) setAdminStatus(r.ok ? "ok" : "forbidden");
-      } catch {
-        if (!cancelled) setAdminStatus("forbidden");
+      // Cookie-based auth (Clerk __session). On a cold reload the session cookie
+      // may still be refreshing, yielding a transient 401 — retry those a few
+      // times. A 403 is a real "not an admin" verdict, so conclude immediately.
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          const r = await fetch("/api/admin/stats", { credentials: "include" });
+          if (cancelled) return;
+          if (r.ok) { setAdminStatus("ok"); return; }
+          if (r.status === 403) { setAdminStatus("forbidden"); return; }
+          // 401 or 5xx: transient — fall through to retry
+        } catch {
+          if (cancelled) return;
+          // network failure — fall through to retry
+        }
+        await new Promise((resolve) => setTimeout(resolve, 600));
       }
+      // Retries exhausted without a definitive 403: this is a transient
+      // session/service problem, not an authorization denial.
+      if (!cancelled) setAdminStatus("error");
     })();
     return () => { cancelled = true; };
   }, [isLoaded, isSignedIn]);
@@ -139,6 +149,20 @@ function ProtectedAdminRoute() {
       <div className="min-h-screen flex items-center justify-center flex-col gap-4">
         <p className="text-destructive text-xl font-bold">Accès refusé</p>
         <p className="text-muted-foreground text-sm">Vous n'avez pas les droits administrateur.</p>
+      </div>
+    );
+  }
+  if (adminStatus === "error") {
+    return (
+      <div className="min-h-screen flex items-center justify-center flex-col gap-4">
+        <p className="text-xl font-bold">Problème de connexion</p>
+        <p className="text-muted-foreground text-sm">Impossible de vérifier vos droits pour le moment. Veuillez réessayer.</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+        >
+          Réessayer
+        </button>
       </div>
     );
   }
