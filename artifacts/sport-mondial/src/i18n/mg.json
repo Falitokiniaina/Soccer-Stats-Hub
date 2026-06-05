@@ -220,6 +220,12 @@
     "testimonials_hint": "iray isaky ny andalana",
     "testimonials_format": "Format: lahatsoratra — Mpanoratra, Andraikitra",
     "edit": "Hanova",
-    "save": "Voatahiry"
+    "save": "Voatahiry",
+    "checking_access": "Manamarina ny zo...",
+    "access_denied": "Tsy mahazo miditra",
+    "access_denied_hint": "Tsy manana zo mpitantana ianao.",
+    "connection_problem": "Olana amin'ny fifandraisana",
+    "connection_problem_hint": "Tsy afaka manamarina ny zonao izao. Andramo indray azafady.",
+    "retry": "Andramo indray"
   }
 }

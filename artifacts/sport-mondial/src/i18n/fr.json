@@ -220,6 +220,12 @@
     "testimonials_hint": "un par ligne",
     "testimonials_format": "Format : texte du témoignage — Auteur, Rôle",
     "edit": "Modifier",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "checking_access": "Vérification des droits...",
+    "access_denied": "Accès refusé",
+    "access_denied_hint": "Vous n'avez pas les droits administrateur.",
+    "connection_problem": "Problème de connexion",
+    "connection_problem_hint": "Impossible de vérifier vos droits pour le moment. Veuillez réessayer.",
+    "retry": "Réessayer"
   }
 }

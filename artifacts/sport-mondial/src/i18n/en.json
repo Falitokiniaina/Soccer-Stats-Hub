@@ -220,6 +220,12 @@
     "testimonials_hint": "one per line",
     "testimonials_format": "Format: testimonial text — Author, Role",
     "edit": "Edit",
-    "save": "Save"
+    "save": "Save",
+    "checking_access": "Checking permissions...",
+    "access_denied": "Access denied",
+    "access_denied_hint": "You do not have administrator privileges.",
+    "connection_problem": "Connection problem",
+    "connection_problem_hint": "Unable to verify your permissions right now. Please try again.",
+    "retry": "Try again"
   }
 }

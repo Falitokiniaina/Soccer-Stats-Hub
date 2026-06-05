@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { ClerkProvider, SignIn, SignUp, Show, useClerk, useAuth } from "@clerk/react";
 import { publishableKeyFromHost } from "@clerk/react/internal";
 import { shadcn } from "@clerk/themes";
+import { useTranslation } from "react-i18next";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/Navbar";
@@ -104,6 +105,7 @@ const queryClient = new QueryClient({
 });
 
 function ProtectedAdminRoute() {
+  const { t } = useTranslation();
   const { isSignedIn, isLoaded } = useAuth();
   const [adminStatus, setAdminStatus] = useState<"loading" | "ok" | "forbidden" | "error">("loading");
 
@@ -137,7 +139,7 @@ function ProtectedAdminRoute() {
   if (!isLoaded || (isSignedIn && adminStatus === "loading")) {
     return (
       <div className="min-h-screen flex items-center justify-center text-muted-foreground">
-        Vérification des droits...
+        {t("admin.checking_access")}
       </div>
     );
   }
@@ -147,21 +149,21 @@ function ProtectedAdminRoute() {
   if (adminStatus === "forbidden") {
     return (
       <div className="min-h-screen flex items-center justify-center flex-col gap-4">
-        <p className="text-destructive text-xl font-bold">Accès refusé</p>
-        <p className="text-muted-foreground text-sm">Vous n'avez pas les droits administrateur.</p>
+        <p className="text-destructive text-xl font-bold">{t("admin.access_denied")}</p>
+        <p className="text-muted-foreground text-sm">{t("admin.access_denied_hint")}</p>
       </div>
     );
   }
   if (adminStatus === "error") {
     return (
       <div className="min-h-screen flex items-center justify-center flex-col gap-4">
-        <p className="text-xl font-bold">Problème de connexion</p>
-        <p className="text-muted-foreground text-sm">Impossible de vérifier vos droits pour le moment. Veuillez réessayer.</p>
+        <p className="text-xl font-bold">{t("admin.connection_problem")}</p>
+        <p className="text-muted-foreground text-sm">{t("admin.connection_problem_hint")}</p>
         <button
           onClick={() => window.location.reload()}
           className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
         >
-          Réessayer
+          {t("admin.retry")}
         </button>
       </div>
     );

@@ -1,5 +1,6 @@
 - [Sport Pour Tous FIFA 2026 Architecture](sport-mondial-architecture.md) — full-stack multilingual sports platform key decisions and tech stack
-- [Theme system](theme-system.md) — light (pastel) = default; .dark class on documentElement; stored in localStorage key sport-pour-tous-theme; inline script in index.html prevents FOUC
-- [Flag images](flag-images.md) — flagcdn.com/w{size}/{iso2}.png used for team flags; mapping in src/lib/countryFlags.ts; emoji fallback on img error
+- Theme system — light (pastel) = default; .dark class on documentElement; stored in localStorage key sport-pour-tous-theme; inline script in index.html prevents FOUC
+- Flag images — flagcdn.com/w{size}/{iso2}.png used for team flags; mapping in src/lib/countryFlags.ts; emoji fallback on img error
+- i18n: react-i18next; resources in artifacts/sport-mondial/src/i18n/{fr,en,mg}.json; lang in localStorage key sport_lang (default fr); all user-facing strings must use t() keys in all 3 locales
 - [Expo Mobile Clerk Setup](expo-clerk-setup.md) — Clerk for Expo requires specific SDK 54 version pins and dev script env var injection
 - [Clerk @clerk/express auth](clerk-express-auth.md) — req.auth is a FUNCTION in v2.x; must use getAuth(req); admin = userId in ADMIN_CLERK_USER_IDS; web cold-reload 401 is transient (retry, 403 is real)
