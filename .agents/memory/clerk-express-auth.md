@@ -33,3 +33,15 @@ With cookie-based Clerk auth, an admin/auth-gated fetch fired immediately on a c
 **Rule:** gate logic must distinguish them — retry a few times on 401, conclude "forbidden" only on 403. Treating any non-ok as forbidden flashes a false "Accès refusé" to legitimate admins on reload.
 
 **Admin authorization model:** `requireAdmin` checks `getAuth(req).userId` against the comma-separated secret `ADMIN_CLERK_USER_IDS`. That secret must contain the admin's Clerk user id (`user_...`). Secrets can't be set by the agent — request from the user.
+
+# Dev vs Prod Clerk instances have SEPARATE user stores
+
+Replit-managed Clerk auto-swaps `pk_test`/`sk_test` → live keys on publish, but Production is an **isolated environment with its own user store**. The same human gets a **different `user_...` id** in dev vs prod.
+
+**Consequence:** `ADMIN_CLERK_USER_IDS` populated with a dev user id will NOT grant admin on the published site. After first login to the live site, get the user's **production** Clerk id and update the secret (it serves both environments, comma-separated). Symptom of forgetting: admin works in dev, returns 403 in prod for the same person.
+
+# Lazy user sync into local DB (no webhook)
+
+There is no Clerk webhook syncing users into the local `users` table. Users are synced **lazily** inside `requireAuth`/`requireAdmin` via `ensureUserSynced(userId)`: update-first (refreshes `lastLoginAt`, single round trip for existing users); if no row updated, fetch the profile from `clerkClient.users.getUser()` once and `insert(...).onConflictDoNothing()`. Wrapped in try/catch so a sync failure never blocks the request.
+
+**Why:** before this, nothing ever inserted into `users`, so the table stayed empty after login → admin dashboard showed 0 users and `/user/profile` 404'd. **How to apply:** any code that assumes a `users` row exists for an authed user is safe only on endpoints behind `requireAuth`/`requireAdmin`; predictions have no FK to `users`, so they can exist without a user row.

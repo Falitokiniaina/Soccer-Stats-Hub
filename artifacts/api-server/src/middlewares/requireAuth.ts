@@ -1,5 +1,7 @@
 import { type Request, type Response, type NextFunction } from "express";
-import { getAuth as clerkGetAuth } from "@clerk/express";
+import { getAuth as clerkGetAuth, clerkClient } from "@clerk/express";
+import { db, usersTable } from "@workspace/db";
+import { eq, sql } from "drizzle-orm";
 
 interface ClerkAuth {
   userId: string | null;
@@ -15,16 +17,62 @@ function getAuth(req: Request): ClerkAuth | null {
   }
 }
 
-export function requireAuth(req: Request, res: Response, next: NextFunction): void {
+// Ensure the authenticated Clerk user exists in our local users table.
+// Cheap path: existing user only gets lastLoginAt refreshed (no Clerk fetch).
+// New user: fetch full profile from Clerk once, then insert.
+async function ensureUserSynced(userId: string): Promise<void> {
+  try {
+    // Update-first: existing users cost a single round trip. If no row was
+    // updated, the user is new and we fetch their profile from Clerk once.
+    const updated = await db
+      .update(usersTable)
+      .set({ lastLoginAt: sql`now()` })
+      .where(eq(usersTable.id, userId))
+      .returning({ id: usersTable.id });
+
+    if (updated.length > 0) return;
+
+    const cu = await clerkClient.users.getUser(userId);
+    const email =
+      cu.primaryEmailAddress?.emailAddress ??
+      cu.emailAddresses?.[0]?.emailAddress ??
+      null;
+    const fullName = [cu.firstName, cu.lastName].filter(Boolean).join(" ").trim();
+    const displayName =
+      fullName ||
+      cu.username ||
+      (email ? email.split("@")[0] : "") ||
+      "Joueur";
+    const provider = cu.externalAccounts?.[0]?.provider?.replace(/^oauth_/, "") ?? "email";
+
+    await db
+      .insert(usersTable)
+      .values({
+        id: userId,
+        displayName,
+        email,
+        avatarUrl: cu.imageUrl ?? null,
+        provider,
+        lastLoginAt: sql`now()` as unknown as Date,
+      })
+      .onConflictDoNothing();
+  } catch (err) {
+    // Never block the request on a sync failure.
+    console.error("ensureUserSynced failed", err);
+  }
+}
+
+export async function requireAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
   const auth = getAuth(req);
   if (!auth?.userId) {
     res.status(401).json({ error: "Authentication required" });
     return;
   }
+  await ensureUserSynced(auth.userId);
   next();
 }
 
-export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
+export async function requireAdmin(req: Request, res: Response, next: NextFunction): Promise<void> {
   const auth = getAuth(req);
   if (!auth?.userId) {
     res.status(401).json({ error: "Authentication required" });
@@ -41,6 +89,7 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction): v
     return;
   }
 
+  await ensureUserSynced(auth.userId);
   next();
 }
 
