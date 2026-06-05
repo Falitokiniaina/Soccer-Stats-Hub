@@ -104,7 +104,7 @@ const queryClient = new QueryClient({
 });
 
 function ProtectedAdminRoute() {
-  const { isSignedIn, isLoaded, getToken } = useAuth();
+  const { isSignedIn, isLoaded } = useAuth();
   const [adminStatus, setAdminStatus] = useState<"loading" | "ok" | "forbidden">("loading");
 
   useEffect(() => {
@@ -112,9 +112,8 @@ function ProtectedAdminRoute() {
     let cancelled = false;
     (async () => {
       try {
-        const token = await getToken();
+        // Use cookies only (no Bearer token) — Clerk dev mode uses __session cookie
         const r = await fetch("/api/admin/stats", {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
           credentials: "include",
         });
         if (!cancelled) setAdminStatus(r.ok ? "ok" : "forbidden");
@@ -123,7 +122,7 @@ function ProtectedAdminRoute() {
       }
     })();
     return () => { cancelled = true; };
-  }, [isLoaded, isSignedIn, getToken]);
+  }, [isLoaded, isSignedIn]);
 
   if (!isLoaded || (isSignedIn && adminStatus === "loading")) {
     return (

@@ -19,6 +19,13 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
 }
 
 export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
+  // In development, ALLOW_ALL_ADMINS_IN_DEV bypasses both auth and admin-ID checks
+  const devOverride = process.env.NODE_ENV !== "production" && process.env.ALLOW_ALL_ADMINS_IN_DEV === "true";
+  if (devOverride) {
+    next();
+    return;
+  }
+
   const auth = getAuth(req);
   if (!auth?.userId) {
     res.status(401).json({ error: "Authentication required" });
@@ -30,12 +37,9 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction): v
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const devOverride = process.env.NODE_ENV !== "production" && process.env.ALLOW_ALL_ADMINS_IN_DEV === "true";
-  if (!devOverride) {
-    if (adminIds.length === 0 || !adminIds.includes(auth.userId)) {
-      res.status(403).json({ error: "Admin access required" });
-      return;
-    }
+  if (adminIds.length === 0 || !adminIds.includes(auth.userId)) {
+    res.status(403).json({ error: "Admin access required" });
+    return;
   }
 
   next();
