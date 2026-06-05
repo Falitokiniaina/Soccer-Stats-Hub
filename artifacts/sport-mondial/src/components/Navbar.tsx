@@ -27,25 +27,28 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-md shadow-sm">
-      <div className="container mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div className="container-responsive h-16 sm:h-20 flex items-center justify-between gap-4">
 
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="font-display text-lg sm:text-2xl tracking-wider text-primary">
-            SPORT POUR TOUS
+        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary flex items-center justify-center text-primary-foreground font-display text-xl sm:text-2xl rounded-sm transform -rotate-3 group-hover:rotate-0 transition-transform">
+            SPT
+          </div>
+          <span className="font-display text-xl sm:text-3xl tracking-wide text-foreground">
+            SPORT <span className="text-muted-foreground">POUR TOUS</span>
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-4 lg:gap-5 flex-1 justify-end">
+        <div className="hidden lg:flex items-center gap-6 flex-1 justify-end">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary whitespace-nowrap",
-                location === link.href ? "text-primary" : "text-muted-foreground",
-                link.highlight && "text-secondary hover:text-secondary font-bold"
+                "text-sm font-bold uppercase tracking-widest transition-colors whitespace-nowrap",
+                location === link.href ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                link.highlight && "text-secondary hover:text-secondary border-b-2 border-secondary pb-1"
               )}
             >
               {link.label}
@@ -55,32 +58,32 @@ export function Navbar() {
           {isLoaded && (
             <>
               <Show when="signed-out">
-                <div className="flex items-center gap-2 ml-1 shrink-0">
-                  <Link href="/sign-in" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap">
+                <div className="flex items-center gap-4 ml-4 pl-4 border-l border-border shrink-0">
+                  <Link href="/sign-in" className="text-sm font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
                     {t("nav.signin", { defaultValue: "Connexion" })}
                   </Link>
-                  <Link href="/sign-up" className="text-sm font-semibold bg-primary text-primary-foreground px-3 py-1.5 rounded-md hover:opacity-90 transition-opacity whitespace-nowrap">
+                  <Link href="/sign-up" className="text-sm font-bold uppercase tracking-widest bg-foreground text-background px-4 py-2 hover:bg-foreground/90 transition-colors whitespace-nowrap">
                     {t("nav.signup", { defaultValue: "Inscription" })}
                   </Link>
                 </div>
               </Show>
               <Show when="signed-in">
-                <div className="flex items-center gap-2 ml-1 shrink-0">
-                  <Link href="/profile" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                <div className="flex items-center gap-4 ml-4 pl-4 border-l border-border shrink-0">
+                  <Link href="/profile" className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">
                     {user?.imageUrl ? (
-                      <img src={user.imageUrl} alt={user.fullName ?? ""} className="w-7 h-7 rounded-full border border-primary/40" />
+                      <img src={user.imageUrl} alt={user.fullName ?? ""} className="w-8 h-8 rounded-sm border border-border" />
                     ) : (
-                      <User size={18} className="text-primary" />
+                      <User size={20} />
                     )}
-                    <span className="hidden lg:inline">{user?.firstName ?? t("nav.profile", { defaultValue: "Profil" })}</span>
+                    <span className="hidden xl:inline">{user?.firstName ?? t("nav.profile", { defaultValue: "Profil" })}</span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => signOut({ redirectUrl: basePath || "/" })}
-                    className="text-muted-foreground hover:text-red-500 transition-colors"
+                    className="text-muted-foreground hover:text-destructive transition-colors"
                     title={t("nav.signout", { defaultValue: "Déconnexion" })}
                   >
-                    <LogOut size={16} />
+                    <LogOut size={20} />
                   </button>
                 </div>
               </Show>
@@ -88,43 +91,42 @@ export function Navbar() {
           )}
 
           {/* Always-visible: theme + language */}
-          <div className="flex items-center gap-2 ml-1 shrink-0">
+          <div className="flex items-center gap-2 ml-4 pl-4 border-l border-border shrink-0">
             <ThemeToggle />
             <LanguageSwitcher />
           </div>
         </div>
 
         {/* Mobile: always-visible controls */}
-        <div className="flex md:hidden items-center gap-1.5 shrink-0">
-          {/* Language + theme always visible on mobile */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
           <LanguageSwitcher />
           <ThemeToggle />
           <button
             type="button"
-            className="w-9 h-9 flex items-center justify-center text-foreground rounded-lg hover:bg-muted/50 transition-colors"
+            className="w-10 h-10 flex items-center justify-center text-foreground rounded-none border border-border hover:bg-muted transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Menu"
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
       {/* Mobile dropdown menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-border bg-background/98 backdrop-blur-xl">
-          <div className="flex flex-col p-4 gap-2">
+        <div className="lg:hidden border-t border-border bg-background">
+          <div className="flex flex-col p-6 gap-6">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                  "text-base font-medium py-2 px-3 rounded-lg transition-colors",
+                  "text-2xl font-display uppercase tracking-wide transition-colors",
                   location === link.href
-                    ? "text-primary bg-primary/8"
-                    : "text-foreground hover:bg-muted/50",
-                  link.highlight && "text-secondary font-bold"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary",
+                  link.highlight && "text-secondary"
                 )}
               >
                 {link.label}
@@ -132,39 +134,41 @@ export function Navbar() {
             ))}
 
             {isLoaded && (
-              <div className="flex gap-3 border-t border-border pt-3 mt-1">
+              <div className="flex flex-col gap-4 border-t border-border pt-6 mt-2">
                 <Show when="signed-out">
                   <Link
                     href="/sign-in"
                     onClick={() => setIsOpen(false)}
-                    className="flex-1 text-center border border-primary/40 text-primary py-2 rounded-md text-sm font-medium"
+                    className="w-full text-center border border-border text-foreground py-3 font-bold uppercase tracking-widest text-sm"
                   >
                     Connexion
                   </Link>
                   <Link
                     href="/sign-up"
                     onClick={() => setIsOpen(false)}
-                    className="flex-1 text-center bg-primary text-primary-foreground py-2 rounded-md text-sm font-semibold"
+                    className="w-full text-center bg-foreground text-background py-3 font-bold uppercase tracking-widest text-sm"
                   >
                     Inscription
                   </Link>
                 </Show>
                 <Show when="signed-in">
-                  <Link
-                    href="/profile"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
-                  >
-                    <User size={16} />
-                    {user?.firstName ?? "Profil"}
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => { signOut({ redirectUrl: basePath || "/" }); setIsOpen(false); }}
-                    className="text-sm text-red-500 ml-auto"
-                  >
-                    Déconnexion
-                  </button>
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href="/profile"
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 text-lg font-bold uppercase tracking-widest text-foreground hover:text-primary"
+                    >
+                      <User size={24} />
+                      {user?.firstName ?? "Profil"}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => { signOut({ redirectUrl: basePath || "/" }); setIsOpen(false); }}
+                      className="text-destructive font-bold uppercase tracking-widest text-sm"
+                    >
+                      Déconnexion
+                    </button>
+                  </div>
                 </Show>
               </div>
             )}

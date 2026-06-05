@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { getListNewsQueryKey } from "@workspace/api-client-react";
 import { FaShareAlt, FaSync } from "react-icons/fa";
 import { useToast } from "@/hooks/use-toast";
+import { ArrowRight } from "lucide-react";
 
 const CATEGORIES = ["Tout", "Football", "Rugby", "Basketball", "Athletics", "Water", "Air", "Madagascar", "Africa"];
 
@@ -32,7 +33,7 @@ export default function News() {
 
   const { toast } = useToast();
 
-  // Breaking news toast: fire when a genuinely new article appears after first load
+  // Breaking news toast
   useEffect(() => {
     if (!news || news.length === 0) return;
     if (isFirstLoad.current) {
@@ -65,90 +66,104 @@ export default function News() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16 min-h-screen">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-4xl font-display text-white">{t("nav.news")}</h1>
-        <button
-          onClick={handleRefresh}
-          disabled={isRefreshing}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border hover:border-primary/50 text-sm font-medium text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
-        >
-          <FaSync size={12} className={isRefreshing ? "animate-spin" : ""} />
-          {t("news.refresh")}
-        </button>
+    <div className="bg-grain min-h-screen">
+      <div className="relative pt-32 pb-16 bg-foreground text-background mb-12">
+        <div className="absolute inset-0 z-0">
+          <img src="/images/photos/match-action.jpg" alt="Match action" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent"></div>
+        </div>
+        <div className="container-responsive lg:pl-16! relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b-4 border-primary pb-6">
+            <h1 className="text-5xl md:text-7xl font-display text-white text-shadow-md">
+              {t("nav.news")}
+            </h1>
+            <button
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold uppercase tracking-widest text-white transition-colors disabled:opacity-50"
+            >
+              <FaSync size={14} className={isRefreshing ? "animate-spin" : ""} />
+              {t("news.refresh")}
+            </button>
+          </div>
+
+          <div className="flex overflow-x-auto gap-3 pb-4 no-scrollbar">
+            {CATEGORIES.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setSport(cat === "Tout" ? "" : cat)}
+                className={`px-5 py-2 text-sm font-bold uppercase tracking-widest whitespace-nowrap transition-transform active:scale-95 ${
+                  (sport === cat) || (!sport && cat === "Tout")
+                    ? "bg-primary text-primary-foreground shadow-md"
+                    : "bg-background/10 border border-white/20 text-white/70 hover:text-white hover:border-white/50"
+                }`}
+              >
+                {cat === "Tout" ? t("news.filter_all") : cat}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="flex overflow-x-auto gap-2 mb-8 pb-2 no-scrollbar">
-        {CATEGORIES.map(cat => (
-          <button
-            key={cat}
-            onClick={() => setSport(cat === "Tout" ? "" : cat)}
-            className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-              (sport === cat) || (!sport && cat === "Tout")
-                ? "bg-primary text-primary-foreground shadow-[0_0_10px_rgba(57,255,20,0.4)]"
-                : "bg-card border border-border hover:border-primary/50 text-muted-foreground"
-            }`}
-          >
-            {cat === "Tout" ? t("news.filter_all") : cat}
-          </button>
-        ))}
-      </div>
-
-      {isLoading ? (
-        <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {news?.map((article, idx) => (
-            <div key={article.id} className="bg-card border border-border rounded-xl overflow-hidden group flex flex-col">
-              {article.imageUrl && (
-                <div className="relative aspect-video overflow-hidden">
-                  {idx === 0 && !sport && (
-                    <div className="absolute top-2 right-2 z-10 bg-secondary text-white text-xs font-bold px-2 py-1 rounded shadow-[0_0_10px_rgba(230,57,70,0.8)] animate-pulse">
-                      {t("news.breaking")}
-                    </div>
-                  )}
-                  <img 
-                    src={article.imageUrl} 
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                </div>
-              )}
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-primary uppercase tracking-wider">{article.sport}</span>
-                  <span className="text-xs text-muted-foreground">{new Date(article.publishedAt).toLocaleDateString()}</span>
-                </div>
-                <h3 className="text-xl font-display text-white mb-3 group-hover:text-primary transition-colors leading-tight">
-                  {article.title}
-                </h3>
-                <p className="text-sm text-muted-foreground line-clamp-3 mb-4 flex-1">
-                  {article.summary}
-                </p>
-                <div className="flex items-center justify-between pt-4 border-t border-border">
-                  <div className="flex items-center gap-2">
-                    {article.sourceLogoUrl && (
-                      <img src={article.sourceLogoUrl} alt={article.sourceName} className="w-5 h-5 object-contain" />
+      <div className="container-responsive lg:pl-16! pb-24">
+        {isLoading ? (
+          <div className="text-center py-16 text-muted-foreground font-display text-2xl animate-pulse">{t("common.loading")}</div>
+        ) : (
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+            {news?.map((article, idx) => (
+              <div key={article.id} className="bg-card border border-border group flex flex-col hover:-translate-y-1 transition-transform duration-300 shadow-md">
+                {article.imageUrl && (
+                  <div className="relative aspect-video overflow-hidden bg-muted border-b border-border">
+                    {idx === 0 && !sport && (
+                      <div className="absolute top-4 left-4 z-10 bg-secondary text-secondary-foreground text-xs font-bold uppercase tracking-widest px-3 py-1 shadow-lg animate-pulse">
+                        {t("news.breaking")}
+                      </div>
                     )}
-                    <span className="text-xs text-muted-foreground">{article.sourceName}</span>
+                    <img 
+                      src={article.imageUrl} 
+                      alt={article.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                    />
                   </div>
-                  <div className="flex gap-2">
-                    <button onClick={() => handleShare(article.url)} className="text-muted-foreground hover:text-primary transition-colors">
-                      <FaShareAlt size={14} />
-                    </button>
-                    <a href={article.url} target="_blank" rel="noreferrer" className="text-xs font-medium text-white hover:text-primary transition-colors">
-                      {t("news.read_more")}
-                    </a>
+                )}
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center justify-between mb-4 pb-4 border-b border-border/50">
+                    <span className="text-[10px] sm:text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-2 py-1">{article.sport}</span>
+                    <span className="text-xs font-serif text-muted-foreground italic">{new Date(article.publishedAt).toLocaleDateString()}</span>
+                  </div>
+                  <h3 className="text-2xl font-display text-foreground mb-4 group-hover:text-primary transition-colors leading-tight">
+                    {article.title}
+                  </h3>
+                  <p className="text-base text-muted-foreground font-serif line-clamp-3 mb-6 flex-1 leading-relaxed">
+                    {article.summary}
+                  </p>
+                  <div className="flex items-center justify-between pt-4 border-t border-border">
+                    <div className="flex items-center gap-3">
+                      {article.sourceLogoUrl && (
+                        <img src={article.sourceLogoUrl} alt={article.sourceName} className="w-5 h-5 object-contain grayscale opacity-70" />
+                      )}
+                      <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{article.sourceName}</span>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <button onClick={() => handleShare(article.url)} className="text-muted-foreground hover:text-primary transition-colors">
+                        <FaShareAlt size={16} />
+                      </button>
+                      <a href={article.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-foreground hover:text-primary transition-colors group-hover:underline">
+                        {t("news.read_more")} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-          {!news?.length && (
-            <div className="col-span-full text-center py-12 text-muted-foreground">{t("news.no_news")}</div>
-          )}
-        </div>
-      )}
+            ))}
+            {!news?.length && (
+              <div className="col-span-full text-center py-20 text-muted-foreground font-serif italic text-lg border border-dashed border-border bg-card">
+                {t("news.no_news")}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

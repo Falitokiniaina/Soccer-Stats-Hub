@@ -18,33 +18,42 @@ export function DonationBand() {
   };
 
   return (
-    <div className="w-full bg-gradient-to-r from-secondary/80 to-secondary border-y border-red-400/30 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent"></div>
-      <div className="container mx-auto px-4 py-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 text-white">
-        <div className="flex items-start gap-4">
-          <Heart className="w-10 h-10 fill-white/20 animate-pulse shrink-0" />
+    <div className="w-full relative overflow-hidden bg-foreground text-background">
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="/images/photos/celebration.jpg" 
+          alt="Celebration" 
+          className="w-full h-full object-cover opacity-30 grayscale mix-blend-luminosity"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/90 to-foreground/60"></div>
+      </div>
+      <div className="container-responsive py-10 sm:py-14 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-background">
+        <div className="flex items-start gap-5 max-w-2xl">
+          <div className="bg-secondary text-secondary-foreground p-3 rounded-none mt-1 shadow-lg transform -rotate-3">
+            <Heart className="w-8 h-8 fill-current" />
+          </div>
           <div>
-            <h2 className="text-2xl font-display uppercase tracking-wide drop-shadow-md">
+            <h2 className="text-3xl sm:text-4xl font-display uppercase tracking-wide text-white mb-2">
               {t("donation.headline")}
             </h2>
-            <p className="text-white/80 max-w-xl text-sm mt-1">
+            <p className="text-white/70 font-serif leading-relaxed text-sm sm:text-base">
               {t("donation.description")}
             </p>
           </div>
         </div>
         
-        <div className="flex flex-col items-center md:items-end gap-2 shrink-0">
-          <div className="text-center md:text-right">
-            <div className="text-xs font-medium text-white/70 uppercase tracking-wider">
+        <div className="flex flex-col items-center md:items-end gap-4 shrink-0 w-full md:w-auto">
+          <div className="text-center md:text-right bg-background/10 backdrop-blur-sm p-4 border border-white/10 w-full">
+            <div className="text-xs font-bold text-white/60 uppercase tracking-widest mb-1">
               {t("donation.counter_label")}
             </div>
-            <div className="text-3xl font-display text-primary drop-shadow-[0_0_10px_rgba(57,255,20,0.5)]">
+            <div className="text-4xl sm:text-5xl font-display text-primary drop-shadow-md">
               {config?.totalCollectedEuros?.toLocaleString() || "0"} €
             </div>
           </div>
           <Button 
             onClick={handleDonate}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-[0_0_15px_rgba(57,255,20,0.4)]"
+            className="w-full md:w-auto bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-wider h-12 px-8"
           >
             {t("donation.cta_wero")}
           </Button>

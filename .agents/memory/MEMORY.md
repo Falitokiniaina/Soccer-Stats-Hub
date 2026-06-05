@@ -4,3 +4,4 @@
 - i18n: react-i18next; resources in artifacts/sport-mondial/src/i18n/{fr,en,mg}.json; lang in localStorage key sport_lang (default fr); all user-facing strings must use t() keys in all 3 locales
 - [Expo Mobile Clerk Setup](expo-clerk-setup.md) — Clerk for Expo requires specific SDK 54 version pins and dev script env var injection
 - [Clerk @clerk/express auth](clerk-express-auth.md) — req.auth is a FUNCTION in v2.x; must use getAuth(req); admin = userId in ADMIN_CLERK_USER_IDS; web cold-reload 401 is transient (retry, 403 is real)
+- [Tailwind v4 custom-utility precedence](tailwind-v4-custom-utility-precedence.md) — custom @layer utilities classes beat plain generated utilities; use `!` suffix (e.g. `lg:pl-16!`) to override

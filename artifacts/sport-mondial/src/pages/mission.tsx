@@ -17,167 +17,152 @@ export default function Mission() {
   const { data: donationConfig } = useGetDonationConfig();
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-grain">
       {/* Hero */}
-      <header className="pt-24 pb-16 bg-sidebar border-b border-border relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1508344928928-7137b29de216?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-sidebar to-transparent" />
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <h1 className="text-5xl md:text-7xl font-display text-foreground mb-6">{t("mission.title")}</h1>
-          <p className="text-xl text-primary max-w-2xl mx-auto">{t("hero.mission_statement")}</p>
+      <header className="relative min-h-[60vh] flex flex-col justify-center items-center overflow-hidden bg-foreground pb-12 pt-32">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/images/photos/fans-flags.jpg" 
+            alt="Fans flags" 
+            className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/70 to-transparent" />
+        </div>
+        <div className="container-responsive relative z-10 text-center max-w-4xl mx-auto">
+          <div className="inline-flex items-center justify-center gap-2 text-primary font-bold uppercase tracking-widest text-sm mb-6 bg-primary/10 px-4 py-2">
+            <Globe size={16} /> Impact Global
+          </div>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display text-white mb-8 text-shadow-md leading-[0.9]">
+            {t("mission.title")}
+          </h1>
+          <p className="text-xl md:text-2xl text-white/80 font-serif leading-relaxed max-w-3xl mx-auto border-t border-b border-white/10 py-6">
+            {t("hero.mission_statement")}
+          </p>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-16 space-y-24">
+      <main className="container-responsive py-24 space-y-32">
 
         {/* Stats */}
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-card border border-border p-8 rounded-2xl text-center">
-            <Users className="w-12 h-12 text-primary mx-auto mb-4" />
-            <div className="text-4xl font-display text-foreground mb-2">10 000+</div>
-            <div className="text-muted-foreground uppercase tracking-wider text-sm">{t("mission.stat_members")}</div>
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto -mt-32 relative z-20">
+          <div className="bg-card border border-border p-8 text-center shadow-xl hover:-translate-y-2 transition-transform duration-500">
+            <Users className="w-10 h-10 text-primary mx-auto mb-6" />
+            <div className="text-5xl font-display text-foreground mb-2">10 000+</div>
+            <div className="text-muted-foreground uppercase tracking-widest text-xs font-bold">{t("mission.stat_members")}</div>
           </div>
-          <div className="bg-card border border-border p-8 rounded-2xl text-center">
-            <Trophy className="w-12 h-12 text-accent mx-auto mb-4" />
-            <div className="text-4xl font-display text-foreground mb-2">50 000+</div>
-            <div className="text-muted-foreground uppercase tracking-wider text-sm">{t("mission.stat_predictions")}</div>
+          <div className="bg-card border border-border p-8 text-center shadow-xl hover:-translate-y-2 transition-transform duration-500 delay-100">
+            <Trophy className="w-10 h-10 text-accent mx-auto mb-6" />
+            <div className="text-5xl font-display text-foreground mb-2">50 000+</div>
+            <div className="text-muted-foreground uppercase tracking-widest text-xs font-bold">{t("mission.stat_predictions")}</div>
           </div>
-          <div className="bg-card border border-secondary/30 p-8 rounded-2xl text-center bg-secondary/5">
-            <Heart className="w-12 h-12 text-secondary mx-auto mb-4" />
-            <div className="text-4xl font-display text-foreground mb-2">{(donationConfig?.totalCollectedEuros ?? 0).toLocaleString("fr-FR")} €</div>
-            <div className="text-secondary/80 uppercase tracking-wider text-sm">{t("mission.stat_donations")}</div>
+          <div className="bg-secondary text-secondary-foreground p-8 text-center shadow-xl hover:-translate-y-2 transition-transform duration-500 delay-200">
+            <Heart className="w-10 h-10 text-white/80 mx-auto mb-6" />
+            <div className="text-5xl font-display text-white mb-2">{(donationConfig?.totalCollectedEuros ?? 0).toLocaleString("fr-FR")} €</div>
+            <div className="text-white/80 uppercase tracking-widest text-xs font-bold">{t("mission.stat_donations")}</div>
           </div>
         </div>
 
         {/* Our Story */}
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-3xl font-display text-foreground mb-6 flex items-center gap-3">
-              <Globe className="text-primary" /> {t("mission.our_story")}
+        <div className="grid md:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+          <div className="order-2 md:order-1">
+            <div className="aspect-[4/5] relative bg-muted shadow-2xl">
+              <img
+                src="/images/photos/celebration-2.jpg"
+                className="object-cover w-full h-full absolute inset-0 grayscale-[20%]"
+                alt="Sports unity"
+              />
+              <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-primary/10 -z-10"></div>
+              <div className="absolute -top-6 -left-6 w-32 h-32 border-2 border-accent -z-10"></div>
+            </div>
+          </div>
+          <div className="order-1 md:order-2 space-y-6">
+            <h2 className="text-4xl sm:text-5xl font-display text-foreground flex items-center gap-4">
+              <span className="w-12 h-1 bg-primary inline-block"></span>
+              {t("mission.our_story")}
             </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-              {t("mission.our_story_p1")}
-            </p>
-            <p className="text-muted-foreground text-lg leading-relaxed">
-              {t("mission.our_story_p2")}
-            </p>
-          </div>
-          <div className="rounded-2xl overflow-hidden border border-border shadow-2xl relative aspect-video">
-            <img
-              src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80"
-              className="object-cover w-full h-full"
-              alt="Sports unity"
-            />
-          </div>
-        </div>
-
-        {/* Why sports matters */}
-        <div>
-          <h2 className="text-3xl font-display text-center text-foreground mb-12 flex items-center justify-center gap-3">
-            <Trophy className="text-accent" /> {t("mission.why_sports")}
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { icon: <Users className="w-8 h-8" />, title: t("mission.ws_community"), body: t("mission.ws_community_body") },
-              { icon: <School className="w-8 h-8" />, title: t("mission.ws_education"), body: t("mission.ws_education_body") },
-              { icon: <ShieldCheck className="w-8 h-8" />, title: t("mission.ws_health"), body: t("mission.ws_health_body") },
-            ].map((card) => (
-              <div key={card.title} className="bg-card border border-border rounded-2xl p-8 text-center">
-                <div className="text-primary mb-4 flex justify-center">{card.icon}</div>
-                <h3 className="text-xl font-display text-foreground mb-3">{card.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">{card.body}</p>
-              </div>
-            ))}
+            <div className="prose prose-lg dark:prose-invert font-serif text-muted-foreground">
+              <p className="text-xl leading-relaxed text-foreground">
+                {t("mission.our_story_p1")}
+              </p>
+              <p className="leading-relaxed">
+                {t("mission.our_story_p2")}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Madagascar cause */}
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="rounded-2xl overflow-hidden border border-border shadow-2xl relative aspect-video order-last md:order-first">
-            <img
-              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80"
-              className="object-cover w-full h-full"
-              alt="Hospital Madagascar"
-            />
-          </div>
-          <div>
-            <h2 className="text-3xl font-display text-foreground mb-6 flex items-center gap-3">
-              <Stethoscope className="text-secondary" /> {t("mission.madagascar_cause")}
+        <div className="grid md:grid-cols-2 gap-16 items-center max-w-6xl mx-auto bg-card border border-border p-8 sm:p-12 shadow-sm">
+          <div className="space-y-6">
+            <h2 className="text-4xl sm:text-5xl font-display text-foreground flex items-center gap-4">
+              <span className="w-12 h-1 bg-secondary inline-block"></span>
+              {t("mission.madagascar_cause")}
             </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-              {t("mission.madacause_p1")}
-            </p>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              {t("mission.madacause_p2")}
-            </p>
+            <div className="prose prose-lg dark:prose-invert font-serif text-muted-foreground">
+              <p className="leading-relaxed">
+                {t("mission.madacause_p1")}
+              </p>
+              <p className="leading-relaxed">
+                {t("mission.madacause_p2")}
+              </p>
+            </div>
             <Link
               to="/don"
-              className="inline-flex items-center gap-2 bg-secondary hover:bg-secondary/90 text-foreground font-bold px-8 py-3 rounded-full shadow-[0_0_20px_rgba(230,57,70,0.3)] hover:scale-105 transition-all"
+              className="inline-flex items-center gap-3 bg-secondary hover:bg-secondary/90 text-white font-bold px-8 py-4 uppercase tracking-widest text-sm transition-transform hover:-translate-y-1 shadow-lg"
             >
               <HandHeart size={18} /> {t("mission.cta_donate")}
             </Link>
           </div>
+          <div className="aspect-[4/3] relative bg-muted">
+            <img
+              src="/images/photos/kids-football-2.jpg"
+              className="object-cover w-full h-full absolute inset-0"
+              alt="Kids playing football"
+            />
+          </div>
         </div>
 
         {/* How donation helps */}
-        <div>
-          <h2 className="text-3xl font-display text-center text-foreground mb-12 flex items-center justify-center gap-3">
-            <HandHeart className="text-secondary" /> {t("mission.how_donation_helps")}
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-display text-foreground inline-flex flex-col items-center">
+              {t("mission.how_donation_helps")}
+              <span className="w-24 h-1 bg-accent mt-6"></span>
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { amount: "5€", impact: t("mission.impact_5") },
               { amount: "20€", impact: t("mission.impact_20") },
               { amount: "50€", impact: t("mission.impact_50") },
               { amount: "100€", impact: t("mission.impact_100") },
             ].map((item) => (
-              <div key={item.amount} className="bg-card border border-secondary/20 rounded-xl p-6 text-center hover:border-secondary/50 transition-colors">
-                <div className="text-4xl font-display text-secondary mb-3">{item.amount}</div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.impact}</p>
+              <div key={item.amount} className="bg-card border-t-4 border-t-secondary border-x border-b border-x-border border-b-border p-8 text-center shadow-sm hover:shadow-xl transition-shadow group">
+                <div className="text-5xl font-display text-foreground mb-4 group-hover:text-secondary transition-colors">{item.amount}</div>
+                <p className="text-sm text-muted-foreground font-serif leading-relaxed">{item.impact}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Partner associations */}
-        <div>
-          <h2 className="text-3xl font-display text-center text-foreground mb-12 flex items-center justify-center gap-3">
-            <Building2 className="text-primary" /> {t("mission.partners")}
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-display text-foreground inline-flex flex-col items-center">
+              {t("mission.partners")}
+              <span className="w-24 h-1 bg-primary mt-6"></span>
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {PARTNER_ASSOCIATIONS.map((p) => (
-              <div key={p.name} className="bg-card border border-border rounded-xl p-6 hover:border-primary/30 transition-colors flex gap-4 items-start">
-                <div className="text-4xl flex-shrink-0">{p.emoji}</div>
+              <div key={p.name} className="bg-card border border-border p-6 flex gap-5 items-center group hover:border-primary/50 transition-colors">
+                <div className="text-4xl flex-shrink-0 grayscale group-hover:grayscale-0 transition-all">{p.emoji}</div>
                 <div>
                   <div className="font-bold text-foreground mb-1">{p.name}</div>
-                  <div className="text-sm text-muted-foreground mb-2">{p.role}</div>
-                  <div className="text-xs text-primary/70">{p.country}</div>
+                  <div className="text-xs font-serif text-muted-foreground">{p.role}</div>
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Contact */}
-        <div className="max-w-2xl mx-auto bg-card border border-border rounded-2xl p-10 text-center">
-          <Mail className="w-12 h-12 text-primary mx-auto mb-6" />
-          <h2 className="text-3xl font-display text-foreground mb-4">{t("mission.contact_title")}</h2>
-          <p className="text-muted-foreground mb-6 text-lg">{t("mission.contact_desc")}</p>
-          <div className="space-y-3">
-            <a
-              href="mailto:contact@sportpourtous.org"
-              className="flex items-center justify-center gap-2 text-primary hover:underline font-medium"
-            >
-              <Mail size={16} /> contact@sportpourtous.org
-            </a>
-            <a
-              href="https://wa.me/33753334545"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 text-green-400 hover:underline font-medium"
-            >
-              📱 WhatsApp : +33 7 53 33 45 45
-            </a>
           </div>
         </div>
 

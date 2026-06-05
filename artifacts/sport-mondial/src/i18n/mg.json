@@ -38,7 +38,8 @@
     "stage_quarter_final": "Ampaefatr'ady farany",
     "stage_semi_final": "Ampahefatr'ady farany",
     "stage_third_place": "Toerana fahatelo",
-    "stage_final": "Famaranana"
+    "stage_final": "Famaranana",
+    "finished": "Vita"
   },
   "donation": {
     "headline": "Arongoa ny ankizy marary eny amin'ny hopitaly eto Madagasikara",
@@ -77,13 +78,18 @@
     "testimonial_1": "Noho ny fanomezana azo, afaka nandoa ny fanafody ho an'ny ankizy 23 izahay tamin'ity volana ity. — Sœur Marie, CHU Antananarivo",
     "testimonial_2": "Ny zanako lahy dia tao amin'ny hopitaly nandritra ny herinandro 3. Raha tsy ny fanampianareo, tsy ho afaka nandoa ny fitsaboana aho. Misaotra avy amin'ny fony. — Neny Volana",
     "testimonial_3": "Ny fikambana dia nandoa fandidiana maika roa noho ny fandraisana anjaran'ny diaspora. — Dr Rakoto, dokotera ankizy",
-    "testimonial_4": "Ny ankizy ireo dia nahita ny hatsemboany indray. Ny fanatanjahantena sy ny firaisankina dia afaka manova ny fiainana marina. — Ekipa mpanolo-tsaina Sport Pour Tous"
+    "testimonial_4": "Ny ankizy ireo dia nahita ny hatsemboany indray. Ny fanatanjahantena sy ny firaisankina dia afaka manova ny fiainana marina. — Ekipa mpanolo-tsaina Sport Pour Tous",
+    "how_to_donate": "Ahoana no Manome"
   },
   "home": {
     "no_matches": "TSIA LALAO ANIO",
     "headlines": "VAOVAO LEHIBE",
     "correct_predictions": "marina",
-    "view_all_ranking": "Jereo ny lisitra →"
+    "view_all_ranking": "Jereo ny lisitra →",
+    "view_all_news": "Hijery rehetra",
+    "our_mission": "Ny Iraka Nankinina Aminay",
+    "our_mission_desc": "Mihoatra noho ny kianja, ny baolina kitra dia manana hery hanova fiainana. Fantaro ny asanay any Madagasikara.",
+    "read_story": "Vakio ny tantara"
   },
   "groups": {
     "group_label": "Vondrona",
@@ -94,7 +100,9 @@
     "col_goal_diff_abbr": "FT",
     "col_points_abbr": "Pts",
     "bracket_title": "Dingana famonoana",
-    "bracket_coming": "Fisehoana ny tableau (Bracket) ho avy rehefa vita ny dingana vondrona."
+    "bracket_coming": "Fisehoana ny tableau (Bracket) ho avy rehefa vita ny dingana vondrona.",
+    "live_result": "VOKATRA MIVANTANA",
+    "standings_updated": "nohavaozina ny laharana"
   },
   "news": {
     "categories": "Sokajy",
@@ -127,7 +135,11 @@
     "accuracy": "% marina",
     "login_to_predict": "Hiditra mba hifidy",
     "link_copied": "Voadika ny rohy",
-    "link_copied_desc": "Zarao ny faminanianao amin'ny namanao!"
+    "link_copied_desc": "Zarao ny faminanianao amin'ny namanao!",
+    "live_result": "Vokatra\nmivantana",
+    "live": "MIVANTANA",
+    "win": "Fandresena",
+    "draw": "Mitovy"
   },
   "events": {
     "submit_form": "Mamorona hetsika"

@@ -6,6 +6,13 @@ import { useAuth } from "@clerk/react";
 import { useCallback, useState } from "react";
 import { useMatchSocket, type MatchResultEvent } from "@/hooks/useMatchSocket";
 import { useQueryClient } from "@tanstack/react-query";
+import { getFlagImageUrl } from "@/lib/countryFlags";
+
+function FlagImg({ name, fallback, size = 80 }: { name: string, fallback: string | null | undefined, size?: 40 | 80 | 160 }) {
+  const url = getFlagImageUrl(name, size);
+  if (!url) return <span className="text-4xl">{fallback || "🏳️"}</span>;
+  return <img src={url} alt={name} className="w-12 h-8 sm:w-16 sm:h-12 object-cover border border-border shadow-sm mx-auto" onError={(e) => { e.currentTarget.style.display="none"; }} />;
+}
 
 export default function Predictions() {
   const { t } = useTranslation();
@@ -63,161 +70,187 @@ export default function Predictions() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16 min-h-screen">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
-        <h1 className="text-4xl font-display text-foreground">{t("nav.predictions")}</h1>
-        <button
-          type="button"
-          onClick={handleShare}
-          className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-md transition-colors"
-        >
-          <Share2 size={16} /> {t("predictions.share")}
-        </button>
+    <div className="bg-grain min-h-screen">
+      <div className="relative pt-32 pb-16 bg-foreground text-background mb-12">
+        <div className="absolute inset-0 z-0">
+          <img src="/images/photos/stadium-crowd.jpg" alt="Stadium crowd" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent"></div>
+        </div>
+        <div className="container-responsive lg:pl-16! relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-4 border-secondary pb-6">
+            <h1 className="text-5xl md:text-7xl font-display text-white text-shadow-md">
+              {t("nav.predictions")}
+            </h1>
+            <button
+              type="button"
+              onClick={handleShare}
+              className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold uppercase tracking-widest text-white px-5 py-3 transition-colors"
+            >
+              <Share2 size={16} /> {t("predictions.share")}
+            </button>
+          </div>
+        </div>
       </div>
 
-      {Object.keys(liveResults).length > 0 && (
-        <div className="mb-8 flex flex-col gap-2">
-          {Object.values(liveResults).map((r) => (
-            <div
-              key={r.matchId}
-              className="flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-xl px-5 py-3 animate-pulse-once"
-            >
-              <Zap className="text-primary shrink-0" size={18} />
-              <span className="font-bold text-primary text-sm">RÉSULTAT EN DIRECT</span>
-              <span className="text-foreground text-sm font-medium">
-                {r.homeTeam} <span className="font-display text-primary mx-1">{r.homeScore} – {r.awayScore}</span> {r.awayTeam}
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="container-responsive lg:pl-16! pb-24">
+        {Object.keys(liveResults).length > 0 && (
+          <div className="mb-10 flex flex-col gap-4">
+            {Object.values(liveResults).map((r) => (
+              <div
+                key={r.matchId}
+                className="flex items-center gap-4 bg-primary text-primary-foreground p-6 shadow-xl border-l-8 border-secondary animate-in slide-in-from-top-4"
+              >
+                <Zap className="shrink-0 animate-pulse" size={24} />
+                <div className="hidden sm:block text-[10px] font-bold uppercase tracking-widest leading-tight">{t("predictions.live_result", { defaultValue: "Résultat\nen direct" })}</div>
+                <div className="w-px h-8 bg-primary-foreground/30 mx-2 hidden sm:block"></div>
+                <span className="text-xl font-medium text-center sm:text-left">
+                  {r.homeTeam} <span className="font-display text-3xl mx-4">{r.homeScore} – {r.awayScore}</span> {r.awayTeam}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
 
-      <div className="grid lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
-          <h2 className="text-2xl font-display text-foreground mb-4">{t("predictions.upcoming_matches")}</h2>
+        <div className="grid lg:grid-cols-12 gap-12">
+          
+          <div className="lg:col-span-8 space-y-8">
+            <h2 className="text-3xl font-display text-foreground border-b border-border pb-4">{t("predictions.upcoming_matches")}</h2>
 
-          {isLoading ? (
-            <div className="text-center py-12 text-muted-foreground">{t("common.loading")}</div>
-          ) : (
-            upcomingMatches?.map((match) => {
-              const live = liveResults[match.id];
-              return (
-                <div key={match.id} className="bg-card border border-border rounded-xl p-6">
-                  <div className="flex justify-between items-center mb-6">
-                    <div className="text-sm text-muted-foreground">
-                      {new Date(match.kickoffUtc).toLocaleString()}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {live && (
-                        <div className="flex items-center gap-1 text-xs bg-primary/20 text-primary px-2 py-1 rounded font-bold">
-                          <Zap size={11} /> EN DIRECT
+            {isLoading ? (
+              <div className="text-center py-16 text-muted-foreground font-display text-2xl animate-pulse">{t("common.loading")}</div>
+            ) : (
+              <div className="space-y-6">
+                {upcomingMatches?.map((match) => {
+                  const live = liveResults[match.id];
+                  return (
+                    <div key={match.id} className="bg-card border border-border shadow-md hover:shadow-xl transition-shadow relative overflow-hidden group">
+                      <div className="absolute top-0 left-0 w-1 bg-secondary h-full"></div>
+                      
+                      <div className="px-6 py-4 border-b border-border/50 flex justify-between items-center bg-muted/30">
+                        <div className="text-sm font-serif text-muted-foreground italic">
+                          {new Date(match.kickoffUtc).toLocaleString()}
                         </div>
-                      )}
-                      <div className="text-xs bg-primary/20 text-primary px-2 py-1 rounded uppercase font-bold tracking-wider">
-                        {match.stage}
+                        <div className="flex items-center gap-3">
+                          {live && (
+                            <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest bg-primary text-primary-foreground px-2 py-1 shadow-sm animate-pulse">
+                              <Zap size={10} /> {t("predictions.live", { defaultValue: "EN DIRECT" })}
+                            </div>
+                          )}
+                          <div className="text-[10px] font-bold uppercase tracking-widest bg-foreground text-background px-2 py-1">
+                            {match.stage}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-8 pb-10">
+                        <div className="flex items-center justify-between gap-4 relative">
+                          <div className="flex-1 text-center">
+                            <div className="mb-4"><FlagImg name={match.homeTeam} fallback={match.homeFlag} /></div>
+                            <div className="font-bold text-lg uppercase tracking-wide truncate px-2">{match.homeTeam}</div>
+                          </div>
+                          
+                          <div className="px-6 flex flex-col items-center">
+                            <div className="font-display text-4xl text-muted-foreground mb-1">
+                              {live ? (
+                                <span className="text-primary">
+                                  {live.homeScore} – {live.awayScore}
+                                </span>
+                              ) : (
+                                "VS"
+                              )}
+                            </div>
+                          </div>
+                          
+                          <div className="flex-1 text-center">
+                            <div className="mb-4"><FlagImg name={match.awayTeam} fallback={match.awayFlag} /></div>
+                            <div className="font-bold text-lg uppercase tracking-wide truncate px-2">{match.awayTeam}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="px-6 py-4 bg-muted/50 border-t border-border">
+                        {isSignedIn ? (
+                          <div className="grid grid-cols-3 gap-4">
+                            <button
+                              type="button"
+                              onClick={() => handlePredict(match.id, "home")}
+                              disabled={createPrediction.isPending}
+                              className="bg-card border border-border hover:border-primary hover:text-primary p-4 shadow-sm transition-all font-display text-2xl disabled:opacity-50 group/btn"
+                            >
+                              1 <span className="block text-[10px] font-sans font-bold uppercase tracking-widest text-muted-foreground mt-1 group-hover/btn:text-primary">{t("predictions.win", { defaultValue: "Victoire" })}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePredict(match.id, "draw")}
+                              disabled={createPrediction.isPending}
+                              className="bg-card border border-border hover:border-foreground hover:text-foreground p-4 shadow-sm transition-all font-display text-2xl disabled:opacity-50 group/btn"
+                            >
+                              N <span className="block text-[10px] font-sans font-bold uppercase tracking-widest text-muted-foreground mt-1 group-hover/btn:text-foreground">{t("predictions.draw", { defaultValue: "Nul" })}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePredict(match.id, "away")}
+                              disabled={createPrediction.isPending}
+                              className="bg-card border border-border hover:border-primary hover:text-primary p-4 shadow-sm transition-all font-display text-2xl disabled:opacity-50 group/btn"
+                            >
+                              2 <span className="block text-[10px] font-sans font-bold uppercase tracking-widest text-muted-foreground mt-1 group-hover/btn:text-primary">{t("predictions.win", { defaultValue: "Victoire" })}</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex items-center justify-center gap-3 py-6 text-sm font-bold uppercase tracking-widest text-muted-foreground border-2 border-dashed border-border bg-background">
+                            <Lock size={16} />
+                            <a href="/sign-in" className="text-foreground hover:text-primary hover:underline transition-colors">{t("predictions.login_to_predict")}</a>
+                          </div>
+                        )}
                       </div>
                     </div>
-                  </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="flex-1 text-center">
-                      <div className="text-4xl mb-2">{match.homeFlag || "🏳️"}</div>
-                      <div className="font-bold">{match.homeTeam}</div>
-                    </div>
-                    <div className="px-4 font-display text-2xl text-muted-foreground">
-                      {live ? (
-                        <span className="text-primary">
-                          {live.homeScore} – {live.awayScore}
-                        </span>
-                      ) : (
-                        "VS"
-                      )}
-                    </div>
-                    <div className="flex-1 text-center">
-                      <div className="text-4xl mb-2">{match.awayFlag || "🏳️"}</div>
-                      <div className="font-bold">{match.awayTeam}</div>
-                    </div>
-                  </div>
+          <div className="lg:col-span-4">
+            <div className="bg-foreground text-background border-t-8 border-t-accent p-6 sm:p-8 sticky top-28 shadow-2xl">
+              <h2 className="text-3xl font-display text-white mb-8 flex items-center gap-3 border-b border-white/10 pb-4">
+                <Trophy className="text-accent" size={28} /> {t("predictions.top_prophets")}
+              </h2>
 
-                  {isSignedIn ? (
-                    <div className="grid grid-cols-3 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handlePredict(match.id, "home")}
-                        disabled={createPrediction.isPending}
-                        className="bg-white/5 hover:bg-primary/20 hover:text-primary hover:border-primary/50 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
-                      >
-                        1
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handlePredict(match.id, "draw")}
-                        disabled={createPrediction.isPending}
-                        className="bg-white/5 hover:bg-white/20 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
-                      >
-                        N
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handlePredict(match.id, "away")}
-                        disabled={createPrediction.isPending}
-                        className="bg-white/5 hover:bg-primary/20 hover:text-primary hover:border-primary/50 border border-transparent p-3 rounded-lg transition-all font-bold disabled:opacity-50"
-                      >
-                        2
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground border border-border rounded-lg bg-white/5">
-                      <Lock size={14} />
-                      <a href="/sign-in" className="text-primary hover:underline">{t("predictions.login_to_predict")}</a>
-                    </div>
-                  )}
-                </div>
-              );
-            })
-          )}
-        </div>
-
-        <div>
-          <div className="bg-card border border-accent/30 rounded-xl p-6 sticky top-24">
-            <h2 className="text-2xl font-display text-accent mb-6 flex items-center gap-2">
-              <Trophy /> {t("predictions.top_prophets")}
-            </h2>
-
-            <div className="space-y-4">
-              {leaders?.map((l, i) => (
-                <div
-                  key={l.userId}
-                  className="flex items-center gap-4 bg-background/50 p-3 rounded-lg border border-border"
-                >
+              <div className="space-y-1">
+                {leaders?.map((l, i) => (
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center font-display text-xl ${
-                      i === 0
-                        ? "bg-accent text-accent-foreground"
-                        : i === 1
-                        ? "bg-gray-300 text-background"
-                        : i === 2
-                        ? "bg-amber-700 text-foreground"
-                        : "bg-muted text-muted-foreground"
-                    }`}
+                    key={l.userId}
+                    className={`flex items-center gap-4 p-4 border-b border-white/10 last:border-0 hover:bg-white/5 transition-colors ${i < 3 ? 'bg-white/5' : ''}`}
                   >
-                    {l.rank}
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-bold text-sm">{l.displayName}</div>
-                    <div className="text-xs text-muted-foreground">
-                      {Math.round(l.accuracy * 100)}{t("predictions.accuracy")}
+                    <div
+                      className={`w-10 h-10 flex items-center justify-center font-display text-2xl shrink-0 ${
+                        i === 0
+                          ? "bg-accent text-accent-foreground shadow-[0_0_15px_rgba(251,191,36,0.5)]"
+                          : i === 1
+                          ? "bg-zinc-300 text-zinc-900"
+                          : i === 2
+                          ? "bg-amber-700 text-white"
+                          : "bg-background border border-white/20 text-white/50"
+                      }`}
+                    >
+                      {l.rank}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-white text-base truncate">{l.displayName}</div>
+                      <div className="text-xs font-serif text-white/50 italic">
+                        {Math.round(l.accuracy * 100)}{t("predictions.accuracy")}
+                      </div>
+                    </div>
+                    <div className="font-display text-3xl text-primary text-shadow-sm shrink-0">
+                      {l.totalPoints}
                     </div>
                   </div>
-                  <div className="font-display text-xl text-primary">
-                    {l.totalPoints} <span className="text-sm">pts</span>
-                  </div>
-                </div>
-              ))}
+                ))}
 
-              {!leaders?.length && (
-                <p className="text-center text-muted-foreground text-sm py-4">{t("common.no_data")}</p>
-              )}
+                {!leaders?.length && (
+                  <p className="text-center text-white/50 font-serif italic py-8 border border-dashed border-white/20 mt-4">{t("common.no_data")}</p>
+                )}
+              </div>
             </div>
           </div>
         </div>

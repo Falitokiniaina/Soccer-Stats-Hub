@@ -6,26 +6,35 @@ export function FooterNewsletter() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-card border-t border-border py-12 mt-12">
-      <div className="container mx-auto px-4 text-center">
-        <h3 className="font-display text-2xl text-primary mb-4">SPORT POUR TOUS</h3>
-        <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+    <footer className="bg-foreground text-background border-t-4 border-t-primary pt-16 pb-8 mt-12 relative overflow-hidden">
+      <div className="absolute inset-0 z-0 opacity-10">
+        <img 
+          src="/images/photos/ball-pitch.jpg" 
+          alt="Football pitch texture" 
+          className="w-full h-full object-cover grayscale mix-blend-screen"
+        />
+      </div>
+      <div className="container-responsive text-center relative z-10">
+        <h3 className="font-display text-4xl sm:text-5xl text-white mb-6 tracking-wide drop-shadow-md">SPORT POUR TOUS</h3>
+        <p className="text-white/70 font-serif mb-8 max-w-xl mx-auto leading-relaxed text-lg">
           {t("hero.mission_statement")}
         </p>
-        <div className="flex max-w-sm mx-auto items-center gap-2">
+        <div className="flex flex-col sm:flex-row max-w-md mx-auto items-stretch gap-2 mb-16">
           <input
             type="email"
             placeholder="Email"
-            className="flex-1 bg-background border border-border rounded-md px-4 py-2 text-sm focus:outline-none focus:border-primary"
+            className="flex-1 bg-background/10 border border-white/20 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-primary font-serif"
           />
-          <Button variant="default">{t("footer.subscribe")}</Button>
+          <Button variant="default" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-wider py-3 h-auto">
+            {t("footer.subscribe")}
+          </Button>
         </div>
-        <div className="mt-8 pt-8 border-t border-border text-sm text-muted-foreground flex flex-col md:flex-row items-center justify-between">
-          <p>{t("footer.copyright")}</p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <Link href="/mission">{t("footer.mission_link")}</Link>
-            <Link href="/don">{t("footer.donation_link")}</Link>
-            <Link href="/associations">{t("footer.associations_link")}</Link>
+        <div className="pt-8 border-t border-white/10 text-sm font-bold uppercase tracking-widest text-white/50 flex flex-col md:flex-row items-center justify-between">
+          <p className="mb-4 md:mb-0">{t("footer.copyright")}</p>
+          <div className="flex flex-wrap justify-center gap-6">
+            <Link href="/mission" className="hover:text-white transition-colors">{t("footer.mission_link")}</Link>
+            <Link href="/don" className="hover:text-white transition-colors">{t("footer.donation_link")}</Link>
+            <Link href="/associations" className="hover:text-white transition-colors">{t("footer.associations_link")}</Link>
           </div>
         </div>
       </div>

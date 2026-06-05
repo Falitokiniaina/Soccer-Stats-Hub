@@ -38,7 +38,8 @@
     "stage_quarter_final": "Quarter Final",
     "stage_semi_final": "Semi Final",
     "stage_third_place": "3rd Place",
-    "stage_final": "Final"
+    "stage_final": "Final",
+    "finished": "Finished"
   },
   "donation": {
     "headline": "Help hospitalized children in Madagascar",
@@ -77,13 +78,18 @@
     "testimonial_1": "Thanks to the donations received, we were able to pay for medication for 23 children this month. — Sister Marie, CHU Antananarivo",
     "testimonial_2": "My son had been hospitalized for 3 weeks. Without your help, I couldn't have paid for his care. Thank you from the bottom of my heart. — Mother Volana",
     "testimonial_3": "The association funded two urgent surgeries thanks to contributions from the diaspora. — Dr Rakoto, pediatric surgeon",
-    "testimonial_4": "These children have found their smile again. Sports and solidarity can truly change lives. — Sport Pour Tous volunteer team"
+    "testimonial_4": "These children have found their smile again. Sports and solidarity can truly change lives. — Sport Pour Tous volunteer team",
+    "how_to_donate": "How to Donate"
   },
   "home": {
     "no_matches": "NO MATCHES TODAY",
     "headlines": "TOP STORIES",
     "correct_predictions": "correct",
-    "view_all_ranking": "View full rankings →"
+    "view_all_ranking": "View full rankings →",
+    "view_all_news": "View all",
+    "our_mission": "Our Mission",
+    "our_mission_desc": "Beyond the pitch, football has the power to transform lives. Discover our work in Madagascar.",
+    "read_story": "Read the story"
   },
   "groups": {
     "group_label": "Group",
@@ -94,7 +100,9 @@
     "col_goal_diff_abbr": "GD",
     "col_points_abbr": "Pts",
     "bracket_title": "Knockout Phase",
-    "bracket_coming": "Bracket visualizer coming soon once the group stage is complete."
+    "bracket_coming": "Bracket visualizer coming soon once the group stage is complete.",
+    "live_result": "LIVE RESULT",
+    "standings_updated": "standings updated"
   },
   "news": {
     "categories": "Categories",
@@ -127,7 +135,11 @@
     "accuracy": "% accuracy",
     "login_to_predict": "Sign in to vote",
     "link_copied": "Link copied",
-    "link_copied_desc": "Share your predictions with your friends!"
+    "link_copied_desc": "Share your predictions with your friends!",
+    "live_result": "Live\nresult",
+    "live": "LIVE",
+    "win": "Win",
+    "draw": "Draw"
   },
   "events": {
     "submit_form": "Submit Event"

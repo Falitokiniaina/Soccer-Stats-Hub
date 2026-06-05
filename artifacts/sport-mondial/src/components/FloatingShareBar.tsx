@@ -9,7 +9,7 @@ const SHARE_BUTTONS = [
     id: "whatsapp",
     label: "WhatsApp",
     icon: FaWhatsapp,
-    color: "hover:text-[#25D366] hover:bg-[#25D366]/10",
+    color: "hover:text-white hover:bg-[#25D366]",
     action: (url: string, text: string) =>
       window.open(`https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`, "_blank", "noopener,noreferrer"),
   },
@@ -17,7 +17,7 @@ const SHARE_BUTTONS = [
     id: "facebook",
     label: "Facebook",
     icon: FaFacebook,
-    color: "hover:text-[#1877F2] hover:bg-[#1877F2]/10",
+    color: "hover:text-white hover:bg-[#1877F2]",
     action: (url: string) =>
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer,width=600,height=500"),
   },
@@ -25,7 +25,7 @@ const SHARE_BUTTONS = [
     id: "x",
     label: "X / Twitter",
     icon: FaXTwitter,
-    color: "hover:text-foreground hover:bg-foreground/10",
+    color: "hover:text-white hover:bg-black",
     action: (url: string, text: string) =>
       window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer,width=600,height=400"),
   },
@@ -33,7 +33,7 @@ const SHARE_BUTTONS = [
     id: "telegram",
     label: "Telegram",
     icon: FaTelegram,
-    color: "hover:text-[#0088cc] hover:bg-[#0088cc]/10",
+    color: "hover:text-white hover:bg-[#0088cc]",
     action: (url: string, text: string) =>
       window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer"),
   },
@@ -87,11 +87,13 @@ export function FloatingShareBar() {
 
   return (
     <>
-      {/* ── Desktop: left vertical pill ── */}
-      <div className="fixed left-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-1 py-3 px-2 bg-card border-y border-r border-border rounded-r-2xl shadow-lg">
-        <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-1 [writing-mode:vertical-rl] rotate-180 select-none">
-          Partager
-        </span>
+      {/* ── Desktop: left vertical bar ── */}
+      <div className="fixed left-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-0 bg-background border-r border-y border-border shadow-xl">
+        <div className="bg-muted w-full text-center py-3 border-b border-border">
+          <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold [writing-mode:vertical-rl] rotate-180 select-none mx-auto block">
+            Partager
+          </span>
+        </div>
         {SHARE_BUTTONS.map((btn) => (
           <button
             key={btn.id}
@@ -99,37 +101,34 @@ export function FloatingShareBar() {
             onClick={() => handleShare(btn)}
             title={btn.label}
             className={cn(
-              "w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground transition-all duration-200 hover:scale-110",
+              "w-12 h-12 flex items-center justify-center text-muted-foreground transition-all duration-200 border-b border-border last:border-b-0",
               btn.color
             )}
           >
             <btn.icon size={18} />
           </button>
         ))}
-        <div className="w-full h-px bg-border my-1" />
+        <div className="w-full h-px bg-border" />
         <button
           type="button"
           onClick={handleCopy}
           title="Copier le lien"
-          className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200 hover:scale-110"
+          className="w-12 h-12 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200"
         >
-          <Link2 size={16} />
+          <Link2 size={18} />
         </button>
       </div>
 
       {/* ── Mobile: bottom sticky bar ── */}
       <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden">
-        <div className="bg-card/95 backdrop-blur-md border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-2 flex items-center justify-between gap-2">
+        <div className="bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.1)] px-2 py-2 flex items-center justify-between gap-2">
           {/* Label */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 bg-muted px-3 py-2">
             <Share2 size={14} className="text-primary" />
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide hidden sm:inline">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hidden sm:inline">
               Partager
             </span>
           </div>
-
-          {/* Divider */}
-          <div className="h-6 w-px bg-border shrink-0 hidden sm:block" />
 
           {/* Share buttons */}
           <div className="flex items-center gap-1 flex-1 justify-center">
@@ -140,18 +139,18 @@ export function FloatingShareBar() {
                 onClick={() => handleShare(btn)}
                 title={btn.label}
                 className={cn(
-                  "w-10 h-10 flex items-center justify-center rounded-xl text-muted-foreground transition-all duration-150 active:scale-95",
+                  "w-10 h-10 flex items-center justify-center text-muted-foreground transition-all duration-150 active:scale-95",
                   btn.color
                 )}
               >
-                <btn.icon size={20} />
+                <btn.icon size={18} />
               </button>
             ))}
             <button
               type="button"
               onClick={handleCopy}
               title="Copier le lien"
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-150 active:scale-95"
+              className="w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-150 active:scale-95"
             >
               <Link2 size={18} />
             </button>
@@ -161,9 +160,9 @@ export function FloatingShareBar() {
           <button
             type="button"
             onClick={nativeShare}
-            className="shrink-0 flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-bold px-3 py-2 rounded-xl hover:opacity-90 active:scale-95 transition-all"
+            className="shrink-0 flex items-center gap-2 bg-foreground text-background text-[10px] uppercase tracking-widest font-bold px-4 py-3 active:scale-95 transition-all shadow-sm"
           >
-            <Share2 size={13} />
+            <Share2 size={14} />
             <span className="hidden sm:inline">Partager</span>
           </button>
         </div>

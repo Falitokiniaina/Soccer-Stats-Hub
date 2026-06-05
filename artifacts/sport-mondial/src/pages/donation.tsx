@@ -41,13 +41,6 @@ export default function Donation() {
     t("donation.testimonial_4"),
   ];
 
-  const impactStats = [
-    { emoji: "👶", value: t("donation.impact_children_count"), label: t("donation.impact_children") },
-    { emoji: "💊", value: t("donation.impact_treatments_count"), label: t("donation.impact_treatments") },
-    { emoji: "🏥", value: t("donation.impact_hospitals_count"), label: t("donation.impact_hospitals") },
-    { emoji: "🌍", value: t("donation.impact_countries_count"), label: t("donation.impact_countries") },
-  ];
-
   const bankRows = [
     { label: t("donation.bank_beneficiary"), value: "Association Sport Pour Tous Madagascar" },
     { label: "IBAN", value: "FR76 3000 6000 0112 3456 7890 189" },
@@ -62,181 +55,205 @@ export default function Donation() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-grain">
       {/* Hero */}
-      <header className="pt-20 pb-16 text-center container mx-auto px-4">
-        <div className="relative inline-block mb-6">
-          <Heart className="w-16 h-16 text-secondary fill-secondary/20 mx-auto animate-pulse" />
-          <span className="absolute -top-1 -right-1 bg-secondary text-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">!</span>
+      <header className="relative min-h-[50vh] flex flex-col justify-center items-center overflow-hidden bg-foreground pb-12 pt-24 text-center">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/images/photos/celebration.jpg" 
+            alt="Celebration" 
+            className="w-full h-full object-cover opacity-30 mix-blend-luminosity grayscale"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/80 to-transparent" />
         </div>
-        <h1 className="text-4xl md:text-6xl font-display text-foreground mb-6 uppercase tracking-wide">
-          {config?.campaignTitle || t("donation.headline")}
-        </h1>
-        <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-          {config?.campaignDescription || t("donation.description")}
-        </p>
+        <div className="relative z-10 container-responsive mt-12 max-w-4xl">
+          <div className="relative inline-block mb-8">
+            <div className="bg-secondary text-secondary-foreground p-4 rounded-none shadow-xl transform -rotate-3">
+              <Heart className="w-10 h-10 fill-current animate-pulse" />
+            </div>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-display text-white mb-6 uppercase tracking-wide leading-tight text-shadow-md">
+            {config?.campaignTitle || t("donation.headline")}
+          </h1>
+          <p className="text-xl md:text-2xl text-white/80 font-serif max-w-3xl mx-auto leading-relaxed border-t border-b border-white/10 py-6">
+            {config?.campaignDescription || t("donation.description")}
+          </p>
+        </div>
       </header>
 
-      <main className="container mx-auto px-4 pb-24 space-y-16">
+      <main className="container-responsive py-20 space-y-24">
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          {impactStats.map((s) => (
-            <div key={s.label} className="bg-card border border-border rounded-xl p-5 text-center">
-              <div className="text-4xl mb-2">{s.emoji}</div>
-              <div className="text-2xl font-display text-primary mb-1">{s.value}</div>
-              <div className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto -mt-32 relative z-20">
+          <div className="bg-card border-t-4 border-t-primary border-x border-b border-x-border border-b-border p-6 text-center shadow-xl">
+            <div className="text-3xl font-display text-primary mb-2">{t("donation.impact_children_count")}</div>
+            <div className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-widest font-bold">{t("donation.impact_children")}</div>
+          </div>
+          <div className="bg-card border-t-4 border-t-secondary border-x border-b border-x-border border-b-border p-6 text-center shadow-xl">
+            <div className="text-3xl font-display text-secondary mb-2">{t("donation.impact_treatments_count")}</div>
+            <div className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-widest font-bold">{t("donation.impact_treatments")}</div>
+          </div>
+          <div className="bg-card border-t-4 border-t-accent border-x border-b border-x-border border-b-border p-6 text-center shadow-xl">
+            <div className="text-3xl font-display text-accent mb-2">{t("donation.impact_hospitals_count")}</div>
+            <div className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-widest font-bold">{t("donation.impact_hospitals")}</div>
+          </div>
+          <div className="bg-card border-t-4 border-t-primary border-x border-b border-x-border border-b-border p-6 text-center shadow-xl">
+            <div className="text-3xl font-display text-primary mb-2">{t("donation.impact_countries_count")}</div>
+            <div className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-widest font-bold">{t("donation.impact_countries")}</div>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
+          
+          <div className="lg:col-span-5 space-y-12">
+            {/* Collected amount */}
+            <div className="bg-foreground text-background p-10 text-center shadow-xl border-b-8 border-b-primary">
+              <div className="text-xs font-bold uppercase text-white/50 mb-4 tracking-widest">{t("donation.total_label")}</div>
+              <div className="text-6xl sm:text-7xl font-display text-primary drop-shadow-md mb-2">
+                {(config?.totalCollectedEuros ?? 0).toLocaleString("fr-FR")} €
+              </div>
+              <div className="text-white/70 font-serif italic text-sm">{t("donation.each_euro")}</div>
             </div>
-          ))}
-        </div>
 
-        {/* Collected amount */}
-        <div className="text-center">
-          <div className="text-sm font-bold uppercase text-muted-foreground mb-3 tracking-widest">{t("donation.total_label")}</div>
-          <div className="text-7xl md:text-9xl font-display text-primary drop-shadow-[0_0_30px_rgba(57,255,20,0.4)]">
-            {(config?.totalCollectedEuros ?? 0).toLocaleString("fr-FR")} €
-          </div>
-          <div className="text-muted-foreground mt-2 text-sm">{t("donation.each_euro")}</div>
-        </div>
-
-        {/* Donation CTA */}
-        <div className="max-w-2xl mx-auto bg-card border border-border rounded-3xl p-8 shadow-2xl">
-          {/* Tab switcher */}
-          <div className="flex gap-2 mb-8 bg-background/50 rounded-xl p-1">
-            <button
-              type="button"
-              onClick={() => setActiveTab("wero")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold transition-colors ${activeTab === "wero" ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              <QrCode size={16} /> {t("donation.tab_wero")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("bank")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold transition-colors ${activeTab === "bank" ? "bg-primary text-background" : "text-muted-foreground hover:text-foreground"}`}
-            >
-              <Building2 size={16} /> {t("donation.bank_transfer")}
-            </button>
-          </div>
-
-          {activeTab === "wero" && (
-            <div className="flex flex-col items-center gap-6">
-              {!isMobile && (
-                <div className="flex flex-col items-center gap-3">
-                  <p className="text-sm text-muted-foreground text-center">{t("donation.scan_qr")}</p>
-                  <div className="bg-white p-3 rounded-xl shadow-lg">
-                    <img
-                      src={qrUrl}
-                      alt="QR Code Wero"
-                      width={200}
-                      height={200}
-                      className="rounded-lg"
-                      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                    />
-                  </div>
-                  <p className="text-sm text-foreground font-bold tracking-widest font-mono">{phoneDisplay}</p>
+            {/* Trust signals */}
+            <div className="grid grid-cols-3 gap-4">
+              {trustSignals.map((s) => (
+                <div key={s.label} className="flex flex-col items-center gap-3 p-6 bg-card border border-border text-center">
+                  <span className="text-2xl grayscale opacity-70">{s.icon}</span>
+                  <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">{s.label}</span>
                 </div>
-              )}
+              ))}
+            </div>
+            
+            <div className="aspect-[4/3] bg-muted relative overflow-hidden shadow-lg hidden lg:block">
+              <img src="/images/photos/kids-football-2.jpg" alt="Impact" className="w-full h-full object-cover grayscale-[20%]" />
+            </div>
+          </div>
 
-              {isMobile && (
+          {/* Donation CTA */}
+          <div className="lg:col-span-7 bg-card border border-border p-8 sm:p-12 shadow-xl relative">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-[100px] pointer-events-none"></div>
+            
+            <h2 className="text-3xl font-display text-foreground mb-8 flex items-center gap-3">
+              <span className="w-8 h-1 bg-secondary inline-block"></span>
+              {t("donation.how_to_donate", { defaultValue: "Comment Donner" })}
+            </h2>
+
+            {/* Tab switcher */}
+            <div className="flex flex-col sm:flex-row gap-2 mb-10 border-b border-border pb-4">
+              <button
+                type="button"
+                onClick={() => setActiveTab("wero")}
+                className={`flex-1 flex items-center justify-center gap-3 py-4 px-4 text-sm font-bold uppercase tracking-widest transition-all ${activeTab === "wero" ? "bg-secondary text-white shadow-md transform -translate-y-1" : "bg-muted text-muted-foreground hover:bg-muted/80"}`}
+              >
+                <QrCode size={18} /> {t("donation.tab_wero")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("bank")}
+                className={`flex-1 flex items-center justify-center gap-3 py-4 px-4 text-sm font-bold uppercase tracking-widest transition-all ${activeTab === "bank" ? "bg-primary text-primary-foreground shadow-md transform -translate-y-1" : "bg-muted text-muted-foreground hover:bg-muted/80"}`}
+              >
+                <Building2 size={18} /> {t("donation.bank_transfer")}
+              </button>
+            </div>
+
+            {activeTab === "wero" && (
+              <div className="flex flex-col items-center gap-8 animate-in fade-in zoom-in-95 duration-300">
+                {!isMobile && (
+                  <div className="flex flex-col items-center gap-6 w-full">
+                    <p className="text-muted-foreground font-serif text-center">{t("donation.scan_qr")}</p>
+                    <div className="bg-white p-6 border-4 border-foreground shadow-2xl rotate-1 hover:rotate-0 transition-transform">
+                      <img
+                        src={qrUrl}
+                        alt="QR Code Wero"
+                        width={200}
+                        height={200}
+                        onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                      />
+                    </div>
+                    <div className="w-full bg-muted p-4 text-center border border-border">
+                      <p className="text-2xl text-foreground font-bold tracking-widest font-mono">{phoneDisplay}</p>
+                    </div>
+                  </div>
+                )}
+
+                {isMobile && (
+                  <button
+                    type="button"
+                    onClick={handleMobileWero}
+                    className="w-full text-lg px-8 py-6 bg-secondary hover:bg-secondary/90 text-white shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all flex items-center justify-center gap-3 font-bold uppercase tracking-widest"
+                  >
+                    <Phone className="w-5 h-5" />
+                    {t("donation.open_wero")} {phoneDisplay}
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={handleMobileWero}
-                  className="w-full text-xl px-8 py-6 bg-secondary hover:bg-secondary/90 text-foreground rounded-full shadow-[0_0_30px_rgba(230,57,70,0.4)] hover:scale-105 transition-all flex items-center justify-center gap-3 font-bold"
+                  onClick={handleCopyPhone}
+                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground font-bold uppercase tracking-widest text-xs border-b border-transparent hover:border-foreground transition-all pb-1"
                 >
-                  <Phone className="w-6 h-6" />
-                  {t("donation.open_wero")} {phoneDisplay}
+                  <Copy className="w-4 h-4" /> {t("donation.copy_number")}
                 </button>
-              )}
-
-              <button
-                type="button"
-                onClick={handleCopyPhone}
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm"
-              >
-                <Copy className="w-4 h-4" /> {t("donation.copy_number")} : {phoneDisplay}
-              </button>
-            </div>
-          )}
-
-          {activeTab === "bank" && (
-            <div className="space-y-4">
-              <p className="text-sm text-muted-foreground mb-4">{t("donation.bank_secure")}</p>
-              <div className="space-y-3">
-                {bankRows.map((row) => (
-                  <div key={row.label} className="flex justify-between items-center bg-background/50 p-3 rounded-lg border border-border">
-                    <span className="text-xs text-muted-foreground uppercase tracking-wider">{row.label}</span>
-                    <span className="font-mono text-sm text-foreground">{row.value}</span>
-                  </div>
-                ))}
               </div>
-              <button
-                type="button"
-                onClick={handleCopyIban}
-                className="w-full flex items-center justify-center gap-2 bg-primary/20 hover:bg-primary/40 text-primary border border-primary/30 py-3 rounded-xl text-sm font-semibold transition-colors mt-4"
-              >
-                <Copy size={14} /> {t("donation.copy_iban")}
-              </button>
-              <p className="text-xs text-muted-foreground text-center">{t("donation.bank_delay")}</p>
-            </div>
-          )}
+            )}
 
-          <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground bg-background/50 p-4 rounded-xl border border-border mt-6">
-            <ShieldCheck className="text-primary w-5 h-5 flex-shrink-0" />
-            <span>{t("donation.disclaimer")}</span>
+            {activeTab === "bank" && (
+              <div className="space-y-6 animate-in fade-in zoom-in-95 duration-300">
+                <p className="text-muted-foreground font-serif">{t("donation.bank_secure")}</p>
+                <div className="space-y-3 bg-muted p-6 border border-border">
+                  {bankRows.map((row) => (
+                    <div key={row.label} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 border-b border-border/50 pb-2 last:border-0 last:pb-0">
+                      <span className="text-xs text-muted-foreground uppercase tracking-widest font-bold">{row.label}</span>
+                      <span className="font-mono text-sm font-bold text-foreground bg-background px-2 py-1">{row.value}</span>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyIban}
+                  className="w-full flex items-center justify-center gap-3 bg-foreground hover:bg-foreground/90 text-background py-4 text-sm font-bold uppercase tracking-widest transition-transform hover:-translate-y-1 shadow-md"
+                >
+                  <Copy size={16} /> {t("donation.copy_iban")}
+                </button>
+                <p className="text-sm font-serif italic text-muted-foreground text-center">{t("donation.bank_delay")}</p>
+              </div>
+            )}
+
+            <div className="flex items-start gap-4 text-sm text-muted-foreground bg-muted p-5 border-l-4 border-l-primary mt-10">
+              <ShieldCheck className="text-primary w-6 h-6 flex-shrink-0 mt-0.5" />
+              <span className="font-serif leading-relaxed">{t("donation.disclaimer")}</span>
+            </div>
           </div>
         </div>
 
         {/* Testimonials */}
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-display text-center text-foreground mb-8">
-            {t("donation.testimonials_title")}
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center gap-6 mb-12">
+            <h2 className="text-4xl font-display text-foreground whitespace-nowrap">
+              {t("donation.testimonials_title")}
+            </h2>
+            <div className="h-px bg-border flex-1"></div>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8">
             {testimonials.map((item, i) => {
               const [quote, author] = item.split(" — ");
               return (
-                <div key={i} className="bg-card border border-border rounded-xl p-6 relative">
-                  <Quote className="w-8 h-8 text-primary/30 absolute top-4 right-4" />
-                  <p className="text-foreground/80 mb-4 leading-relaxed italic">{quote}</p>
-                  {author && <p className="text-sm text-primary font-semibold">— {author}</p>}
+                <div key={i} className="bg-card border border-border p-8 sm:p-10 relative shadow-sm group hover:border-primary/30 transition-colors">
+                  <Quote className="w-12 h-12 text-muted absolute top-6 right-6 opacity-30 group-hover:text-primary/20 transition-colors" />
+                  <p className="text-lg text-foreground font-serif leading-relaxed italic mb-6 relative z-10">"{quote}"</p>
+                  {author && (
+                    <div className="flex items-center gap-4">
+                      <div className="w-8 h-px bg-primary"></div>
+                      <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{author}</p>
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* Impact gallery */}
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-display text-center text-foreground mb-8">{t("donation.impact_gallery")}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="aspect-square bg-card rounded-xl border border-border overflow-hidden flex items-center justify-center">
-                <img
-                  src={`/images/donation-${n}.png`}
-                  alt={`Impact ${n}`}
-                  className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity"
-                  onError={(e) => {
-                    const el = e.target as HTMLImageElement;
-                    el.style.display = "none";
-                    el.parentElement!.innerHTML = `<div class="flex flex-col items-center gap-2 text-foreground/20"><span class="text-5xl">${["❤️", "🏥", "🌍"][n - 1]}</span><span class="text-xs uppercase tracking-wider">${t("donation.photo_coming")}</span></div>`;
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Trust signals */}
-        <div className="max-w-2xl mx-auto">
-          <div className="grid grid-cols-3 gap-4">
-            {trustSignals.map((s) => (
-              <div key={s.label} className="flex flex-col items-center gap-2 p-4 rounded-xl bg-card border border-border text-center">
-                <span className="text-3xl">{s.icon}</span>
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </main>
     </div>
   );

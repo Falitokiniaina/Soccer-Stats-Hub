@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { DonationBand } from "@/components/DonationBand";
 import { useGetTodayMatches, useListNews, useGetLeaderboard } from "@workspace/api-client-react";
 import { Link } from "wouter";
+import { ArrowRight, Trophy } from "lucide-react";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -35,59 +36,70 @@ export default function Home() {
   const { data: leaders } = useGetLeaderboard({ limit: 5 });
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[80vh] flex flex-col justify-center items-center overflow-hidden bg-background">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background z-0"></div>
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518605368461-1e12d536ed77?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-10 mix-blend-overlay z-0 parallax"></div>
+    <div className="flex flex-col min-h-screen bg-grain">
+      {/* Editorial Hero Section */}
+      <section className="relative min-h-[90vh] flex flex-col justify-end pb-24 overflow-hidden bg-background">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/images/photos/stadium-crowd.jpg" 
+            alt="Stadium crowd" 
+            className="w-full h-full object-cover object-center animate-in fade-in duration-1000"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/20 dark:bg-black/40 mix-blend-overlay"></div>
+        </div>
         
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
-          <h1 className="font-display text-5xl sm:text-6xl md:text-8xl text-foreground mb-6 drop-shadow-2xl">
-            FIFA 2026 <span className="text-primary">WORLD CUP</span>
-          </h1>
-          <p className="text-base sm:text-lg md:text-2xl text-muted-foreground mb-10 sm:mb-12 font-medium px-2">
-            {t("hero.mission_statement")}
-          </p>
+        <div className="relative z-10 container-responsive mt-auto animate-in slide-in-from-bottom-8 duration-700">
+          <div className="max-w-4xl">
+            <h1 className="font-display text-6xl md:text-8xl lg:text-9xl text-white leading-[0.85] tracking-tight mb-6 drop-shadow-xl">
+              FIFA 2026 <br/>
+              <span className="text-primary text-shadow-md">WORLD CUP</span>
+            </h1>
+            <p className="text-lg md:text-2xl text-white/90 max-w-2xl font-medium mb-12 drop-shadow-md border-l-4 border-primary pl-6">
+              {t("hero.mission_statement")}
+            </p>
+          </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center">
-            <div className="bg-card/80 backdrop-blur-md border border-border p-5 sm:p-6 rounded-2xl shadow-xl w-full sm:min-w-[260px] sm:w-auto">
-              <div className="text-sm text-primary uppercase tracking-widest mb-4 font-bold">{t("hero.opening")}</div>
-              <div className="flex gap-3 sm:gap-4 justify-center font-display text-3xl sm:text-4xl">
-                <div className="flex flex-col"><span className="text-foreground">{cOpen.d}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.days")}</span></div>
-                <div className="text-foreground/30">:</div>
-                <div className="flex flex-col"><span className="text-foreground">{cOpen.h}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.hours")}</span></div>
-                <div className="text-foreground/30">:</div>
-                <div className="flex flex-col"><span className="text-foreground">{cOpen.m}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.minutes")}</span></div>
-                <div className="text-foreground/30">:</div>
-                <div className="flex flex-col"><span className="text-primary">{cOpen.s}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.seconds")}</span></div>
+          <div className="grid grid-cols-2 md:flex gap-4 sm:gap-8 items-start">
+            <div className="bg-card/90 backdrop-blur-md border border-white/20 p-4 sm:p-6 shadow-2xl">
+              <div className="text-xs text-primary uppercase tracking-widest mb-3 font-bold">{t("hero.opening")}</div>
+              <div className="flex gap-2 sm:gap-4 font-display text-3xl sm:text-5xl text-foreground">
+                <div className="flex flex-col"><span className="leading-none">{cOpen.d}</span><span className="text-[10px] text-muted-foreground uppercase mt-1">{t("hero.days")}</span></div>
+                <div className="text-muted-foreground/30 font-sans font-light">:</div>
+                <div className="flex flex-col"><span className="leading-none">{cOpen.h}</span><span className="text-[10px] text-muted-foreground uppercase mt-1">{t("hero.hours")}</span></div>
+                <div className="text-muted-foreground/30 font-sans font-light">:</div>
+                <div className="flex flex-col"><span className="leading-none">{cOpen.m}</span><span className="text-[10px] text-muted-foreground uppercase mt-1">{t("hero.minutes")}</span></div>
+                <div className="text-muted-foreground/30 font-sans font-light">:</div>
+                <div className="flex flex-col"><span className="leading-none text-primary">{cOpen.s}</span><span className="text-[10px] text-primary/70 uppercase mt-1">{t("hero.seconds")}</span></div>
               </div>
             </div>
 
-            <div className="bg-card/80 backdrop-blur-md border border-border p-5 sm:p-6 rounded-2xl shadow-xl w-full sm:min-w-[260px] sm:w-auto">
-              <div className="text-sm text-accent uppercase tracking-widest mb-4 font-bold">{t("hero.final")}</div>
-              <div className="flex gap-3 sm:gap-4 justify-center font-display text-3xl sm:text-4xl">
-                <div className="flex flex-col"><span className="text-foreground">{cFinal.d}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.days")}</span></div>
-                <div className="text-foreground/30">:</div>
-                <div className="flex flex-col"><span className="text-foreground">{cFinal.h}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.hours")}</span></div>
-                <div className="text-foreground/30">:</div>
-                <div className="flex flex-col"><span className="text-foreground">{cFinal.m}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.minutes")}</span></div>
-                <div className="text-foreground/30">:</div>
-                <div className="flex flex-col"><span className="text-accent">{cFinal.s}</span><span className="text-xs text-muted-foreground uppercase">{t("hero.seconds")}</span></div>
+            <div className="bg-card/90 backdrop-blur-md border border-white/20 p-4 sm:p-6 shadow-2xl">
+              <div className="text-xs text-secondary uppercase tracking-widest mb-3 font-bold">{t("hero.final")}</div>
+              <div className="flex gap-2 sm:gap-4 font-display text-3xl sm:text-5xl text-foreground">
+                <div className="flex flex-col"><span className="leading-none">{cFinal.d}</span><span className="text-[10px] text-muted-foreground uppercase mt-1">{t("hero.days")}</span></div>
+                <div className="text-muted-foreground/30 font-sans font-light">:</div>
+                <div className="flex flex-col"><span className="leading-none">{cFinal.h}</span><span className="text-[10px] text-muted-foreground uppercase mt-1">{t("hero.hours")}</span></div>
+                <div className="text-muted-foreground/30 font-sans font-light">:</div>
+                <div className="flex flex-col"><span className="leading-none">{cFinal.m}</span><span className="text-[10px] text-muted-foreground uppercase mt-1">{t("hero.minutes")}</span></div>
+                <div className="text-muted-foreground/30 font-sans font-light">:</div>
+                <div className="flex flex-col"><span className="leading-none text-secondary">{cFinal.s}</span><span className="text-[10px] text-secondary/70 uppercase mt-1">{t("hero.seconds")}</span></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Ticker */}
-      <div className="bg-sidebar border-y border-border py-3 overflow-hidden whitespace-nowrap flex relative">
-        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-sidebar to-transparent z-10"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-sidebar to-transparent z-10"></div>
-        <div className="animate-[marquee_20s_linear_infinite] inline-block font-display tracking-widest text-base sm:text-lg">
+      {/* Live Match Ticker */}
+      <div className="bg-sidebar border-y border-border py-4 overflow-hidden whitespace-nowrap flex relative shadow-sm">
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-sidebar to-transparent z-10"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-sidebar to-transparent z-10"></div>
+        <div className="animate-[marquee_30s_linear_infinite] inline-block font-display tracking-widest text-lg sm:text-xl">
           {todayMatches?.length ? todayMatches.map(m => (
-            <span key={m.id} className="mx-6 sm:mx-8 text-foreground/80">
-              <span className="text-primary">{m.homeTeam}</span> vs <span className="text-primary">{m.awayTeam}</span>
-              <span className="text-muted-foreground ml-4 text-sm font-sans">{new Date(m.kickoffUtc).toLocaleTimeString()}</span>
+            <span key={m.id} className="mx-8 sm:mx-12 text-foreground/80 flex-inline items-center gap-3">
+              <span className="w-2 h-2 rounded-full bg-secondary inline-block animate-pulse"></span>
+              <span className="text-primary">{m.homeTeam}</span> <span className="text-muted-foreground text-sm font-sans italic">vs</span> <span className="text-primary">{m.awayTeam}</span>
+              <span className="text-muted-foreground ml-4 text-sm font-sans bg-muted px-2 py-1 rounded-sm">{new Date(m.kickoffUtc).toLocaleTimeString()}</span>
             </span>
           )) : <span className="mx-8 text-muted-foreground">{t("home.no_matches")}</span>}
         </div>
@@ -95,54 +107,108 @@ export default function Home() {
 
       <DonationBand />
 
-      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 grid md:grid-cols-3 gap-8">
-        <div className="md:col-span-2">
-          <h2 className="font-display text-2xl sm:text-3xl mb-6 flex items-center gap-2">
-            <span className="w-2 h-8 bg-primary block rounded-sm shrink-0"></span>
-            {t("home.headlines")}
-          </h2>
-          <div className="grid gap-4 sm:gap-6">
-            {news?.map(article => (
-              <a href={article.url} target="_blank" rel="noreferrer" key={article.id} className="group bg-card border border-border rounded-xl overflow-hidden flex flex-col sm:flex-row hover:border-primary/50 transition-colors shadow-sm">
-                {article.imageUrl && (
-                  <div className="sm:w-1/3 aspect-video sm:aspect-auto overflow-hidden">
-                    <img src={article.imageUrl} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+      {/* Magazine Layout Section */}
+      <section className="container-responsive py-16 sm:py-24">
+        <div className="grid lg:grid-cols-12 gap-12">
+          
+          {/* Main Editorial Column */}
+          <div className="lg:col-span-8">
+            <div className="flex items-end justify-between mb-8 pb-4 border-b-2 border-primary">
+              <h2 className="font-display text-4xl sm:text-5xl text-foreground">
+                {t("home.headlines")}
+              </h2>
+              <Link href="/news" className="text-sm font-bold uppercase tracking-widest text-primary hover:text-primary/80 flex items-center gap-2 group">
+                {t("home.view_all_news", { defaultValue: "Tout voir" })} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+            
+            <div className="grid sm:grid-cols-2 gap-8">
+              {news?.map((article, idx) => (
+                <a href={article.url} target="_blank" rel="noreferrer" key={article.id} className={`group flex flex-col ${idx === 0 ? 'sm:col-span-2' : ''}`}>
+                  {article.imageUrl && (
+                    <div className={`overflow-hidden mb-4 bg-muted ${idx === 0 ? 'aspect-[21/9]' : 'aspect-video'}`}>
+                      <img 
+                        src={article.imageUrl} 
+                        alt="" 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-col flex-1">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-xs text-primary font-bold uppercase tracking-widest bg-primary/10 px-2 py-1">{article.sport}</span>
+                      <span className="text-xs text-muted-foreground font-serif italic">{new Date(article.publishedAt).toLocaleDateString()}</span>
+                    </div>
+                    <h3 className={`font-display mb-3 group-hover:text-primary transition-colors ${idx === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>
+                      {article.title}
+                    </h3>
+                    <p className={`text-muted-foreground font-serif leading-relaxed ${idx === 0 ? 'text-lg line-clamp-3' : 'text-base line-clamp-2'}`}>
+                      {article.summary}
+                    </p>
                   </div>
-                )}
-                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-center">
-                  <div className="text-xs text-primary font-bold uppercase mb-2">{article.sport}</div>
-                  <h3 className="font-display text-lg sm:text-xl mb-2 group-hover:text-primary transition-colors">{article.title}</h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2">{article.summary}</p>
-                </div>
-              </a>
-            ))}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div>
-          <h2 className="font-display text-2xl sm:text-3xl mb-6 flex items-center gap-2">
-            <span className="w-2 h-8 bg-accent block rounded-sm shrink-0"></span>
-            {t("predictions.top_prophets")}
-          </h2>
-          <div className="bg-card border border-border rounded-xl p-4 flex flex-col gap-3 shadow-sm">
-            {leaders?.map((l, i) => (
-              <div key={l.userId} className="flex items-center gap-3 sm:gap-4 p-3 rounded-lg bg-muted/40 border border-border">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-display text-xl shrink-0 ${i===0 ? 'bg-accent text-accent-foreground' : 'bg-muted text-muted-foreground'}`}>
-                  {l.rank}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-bold truncate">{l.displayName}</div>
-                  <div className="text-xs text-muted-foreground">{l.correctPredictions} {t("home.correct_predictions")}</div>
-                </div>
-                <div className="font-display text-xl text-primary shrink-0">{l.totalPoints} pts</div>
+          {/* Sidebar Column */}
+          <div className="lg:col-span-4 space-y-12">
+            
+            {/* Charity Highlight */}
+            <div className="bg-card border border-border shadow-xl relative overflow-hidden group">
+              <div className="aspect-[4/3] overflow-hidden">
+                <img 
+                  src="/images/photos/kids-football.jpg" 
+                  alt="Kids playing football" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                />
               </div>
-            ))}
-            <Link href="/predictions" className="text-center text-sm text-muted-foreground hover:text-primary mt-2 transition-colors">
-              {t("home.view_all_ranking")}
-            </Link>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <h3 className="font-display text-2xl text-white mb-2">{t("home.our_mission", { defaultValue: "Notre Mission" })}</h3>
+                <p className="text-white/80 text-sm font-serif mb-4 leading-relaxed line-clamp-2">
+                  {t("home.our_mission_desc", { defaultValue: "Au-delà du terrain, le football a le pouvoir de transformer des vies. Découvrez notre action à Madagascar." })}
+                </p>
+                <Link href="/mission" className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary hover:text-white transition-colors">
+                  {t("home.read_story", { defaultValue: "Lire l'histoire" })} <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Leaderboard */}
+            <div>
+              <div className="flex items-end justify-between mb-6 pb-2 border-b-2 border-secondary">
+                <h2 className="font-display text-3xl text-foreground flex items-center gap-2">
+                  <Trophy className="text-secondary" /> {t("predictions.top_prophets")}
+                </h2>
+              </div>
+              <div className="bg-card border border-border shadow-sm flex flex-col">
+                {leaders?.map((l, i) => (
+                  <div key={l.userId} className="flex items-center gap-4 p-4 border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
+                    <div className={`w-8 h-8 flex items-center justify-center font-display text-xl shrink-0 ${
+                      i === 0 ? 'bg-secondary text-secondary-foreground' : 
+                      i === 1 ? 'bg-zinc-300 text-zinc-900' : 
+                      i === 2 ? 'bg-amber-700 text-white' : 
+                      'bg-muted text-muted-foreground'
+                    }`}>
+                      {l.rank}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-foreground truncate">{l.displayName}</div>
+                      <div className="text-xs font-serif text-muted-foreground">{l.correctPredictions} {t("home.correct_predictions")}</div>
+                    </div>
+                    <div className="font-display text-2xl text-primary shrink-0">{l.totalPoints}</div>
+                  </div>
+                ))}
+                <Link href="/predictions" className="block text-center text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-muted/30 transition-colors p-4">
+                  {t("home.view_all_ranking")}
+                </Link>
+              </div>
+            </div>
+
           </div>
         </div>
-      </div>
+      </section>
 
     </div>
   );

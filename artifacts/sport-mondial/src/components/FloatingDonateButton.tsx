@@ -10,16 +10,17 @@ export function FloatingDonateButton() {
       <button
         type="button"
         className={[
-          "fixed z-50 flex items-center justify-center",
-          "bg-secondary text-secondary-foreground rounded-full shadow-xl",
-          "hover:scale-110 transition-transform group",
+          "fixed z-50 flex items-center justify-center gap-3",
+          "bg-secondary text-white rounded-none shadow-xl border-b-4 border-r-4 border-black/20",
+          "hover:-translate-y-1 hover:shadow-2xl transition-all group",
           // Desktop: bottom-right
-          "bottom-6 right-6 p-4",
+          "bottom-8 right-8 px-6 py-4",
           // Mobile: bottom-right above share bar
-          "lg:bottom-6 bottom-20",
+          "lg:bottom-8 bottom-24 px-4 py-3",
         ].join(" ")}
       >
-        <Heart className="w-6 h-6 fill-current text-white group-hover:animate-pulse" />
+        <Heart className="w-5 h-5 fill-current group-hover:animate-pulse" />
+        <span className="font-bold uppercase tracking-widest text-sm hidden sm:inline text-shadow-sm">Faire un don</span>
       </button>
     </Link>
   );

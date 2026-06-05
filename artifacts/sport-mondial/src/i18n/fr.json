@@ -38,7 +38,8 @@
     "stage_quarter_final": "Quarts de finale",
     "stage_semi_final": "Demi-finales",
     "stage_third_place": "3ème place",
-    "stage_final": "Finale"
+    "stage_final": "Finale",
+    "finished": "Terminé"
   },
   "donation": {
     "headline": "Aidez les enfants hospitalisés à Madagascar",
@@ -77,13 +78,18 @@
     "testimonial_1": "Grâce aux dons reçus, nous avons pu payer les médicaments de 23 enfants ce mois-ci. — Sœur Marie, CHU Antananarivo",
     "testimonial_2": "Mon fils était hospitalisé depuis 3 semaines. Sans votre aide, je n'aurais pas pu payer les soins. Merci du fond du cœur. — Maman Volana",
     "testimonial_3": "L'association a financé deux opérations chirurgicales urgentes grâce aux contributions de la diaspora. — Dr Rakoto, chirurgien pédiatrique",
-    "testimonial_4": "Ces enfants ont retrouvé le sourire. Le sport et la solidarité peuvent vraiment changer des vies. — Équipe bénévole Sport Pour Tous"
+    "testimonial_4": "Ces enfants ont retrouvé le sourire. Le sport et la solidarité peuvent vraiment changer des vies. — Équipe bénévole Sport Pour Tous",
+    "how_to_donate": "Comment Donner"
   },
   "home": {
     "no_matches": "AUCUN MATCH AUJOURD'HUI",
     "headlines": "À LA UNE",
     "correct_predictions": "corrects",
-    "view_all_ranking": "Voir tout le classement →"
+    "view_all_ranking": "Voir tout le classement →",
+    "view_all_news": "Tout voir",
+    "our_mission": "Notre Mission",
+    "our_mission_desc": "Au-delà du terrain, le football a le pouvoir de transformer des vies. Découvrez notre action à Madagascar.",
+    "read_story": "Lire l'histoire"
   },
   "groups": {
     "group_label": "Groupe",
@@ -94,7 +100,9 @@
     "col_goal_diff_abbr": "DB",
     "col_points_abbr": "Pts",
     "bracket_title": "Phase à élimination directe",
-    "bracket_coming": "Visualiseur de tableau (Bracket) à venir une fois la phase de groupes terminée."
+    "bracket_coming": "Visualiseur de tableau (Bracket) à venir une fois la phase de groupes terminée.",
+    "live_result": "RÉSULTAT EN DIRECT",
+    "standings_updated": "classements mis à jour"
   },
   "news": {
     "categories": "Catégories",
@@ -127,7 +135,11 @@
     "accuracy": "% précision",
     "login_to_predict": "Connectez-vous pour voter",
     "link_copied": "Lien copié",
-    "link_copied_desc": "Partagez vos pronostics avec vos amis !"
+    "link_copied_desc": "Partagez vos pronostics avec vos amis !",
+    "live_result": "Résultat\nen direct",
+    "live": "EN DIRECT",
+    "win": "Victoire",
+    "draw": "Nul"
   },
   "events": {
     "submit_form": "Créer un événement"

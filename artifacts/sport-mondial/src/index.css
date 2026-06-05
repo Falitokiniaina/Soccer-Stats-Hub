@@ -55,92 +55,102 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* ─── LIGHT THEME (default / pastel) ─── */
+/* ─── LIGHT THEME (Warm, Editorial) ─── */
 :root, .light {
   color-scheme: light;
-  --background: 210 20% 98%;
-  --foreground: 222 25% 14%;
-  --border: 220 15% 87%;
-  --input: 220 15% 90%;
-  --ring: 142 55% 35%;
+  /* Warm off-white */
+  --background: 40 33% 98%;
+  /* Deep charcoal/forest for text */
+  --foreground: 150 20% 15%;
+  --border: 40 15% 85%;
+  --input: 40 15% 90%;
+  --ring: 147 100% 25%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 25% 14%;
-  --card-border: 220 15% 87%;
+  /* Cards have a slight paper texture feel */
+  --card: 40 33% 100%;
+  --card-foreground: 150 20% 15%;
+  --card-border: 40 15% 88%;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 25% 14%;
-  --popover-border: 220 15% 87%;
+  --popover: 40 33% 100%;
+  --popover-foreground: 150 20% 15%;
+  --popover-border: 40 15% 85%;
 
-  --primary: 142 55% 35%;
+  /* Madagascar Green */
+  --primary: 147 100% 25%;
   --primary-foreground: 0 0% 100%;
-  --primary-border: hsl(142 55% 30%);
+  --primary-border: hsl(147 100% 20%);
 
-  --secondary: 0 65% 58%;
+  /* Madagascar Red */
+  --secondary: 4 97% 59%;
   --secondary-foreground: 0 0% 100%;
-  --secondary-border: hsl(0 65% 50%);
+  --secondary-border: hsl(4 97% 50%);
 
-  --muted: 220 15% 94%;
-  --muted-foreground: 220 12% 46%;
-  --muted-border: hsl(220 12% 88%);
+  /* Muted earthy tones */
+  --muted: 40 20% 92%;
+  --muted-foreground: 150 10% 40%;
+  --muted-border: hsl(40 15% 85%);
 
-  --accent: 35 80% 52%;
-  --accent-foreground: 0 0% 100%;
-  --accent-border: hsl(35 80% 45%);
+  /* Golden yellow for accents */
+  --accent: 40 90% 55%;
+  --accent-foreground: 150 30% 10%;
+  --accent-border: hsl(40 90% 45%);
 
-  --destructive: 0 70% 52%;
+  --destructive: 4 97% 59%;
   --destructive-foreground: 0 0% 100%;
-  --destructive-border: hsl(0 70% 45%);
+  --destructive-border: hsl(4 97% 50%);
 
-  --sidebar: 220 20% 96%;
-  --sidebar-foreground: 222 25% 20%;
-  --sidebar-border: 220 15% 87%;
+  --sidebar: 40 25% 96%;
+  --sidebar-foreground: 150 20% 15%;
+  --sidebar-border: 40 15% 85%;
 
-  --radius: 0.5rem;
+  --radius: 0.25rem;
 }
 
-/* ─── DARK THEME ─── */
+/* ─── DARK THEME (Deep, Rich, Cinematic) ─── */
 .dark {
   color-scheme: dark;
-  --background: 220 20% 4%;
-  --foreground: 0 0% 95%;
-  --border: 220 15% 18%;
-  --input: 220 15% 18%;
-  --ring: 113 100% 56%;
+  /* Deep forest ink */
+  --background: 150 30% 6%;
+  --foreground: 40 20% 95%;
+  --border: 150 20% 18%;
+  --input: 150 20% 15%;
+  --ring: 147 80% 40%;
 
-  --card: 220 20% 8%;
-  --card-foreground: 0 0% 95%;
-  --card-border: 220 15% 18%;
+  --card: 150 25% 8%;
+  --card-foreground: 40 20% 95%;
+  --card-border: 150 20% 18%;
 
-  --popover: 220 20% 8%;
-  --popover-foreground: 0 0% 95%;
-  --popover-border: 220 15% 18%;
+  --popover: 150 25% 8%;
+  --popover-foreground: 40 20% 95%;
+  --popover-border: 150 20% 18%;
 
-  --primary: 113 100% 56%;
-  --primary-foreground: 220 20% 4%;
-  --primary-border: hsl(113 100% 40%);
+  /* Madagascar Green (Lighter for contrast) */
+  --primary: 147 80% 40%;
+  --primary-foreground: 150 30% 6%;
+  --primary-border: hsl(147 80% 30%);
 
-  --secondary: 0 72% 56%;
-  --secondary-foreground: 0 0% 95%;
-  --secondary-border: hsl(0 72% 45%);
+  /* Madagascar Red */
+  --secondary: 4 85% 60%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: hsl(4 85% 50%);
 
-  --muted: 220 15% 15%;
-  --muted-foreground: 220 10% 60%;
-  --muted-border: hsl(220 10% 25%);
+  --muted: 150 20% 12%;
+  --muted-foreground: 40 10% 65%;
+  --muted-border: hsl(150 20% 20%);
 
-  --accent: 43 100% 50%;
-  --accent-foreground: 220 20% 4%;
-  --accent-border: hsl(43 100% 40%);
+  --accent: 40 90% 60%;
+  --accent-foreground: 150 30% 6%;
+  --accent-border: hsl(40 90% 50%);
 
-  --destructive: 0 72% 56%;
-  --destructive-foreground: 0 0% 95%;
-  --destructive-border: hsl(0 72% 45%);
+  --destructive: 4 85% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(4 85% 50%);
 
-  --sidebar: 220 20% 6%;
-  --sidebar-foreground: 0 0% 95%;
-  --sidebar-border: 220 15% 18%;
+  --sidebar: 150 25% 7%;
+  --sidebar-foreground: 40 20% 95%;
+  --sidebar-border: 150 20% 18%;
 
-  --radius: 0.5rem;
+  --radius: 0.25rem;
 }
 
 @layer base {
@@ -148,20 +158,20 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30 selection:text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-wider;
+    @apply font-display tracking-wide uppercase;
   }
 }
 
 /* ─── Scrollbar ─── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
 
-/* ─── Responsive utilities ─── */
+/* ─── Responsive utilities & Effects ─── */
 @layer utilities {
   .container-responsive {
     @apply container mx-auto px-4 sm:px-6 lg:px-8;
@@ -169,4 +179,29 @@
   .page-padding {
     @apply pt-20 pb-12 sm:pt-24;
   }
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+  .text-shadow-md {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  }
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.6);
+  }
+}
+
+/* Grain overlay */
+.bg-grain {
+  position: relative;
+}
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+.dark .bg-grain::before {
+  opacity: 0.08;
 }

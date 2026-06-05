@@ -64,13 +64,13 @@ interface TeamBadgeProps {
 function TeamBadge({ name, flag }: TeamBadgeProps) {
   const imgUrl = getFlagImageUrl(name, 80);
   return (
-    <div className="flex flex-col items-center flex-1 gap-2 min-w-0">
-      <div className="relative w-14 h-10 sm:w-16 sm:h-11 flex items-center justify-center">
+    <div className="flex flex-col items-center flex-1 gap-3 min-w-0">
+      <div className="relative w-16 h-12 sm:w-20 sm:h-14 flex items-center justify-center">
         {imgUrl ? (
           <img
             src={imgUrl}
             alt={`Drapeau ${name}`}
-            className="w-full h-full object-cover rounded-sm shadow-md border border-border"
+            className="w-full h-full object-cover shadow-md border border-border"
             loading="lazy"
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).style.display = "none";
@@ -80,13 +80,13 @@ function TeamBadge({ name, flag }: TeamBadgeProps) {
           />
         ) : null}
         <span
-          className="text-3xl"
+          className="text-4xl"
           style={{ display: imgUrl ? "none" : "block" }}
         >
           {flag || "🏳️"}
         </span>
       </div>
-      <div className="font-semibold text-center text-xs sm:text-sm leading-tight px-1 w-full truncate">
+      <div className="font-bold uppercase tracking-wide text-center text-xs sm:text-sm px-1 w-full truncate">
         {name}
       </div>
     </div>
@@ -119,112 +119,117 @@ export default function Calendar() {
     t(STAGE_I18N_KEYS[stage] ?? "calendar.stage_group", { defaultValue: stage });
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 py-20 sm:py-24 min-h-screen">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-        <h1 className="text-3xl sm:text-4xl font-display text-foreground flex items-center gap-3">
-          <CalIcon className="text-primary shrink-0" />
-          {t("nav.calendar")}
-        </h1>
-        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-          <select
-            className="flex-1 sm:flex-none bg-card border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-foreground min-w-[120px]"
-            value={filterGroup}
-            onChange={(e) => setFilterGroup(e.target.value)}
-          >
-            <option value="">{t("calendar.all_groups")}</option>
-            {["A","B","C","D","E","F","G","H","I","J","K","L"].map(g => (
-              <option key={g} value={g}>{t("calendar.group")} {g}</option>
-            ))}
-          </select>
-          <select
-            className="flex-1 sm:flex-none bg-card border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:border-primary text-foreground min-w-[140px]"
-            value={filterStage}
-            onChange={(e) => setFilterStage(e.target.value)}
-          >
-            <option value="">{t("calendar.all_stages")}</option>
-            {Object.keys(STAGE_I18N_KEYS).map(key => (
-              <option key={key} value={key}>{t(STAGE_I18N_KEYS[key])}</option>
-            ))}
-          </select>
-          <button
-            onClick={handleICalExport}
-            disabled={!matches?.length}
-            className="flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 rounded-md text-sm transition-colors disabled:opacity-40 whitespace-nowrap"
-          >
-            <Download size={14} /> {t("calendar.export_ical")}
-          </button>
+    <div className="bg-grain min-h-screen">
+      <div className="relative pt-32 pb-16 bg-foreground text-background mb-12">
+        <div className="absolute inset-0 z-0">
+          <img src="/images/photos/pitch-aerial.jpg" alt="Pitch" className="w-full h-full object-cover opacity-20 mix-blend-luminosity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent"></div>
+        </div>
+        <div className="container-responsive lg:pl-16! relative z-10">
+          <h1 className="text-5xl md:text-7xl font-display text-white mb-6 text-shadow-md">
+            {t("nav.calendar")}
+          </h1>
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-start sm:items-center p-6 bg-background/10 backdrop-blur-sm border border-white/20 inline-flex">
+            <select
+              className="bg-transparent border-b-2 border-primary text-white text-lg font-display uppercase tracking-widest focus:outline-none focus:border-white pb-1 min-w-[150px] appearance-none"
+              value={filterGroup}
+              onChange={(e) => setFilterGroup(e.target.value)}
+            >
+              <option value="" className="text-foreground">{t("calendar.all_groups")}</option>
+              {["A","B","C","D","E","F","G","H","I","J","K","L"].map(g => (
+                <option key={g} value={g} className="text-foreground">{t("calendar.group")} {g}</option>
+              ))}
+            </select>
+            <span className="hidden sm:block text-white/30">/</span>
+            <select
+              className="bg-transparent border-b-2 border-secondary text-white text-lg font-display uppercase tracking-widest focus:outline-none focus:border-white pb-1 min-w-[180px] appearance-none"
+              value={filterStage}
+              onChange={(e) => setFilterStage(e.target.value)}
+            >
+              <option value="" className="text-foreground">{t("calendar.all_stages")}</option>
+              {Object.keys(STAGE_I18N_KEYS).map(key => (
+                <option key={key} value={key} className="text-foreground">{t(STAGE_I18N_KEYS[key])}</option>
+              ))}
+            </select>
+            
+            <button
+              onClick={handleICalExport}
+              disabled={!matches?.length}
+              className="ml-auto flex items-center gap-2 px-5 py-3 bg-white text-foreground hover:bg-white/90 font-bold uppercase tracking-widest text-xs transition-colors disabled:opacity-50"
+            >
+              <Download size={16} /> {t("calendar.export_ical")}
+            </button>
+          </div>
         </div>
       </div>
 
-      {isLoading ? (
-        <div className="text-center py-16 text-muted-foreground text-lg">{t("common.loading")}</div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {matches?.map(match => (
-            <div
-              key={match.id}
-              className="bg-card border border-border rounded-xl p-4 sm:p-5 hover:border-primary/50 transition-all flex flex-col relative group shadow-sm hover:shadow-md"
-            >
-              {/* Stage + Date */}
-              <div className="text-xs text-muted-foreground mb-3 flex justify-between items-center gap-2">
-                <span className="uppercase tracking-wide font-medium truncate">
-                  {stageLabel(match.stage)}
-                  {match.group ? ` — ${t("calendar.group")} ${match.group}` : ""}
-                </span>
-                <span className="text-primary font-semibold shrink-0">
-                  {new Date(match.kickoffUtc).toLocaleDateString()}
-                </span>
-              </div>
+      <div className="container-responsive lg:pl-16! pb-24">
+        {isLoading ? (
+          <div className="text-center py-16 text-muted-foreground font-display text-2xl animate-pulse">{t("common.loading")}</div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {matches?.map(match => (
+              <div
+                key={match.id}
+                className="bg-card border border-border p-6 hover:border-primary transition-all flex flex-col relative group shadow-sm hover:shadow-xl"
+              >
+                {/* Stage + Date */}
+                <div className="flex justify-between items-center mb-6 pb-4 border-b border-border">
+                  <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted-foreground bg-muted px-2 py-1">
+                    {stageLabel(match.stage)}
+                    {match.group ? ` — GRP ${match.group}` : ""}
+                  </span>
+                  <span className="text-primary font-display text-xl">
+                    {new Date(match.kickoffUtc).toLocaleDateString()}
+                  </span>
+                </div>
 
-              {/* Teams */}
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <TeamBadge name={match.homeTeam} flag={match.homeFlag} />
+                {/* Teams */}
+                <div className="flex items-center justify-between gap-2 mb-8">
+                  <TeamBadge name={match.homeTeam} flag={match.homeFlag} />
 
-                <div className="px-2 text-center shrink-0">
-                  <div className="text-xs text-muted-foreground mb-1 font-bold">VS</div>
-                  <div className="font-display text-xl sm:text-2xl text-foreground">
-                    {match.status === "finished"
-                      ? `${match.homeScore} — ${match.awayScore}`
-                      : <span className="flex items-center gap-1 text-base"><Clock size={12} className="text-muted-foreground" />{new Date(match.kickoffUtc).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
-                    }
-                  </div>
-                  {match.status === "finished" && (
-                    <div className="mt-1">
-                      <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold">Terminé</span>
+                  <div className="px-4 text-center shrink-0">
+                    <div className="font-display text-3xl sm:text-4xl text-foreground mb-1">
+                      {match.status === "finished"
+                        ? `${match.homeScore} - ${match.awayScore}`
+                        : <span className="text-muted-foreground text-2xl flex flex-col items-center"><Clock size={16} className="mb-1 opacity-50"/> {new Date(match.kickoffUtc).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                      }
                     </div>
-                  )}
+                    {match.status === "finished" && (
+                      <span className="text-[10px] uppercase tracking-widest px-2 bg-foreground text-background font-bold">{t("calendar.finished", { defaultValue: "Terminé" })}</span>
+                    )}
+                  </div>
+
+                  <TeamBadge name={match.awayTeam} flag={match.awayFlag} />
                 </div>
 
-                <TeamBadge name={match.awayTeam} flag={match.awayFlag} />
-              </div>
-
-              {/* Venue */}
-              <div className="mt-auto pt-3 border-t border-border text-xs text-muted-foreground flex items-center justify-center gap-1">
-                <MapPin size={10} className="shrink-0" />
-                <span className="truncate">{match.stadium}, {match.city}</span>
-              </div>
-
-              {/* Hover CTA */}
-              {match.status === "scheduled" && (
-                <div className="absolute inset-0 bg-background/85 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl">
-                  <a
-                    href="/predictions"
-                    className="bg-primary text-primary-foreground font-bold px-6 py-2 rounded-full shadow-lg hover:opacity-90 transition-opacity"
-                  >
-                    {t("calendar.predict")}
-                  </a>
+                {/* Venue */}
+                <div className="mt-auto pt-4 border-t border-border text-xs font-serif italic text-muted-foreground flex items-center justify-center gap-2">
+                  <MapPin size={12} className="shrink-0 text-primary" />
+                  <span className="truncate">{match.stadium}, {match.city}</span>
                 </div>
-              )}
-            </div>
-          ))}
-          {!matches?.length && (
-            <div className="col-span-full text-center py-16 text-muted-foreground">
-              {t("common.no_data")}
-            </div>
-          )}
-        </div>
-      )}
+
+                {/* Hover CTA */}
+                {match.status === "scheduled" && (
+                  <div className="absolute inset-0 bg-background/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center border border-primary">
+                    <a
+                      href="/predictions"
+                      className="bg-primary text-primary-foreground font-bold uppercase tracking-widest px-8 py-3 shadow-lg hover:bg-primary/90 transition-colors transform group-hover:scale-105 duration-300"
+                    >
+                      {t("calendar.predict")}
+                    </a>
+                  </div>
+                )}
+              </div>
+            ))}
+            {!matches?.length && (
+              <div className="col-span-full text-center py-20 text-muted-foreground font-serif italic text-lg border border-dashed border-border bg-card">
+                {t("common.no_data")}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
