@@ -3,6 +3,7 @@ import {
   matchesTable, newsSourcesTable, associationsTable,
   eventsTable, sponsorshipsTable, blogArticlesTable, donationConfigTable
 } from "./schema";
+import { fetchWorldCup2026Matches } from "./schedule";
 import { sql } from "drizzle-orm";
 
 async function seed() {
