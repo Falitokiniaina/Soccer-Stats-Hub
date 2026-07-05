@@ -1,178 +1,115 @@
 import { Router, type Request, type Response } from "express";
 import { db } from "@workspace/db";
-import { matchesTable } from "@workspace/db";
-import { eq, and, gte, sql } from "drizzle-orm";
+import { matchesTable, fetchWorldCup2026Matches } from "@workspace/db";
+import { eq, and, gte, sql, isNull } from "drizzle-orm";
 import { logger } from "../lib/logger";
 import { finalizeMatch } from "../lib/matchFinalization";
 
 const router = Router();
 
-// ── API-Football live score sync ──────────────────────────────────────────────
-// Syncs FIFA World Cup 2026 live scores from api-sports.io every 60 seconds.
-// Only runs when API_FOOTBALL_KEY env var is set.
+// ── Real schedule + live results sync ─────────────────────────────────────────
+// Pulls the full FIFA World Cup 2026 schedule and results from the public
+// fixturedownload.com feed and upserts them into the matches table, keyed by the
+// stable feed MatchNumber so match ids (and any user predictions on them) stay
+// intact across syncs. Runs at startup and every few minutes.
 
-const API_FOOTBALL_BASE = "https://v3.football.api-sports.io";
-const FIFA_WC_LEAGUE_ID = 1;
-const FIFA_WC_SEASON = 2026;
 let syncTimer: ReturnType<typeof setInterval> | null = null;
 
-async function fetchLiveFixtures(): Promise<any[]> {
-  const key = process.env.API_FOOTBALL_KEY;
-  if (!key) return [];
+async function syncSchedule(): Promise<void> {
+  let rows;
   try {
-    const controller = new AbortController();
-    const tid = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(
-      `${API_FOOTBALL_BASE}/fixtures?league=${FIFA_WC_LEAGUE_ID}&season=${FIFA_WC_SEASON}&live=all`,
-      {
-        signal: controller.signal,
-        headers: { "x-apisports-key": key },
-      },
+    rows = await fetchWorldCup2026Matches();
+  } catch (err) {
+    logger.error({ err }, "syncSchedule: failed to fetch schedule feed");
+    return;
+  }
+
+  // Self-heal: remove any legacy rows without a stable matchNumber (e.g. the
+  // old fictional fixtures). We only do this once we have real feed data in
+  // hand, so a feed outage never wipes existing matches. These legacy rows have
+  // no stable identity and cannot be reconciled against the real schedule;
+  // leaving them would cause duplicate inserts instead of in-place updates.
+  const purged = await db
+    .delete(matchesTable)
+    .where(isNull(matchesTable.matchNumber))
+    .returning({ id: matchesTable.id });
+  if (purged.length > 0) {
+    logger.info(
+      { count: purged.length },
+      "syncSchedule: removed legacy matches without matchNumber",
     );
-    clearTimeout(tid);
-    if (!res.ok) return [];
-    const json = (await res.json()) as { response?: any[] };
-    return json.response ?? [];
-  } catch {
-    return [];
-  }
-}
-
-async function fetchTodayFixtures(): Promise<any[]> {
-  const key = process.env.API_FOOTBALL_KEY;
-  if (!key) return [];
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    const controller = new AbortController();
-    const tid = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(
-      `${API_FOOTBALL_BASE}/fixtures?league=${FIFA_WC_LEAGUE_ID}&season=${FIFA_WC_SEASON}&date=${today}`,
-      {
-        signal: controller.signal,
-        headers: { "x-apisports-key": key },
-      },
-    );
-    clearTimeout(tid);
-    if (!res.ok) return [];
-    const json = (await res.json()) as { response?: any[] };
-    return json.response ?? [];
-  } catch {
-    return [];
-  }
-}
-
-function mapApiStatus(shortStatus: string): string {
-  switch (shortStatus) {
-    case "1H":
-    case "2H":
-    case "HT":
-    case "ET":
-    case "BT":
-    case "P":
-      return "live";
-    case "FT":
-    case "AET":
-    case "PEN":
-      return "finished";
-    case "PST":
-    case "CANC":
-    case "ABD":
-      return "postponed";
-    default:
-      return "scheduled";
-  }
-}
-
-async function syncLiveScores(): Promise<void> {
-  if (!process.env.API_FOOTBALL_KEY) return;
-
-  const [live, today] = await Promise.all([fetchLiveFixtures(), fetchTodayFixtures()]);
-  const fixtures = [...live];
-  const liveIds = new Set(live.map((f: any) => f.fixture?.id));
-  for (const f of today) {
-    if (!liveIds.has(f.fixture?.id)) fixtures.push(f);
   }
 
-  if (fixtures.length === 0) return;
+  const existing = await db.select().from(matchesTable);
+  const byNumber = new Map<number, (typeof existing)[number]>();
+  for (const m of existing) {
+    if (m.matchNumber !== null) byNumber.set(m.matchNumber, m);
+  }
 
-  const dbMatches = await db.select().from(matchesTable);
+  for (const row of rows) {
+    const prev = byNumber.get(row.matchNumber);
+    const becomesFinished =
+      row.status === "finished" && row.homeScore !== null && row.awayScore !== null;
 
-  for (const fixture of fixtures) {
-    const homeTeamName: string = fixture.teams?.home?.name ?? "";
-    const awayTeamName: string = fixture.teams?.away?.name ?? "";
-    const homeScore: number | null = fixture.goals?.home ?? null;
-    const awayScore: number | null = fixture.goals?.away ?? null;
-    const shortStatus: string = fixture.fixture?.status?.short ?? "NS";
-    const status = mapApiStatus(shortStatus);
-
-    // Parse the fixture date so we can constrain to a ±2 hour kickoff window
-    const fixtureDateStr: string = fixture.fixture?.date ?? "";
-    const fixtureDate = fixtureDateStr ? new Date(fixtureDateStr) : null;
-
-    // Normalize a team name for comparison: lowercase, strip accents, keep alphanum
-    const normalize = (s: string) =>
-      s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]/g, "");
-
-    const normHome = normalize(homeTeamName);
-    const normAway = normalize(awayTeamName);
-
-    // Require both home AND away teams to match (4-char prefix overlap in either direction)
-    // AND kickoff within ±2 hours of the fixture date (if available)
-    const candidates = dbMatches.filter((m) => {
-      const mHome = normalize(m.homeTeam);
-      const mAway = normalize(m.awayTeam);
-      const homeMatch =
-        (normHome.length >= 4 && mHome.includes(normHome.slice(0, 4))) ||
-        (mHome.length >= 4 && normHome.includes(mHome.slice(0, 4)));
-      const awayMatch =
-        (normAway.length >= 4 && mAway.includes(normAway.slice(0, 4))) ||
-        (mAway.length >= 4 && normAway.includes(mAway.slice(0, 4)));
-      if (!homeMatch || !awayMatch) return false;
-      if (!fixtureDate) return true;
-      const diff = Math.abs(m.kickoffUtc.getTime() - fixtureDate.getTime());
-      return diff <= 2 * 60 * 60 * 1000;
-    });
-
-    if (candidates.length === 1) {
-      const dbMatch = candidates[0];
-      const wasFinished = dbMatch.status === "finished";
-      const becomesFinished = status === "finished" && homeScore !== null && awayScore !== null;
-
-      await db
-        .update(matchesTable)
-        .set({ homeScore, awayScore, status })
-        .where(eq(matchesTable.id, dbMatch.id));
-
-      if (!wasFinished && becomesFinished) {
+    if (!prev) {
+      const [inserted] = await db.insert(matchesTable).values(row).returning();
+      if (inserted && becomesFinished) {
         finalizeMatch({
-          id: dbMatch.id,
-          homeTeam: dbMatch.homeTeam,
-          awayTeam: dbMatch.awayTeam,
-          homeScore: homeScore as number,
-          awayScore: awayScore as number,
+          id: inserted.id,
+          homeTeam: inserted.homeTeam,
+          awayTeam: inserted.awayTeam,
+          homeScore: inserted.homeScore as number,
+          awayScore: inserted.awayScore as number,
         }).catch((err) =>
-          logger.error({ err, matchId: dbMatch.id }, "syncLiveScores: finalizeMatch failed"),
+          logger.error({ err, matchId: inserted.id }, "syncSchedule: finalizeMatch failed"),
         );
       }
-    } else if (candidates.length > 1) {
-      logger.warn(
-        { homeTeamName, awayTeamName, candidates: candidates.map((c) => c.id) },
-        "syncLiveScores: ambiguous match — skipping update to avoid wrong-row overwrite",
+      continue;
+    }
+
+    // Update everything except the (decorative) odds, which we keep stable.
+    await db
+      .update(matchesTable)
+      .set({
+        homeTeam: row.homeTeam,
+        awayTeam: row.awayTeam,
+        homeFlag: row.homeFlag,
+        awayFlag: row.awayFlag,
+        group: row.group,
+        stage: row.stage,
+        stadium: row.stadium,
+        city: row.city,
+        country: row.country,
+        kickoffUtc: row.kickoffUtc,
+        homeScore: row.homeScore,
+        awayScore: row.awayScore,
+        status: row.status,
+      })
+      .where(eq(matchesTable.id, prev.id));
+
+    if (prev.status !== "finished" && becomesFinished) {
+      finalizeMatch({
+        id: prev.id,
+        homeTeam: row.homeTeam,
+        awayTeam: row.awayTeam,
+        homeScore: row.homeScore as number,
+        awayScore: row.awayScore as number,
+      }).catch((err) =>
+        logger.error({ err, matchId: prev.id }, "syncSchedule: finalizeMatch failed"),
       );
     }
   }
 }
 
-function startLiveScoreSync(): void {
-  if (!process.env.API_FOOTBALL_KEY) return;
+function startScheduleSync(): void {
   if (syncTimer) return;
-  syncLiveScores().catch((err) => logger.error({ err }, "syncLiveScores initial run failed"));
+  syncSchedule().catch((err) => logger.error({ err }, "syncSchedule initial run failed"));
   syncTimer = setInterval(() => {
-    syncLiveScores().catch((err) => logger.error({ err }, "syncLiveScores interval failed"));
-  }, 60 * 1000);
+    syncSchedule().catch((err) => logger.error({ err }, "syncSchedule interval failed"));
+  }, 5 * 60 * 1000);
 }
 
-startLiveScoreSync();
+startScheduleSync();
 
 router.get("/matches", async (req: Request, res: Response): Promise<void> => {
   try {

@@ -12,176 +12,13 @@ async function seed() {
   // ── Clear existing data ───────────────────────────────────────────────────
   await db.execute(sql`TRUNCATE matches, news_sources, associations, sport_events, sponsorships, blog_articles, donation_config RESTART IDENTITY CASCADE`);
 
-  // ── FIFA 2026 Matches — Group Stage (72 matches, 12 groups A-L, 4 teams each) ──
-  const groups: Record<string, [string, string][]> = {
-    A: [["Canada", "🇨🇦"], ["Morocco", "🇲🇦"], ["Croatia", "🇭🇷"], ["Belgium", "🇧🇪"]],
-    B: [["USA", "🇺🇸"], ["Argentina", "🇦🇷"], ["Ecuador", "🇪🇨"], ["Saudi Arabia", "🇸🇦"]],
-    C: [["Mexico", "🇲🇽"], ["Germany", "🇩🇪"], ["Japan", "🇯🇵"], ["Colombia", "🇨🇴"]],
-    D: [["Brazil", "🇧🇷"], ["France", "🇫🇷"], ["South Korea", "🇰🇷"], ["Senegal", "🇸🇳"]],
-    E: [["England", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"], ["Spain", "🇪🇸"], ["Uruguay", "🇺🇾"], ["Iran", "🇮🇷"]],
-    F: [["Portugal", "🇵🇹"], ["Netherlands", "🇳🇱"], ["Chile", "🇨🇱"], ["Australia", "🇦🇺"]],
-    G: [["Italy", "🇮🇹"], ["Cameroon", "🇨🇲"], ["Nigeria", "🇳🇬"], ["Costa Rica", "🇨🇷"]],
-    H: [["Switzerland", "🇨🇭"], ["Denmark", "🇩🇰"], ["Ghana", "🇬🇭"], ["Peru", "🇵🇪"]],
-    I: [["Poland", "🇵🇱"], ["Sweden", "🇸🇪"], ["Ivory Coast", "🇨🇮"], ["Qatar", "🇶🇦"]],
-    J: [["Serbia", "🇷🇸"], ["Turkey", "🇹🇷"], ["Cameroon", "🇨🇲"], ["Venezuela", "🇻🇪"]],
-    K: [["Ukraine", "🇺🇦"], ["Czech Republic", "🇨🇿"], ["Egypt", "🇪🇬"], ["Panama", "🇵🇦"]],
-    L: [["South Africa", "🇿🇦"], ["Algeria", "🇩🇿"], ["New Zealand", "🇳🇿"], ["Paraguay", "🇵🇾"]],
-  };
-
-  const stadiums = [
-    { name: "MetLife Stadium", city: "New York", country: "USA" },
-    { name: "SoFi Stadium", city: "Los Angeles", country: "USA" },
-    { name: "AT&T Stadium", city: "Dallas", country: "USA" },
-    { name: "Estadio Azteca", city: "Mexico City", country: "Mexico" },
-    { name: "BC Place", city: "Vancouver", country: "Canada" },
-    { name: "BMO Field", city: "Toronto", country: "Canada" },
-    { name: "Estadio Akron", city: "Guadalajara", country: "Mexico" },
-    { name: "Hard Rock Stadium", city: "Miami", country: "USA" },
-    { name: "Levi's Stadium", city: "San Francisco", country: "USA" },
-    { name: "Arrowhead Stadium", city: "Kansas City", country: "USA" },
-    { name: "Gillette Stadium", city: "Boston", country: "USA" },
-    { name: "Lincoln Financial Field", city: "Philadelphia", country: "USA" },
-    { name: "NRG Stadium", city: "Houston", country: "USA" },
-    { name: "Empower Field", city: "Denver", country: "USA" },
-    { name: "Allegiant Stadium", city: "Las Vegas", country: "USA" },
-    { name: "Estadio BBVA", city: "Monterrey", country: "Mexico" },
-  ];
-
-  const matchesToInsert: Parameters<typeof db.insert>[0] extends never ? never[] : any[] = [];
-  let kickoffDate = new Date("2026-06-11T19:00:00Z");
-  let stadiumIdx = 0;
-
-  // Group stage: 6 matches per group × 12 groups = 72 matches
-  for (const [group, teams] of Object.entries(groups)) {
-    const matchPairs: [number, number][] = [
-      [0, 1], [2, 3],
-      [0, 2], [1, 3],
-      [0, 3], [1, 2],
-    ];
-    for (const [h, a] of matchPairs) {
-      const stadium = stadiums[stadiumIdx % stadiums.length];
-      matchesToInsert.push({
-        homeTeam: teams[h][0],
-        awayTeam: teams[a][0],
-        homeFlag: teams[h][1],
-        awayFlag: teams[a][1],
-        group,
-        stage: "group",
-        stadium: stadium.name,
-        city: stadium.city,
-        country: stadium.country,
-        kickoffUtc: new Date(kickoffDate),
-        status: kickoffDate < new Date() ? "finished" : "scheduled",
-        oddsHome: parseFloat((1.5 + Math.random() * 2).toFixed(2)),
-        oddsDraw: parseFloat((2.8 + Math.random() * 1).toFixed(2)),
-        oddsAway: parseFloat((1.5 + Math.random() * 2).toFixed(2)),
-      });
-      kickoffDate = new Date(kickoffDate.getTime() + 3 * 60 * 60 * 1000);
-      stadiumIdx++;
-    }
-  }
-
-  // Round of 32: 16 matches (top 2 from each group = 24, + 8 best 3rd-place = 32 teams → 16 R32 matches)
-  const r32Pairs = [
-    ["TBD A1", "TBD B2"], ["TBD C1", "TBD D2"], ["TBD E1", "TBD F2"], ["TBD G1", "TBD H2"],
-    ["TBD I1", "TBD J2"], ["TBD K1", "TBD L2"], ["TBD B1", "TBD A2"], ["TBD D1", "TBD C2"],
-    ["TBD F1", "TBD E2"], ["TBD H1", "TBD G2"], ["TBD J1", "TBD I2"], ["TBD L1", "TBD K2"],
-    ["TBD A3", "TBD C3"], ["TBD B3", "TBD D3"], ["TBD E3", "TBD G3"], ["TBD F3", "TBD H3"],
-  ];
-  let knockoutDate = new Date("2026-07-03T19:00:00Z");
-  for (const [h, a] of r32Pairs) {
-    const stadium = stadiums[stadiumIdx % stadiums.length];
-    matchesToInsert.push({
-      homeTeam: h, awayTeam: a, homeFlag: "🏳", awayFlag: "🏳",
-      group: null, stage: "round_of_32",
-      stadium: stadium.name, city: stadium.city, country: stadium.country,
-      kickoffUtc: new Date(knockoutDate),
-      status: "scheduled",
-      oddsHome: 2.0, oddsDraw: 3.2, oddsAway: 2.0,
-    });
-    knockoutDate = new Date(knockoutDate.getTime() + 12 * 60 * 60 * 1000);
-    stadiumIdx++;
-  }
-
-  // Round of 16: 8 matches
-  const r16Pairs = [
-    ["R32 W1", "R32 W2"], ["R32 W3", "R32 W4"], ["R32 W5", "R32 W6"], ["R32 W7", "R32 W8"],
-    ["R32 W9", "R32 W10"], ["R32 W11", "R32 W12"], ["R32 W13", "R32 W14"], ["R32 W15", "R32 W16"],
-  ];
-  knockoutDate = new Date("2026-07-11T19:00:00Z");
-  for (const [h, a] of r16Pairs) {
-    const stadium = stadiums[stadiumIdx % stadiums.length];
-    matchesToInsert.push({
-      homeTeam: h, awayTeam: a, homeFlag: "🏳", awayFlag: "🏳",
-      group: null, stage: "round_of_16",
-      stadium: stadium.name, city: stadium.city, country: stadium.country,
-      kickoffUtc: new Date(knockoutDate),
-      status: "scheduled",
-      oddsHome: 2.0, oddsDraw: 3.2, oddsAway: 2.0,
-    });
-    knockoutDate = new Date(knockoutDate.getTime() + 12 * 60 * 60 * 1000);
-    stadiumIdx++;
-  }
-
-  // Quarter Finals: 4 matches
-  const qfPairs = [
-    ["R16 W1", "R16 W2"], ["R16 W3", "R16 W4"],
-    ["R16 W5", "R16 W6"], ["R16 W7", "R16 W8"],
-  ];
-  knockoutDate = new Date("2026-07-15T19:00:00Z");
-  for (const [h, a] of qfPairs) {
-    const stadium = stadiums[stadiumIdx % stadiums.length];
-    matchesToInsert.push({
-      homeTeam: h, awayTeam: a, homeFlag: "🏳", awayFlag: "🏳",
-      group: null, stage: "quarter_final",
-      stadium: stadium.name, city: stadium.city, country: stadium.country,
-      kickoffUtc: new Date(knockoutDate),
-      status: "scheduled",
-      oddsHome: 2.0, oddsDraw: 3.2, oddsAway: 2.0,
-    });
-    knockoutDate = new Date(knockoutDate.getTime() + 24 * 60 * 60 * 1000);
-    stadiumIdx++;
-  }
-
-  // Semi Finals: 2 matches
-  const sfPairs = [["QF W1", "QF W2"], ["QF W3", "QF W4"]];
-  knockoutDate = new Date("2026-07-17T19:00:00Z");
-  for (const [h, a] of sfPairs) {
-    const stadium = stadiums[stadiumIdx % stadiums.length];
-    matchesToInsert.push({
-      homeTeam: h, awayTeam: a, homeFlag: "🏳", awayFlag: "🏳",
-      group: null, stage: "semi_final",
-      stadium: stadium.name, city: stadium.city, country: stadium.country,
-      kickoffUtc: new Date(knockoutDate),
-      status: "scheduled",
-      oddsHome: 2.0, oddsDraw: 3.2, oddsAway: 2.0,
-    });
-    knockoutDate = new Date(knockoutDate.getTime() + 24 * 60 * 60 * 1000);
-    stadiumIdx++;
-  }
-
-  // 3rd Place: 1 match
-  matchesToInsert.push({
-    homeTeam: "SF Loser 1", awayTeam: "SF Loser 2", homeFlag: "🏳", awayFlag: "🏳",
-    group: null, stage: "third_place",
-    stadium: "MetLife Stadium", city: "New York", country: "USA",
-    kickoffUtc: new Date("2026-07-18T19:00:00Z"),
-    status: "scheduled",
-    oddsHome: 2.0, oddsDraw: 3.2, oddsAway: 2.0,
-  });
-
-  // Final: 1 match
-  matchesToInsert.push({
-    homeTeam: "SF Winner 1", awayTeam: "SF Winner 2", homeFlag: "🏳", awayFlag: "🏳",
-    group: null, stage: "final",
-    stadium: "MetLife Stadium", city: "New York", country: "USA",
-    kickoffUtc: new Date("2026-07-19T19:00:00Z"),
-    status: "scheduled",
-    oddsHome: 2.0, oddsDraw: 3.2, oddsAway: 2.0,
-  });
-
-  await db.insert(matchesTable).values(matchesToInsert);
-  console.log(`✅ Inserted ${matchesToInsert.length} matches (target: 104)`);
+  // ── FIFA 2026 Matches — real schedule + results ───────────────────────────
+  // Pulled live from the public fixturedownload.com feed (104 matches: 72 group
+  // stage + 32 knockout), including venues, the post-draw groups, and scores as
+  // matches are played.
+  const matchRows = await fetchWorldCup2026Matches();
+  await db.insert(matchesTable).values(matchRows);
+  console.log(`✅ Inserted ${matchRows.length} real WC2026 matches`);
 
   // ── News Sources ─────────────────────────────────────────────────────────
   await db.insert(newsSourcesTable).values([
@@ -298,7 +135,7 @@ async function seed() {
   });
   console.log("✅ Inserted donation config");
 
-  console.log("🎉 Seeding complete! Total matches:", matchesToInsert.length);
+  console.log("🎉 Seeding complete!");
 }
 
 seed().catch((e) => { console.error("Seed error:", e); process.exit(1); });
